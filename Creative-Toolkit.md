@@ -463,7 +463,10 @@ _src/tagjs/views/tag.js - tagjs_
 
 
 
-📑 FILE: message_man.js
+## 📑 FILE: message_man.js
+
+### 🥒constructor(opts = {})
+TODO 
 
 
 ### 🥒subscribe(messageName, windowOrCallback, callback)
@@ -613,17 +616,14 @@ _src/creative-toolkit/controllers/message_man.js - tagjs_
 
 
 
-
-
-
-
-
 📑 FILE: log.js
 
-track
+
+### 🥒track(eventName, params = {}, options = {})
 Track an event to Verve's Event Service.
 
 example
+```javascript
 ct.log.track('cta_tap');
 ct.log.track('cta_swipe', {o: slideNumber});
 
@@ -635,16 +635,19 @@ ct.log.track('cta_swipe', {o: slideNumber});
  tags/daa.tag- hooligan
  tags/mapbox-direction.tag- hooligan
 tags/verve-video.tag- hooligan
+```
+
 
 
 
 
 📑 FILE: query.js
 
-encode
+### 🥒encode(obj = {})
 Flattens and then builds a query string from an object. Supports nested objects and objects with arrays as values.
 
 example
+```javascript
 var obj = {
 	foo: 'bar',
 	kanye: 'west'
@@ -666,49 +669,60 @@ var arrayValue = {
 ct.query.encode(obj); // foo=bar&kanye=west
 ct.query.encode(nested); // foo=bar&artists[kanye]=west&artists[justin]=beiber
 ct.query.encode(arrayValue); // foo=bar&artists[]=kanye&artists[]=justin
-
-used in:
-src/tagjs/controllers/banner_ad.js - tagjs
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-
-src/tagjs/controllers/bases/expandable_ad_base.js - tagjs
-src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs
-src/tagjs/lib/event_factory.js - tagjs
+```
 
 
+_used in:_  
+_src/tagjs/controllers/banner_ad.js - tagjs_
+_src/tagjs/controllers/app_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
 
-decode
+_src/tagjs/controllers/bases/expandable_ad_base.js - tagjs_
+_src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs_
+_src/tagjs/lib/event_factory.js - tagjs_
+
+
+
+### 🥒decode(str)
 Builds an object from a query string. Unfortunately, this does not support query strings with arrays as values (third example for `ct.query.encode`), as there is no way to differentiate the key when building an object.
 
 example
+```javascript
 var basicQuery = 'foo=bar&kanye=west';
 var nestedQuery = 'foo=bar&artists[kanye]=west&artists[justin]=beiber';
 
 ct.query.decode(basicQuery); // {foo: 'bar', kanye: 'west'}
 ct.query.decode(nestedQuery); // {foo: "bar", artists[kanye]: "west", artists[justin]: "beiber"}
+```
 
-used in:
-src/creative-toolkit/features.js - tagjs
-src/creative-toolkit/util.js - tagjs
-config.js - hooligan
+_used in:_  
+_src/creative-toolkit/features.js - tagjs_
+_src/creative-toolkit/util.js - tagjs_
+_config.js - hooligan_
 
 
-_flatten
+### 🥝_flatten
 Flattens object
 
 Example
-
+```javascript
 var obj = {foo: {bar: {kanye: 'west'}}};
 obj = this._flatten(obj); //  'foo[bar][kanye]': 'west'
 used in:
 src/creative-toolkit/query.js - tagjs
+```
+
+
+
+
 📑 FILE: url.js
 
-parse
-Wraps given url with an interface to query many different properties.
+
+### 🥒parse(urlString)
+Wraps are given URL with an interface to query many different properties.
 
 example
+```javascript
 var interface = ct.url.parse('https://google.com/some/path#foo=bar?kanye=west');
 
 interface.hash // #foo=bar
@@ -720,95 +734,118 @@ interface.origin // https://google.com
 interface.pathname // /some/path
 interface.port // ""
 interface.protocol // https:
+```
 
-used in:
-src/tagjs/util.js - tagjs
-tags/map.tag - hooligan
+_used in:_  
+_src/tagjs/util.js - tagjs_
+_tags/map.tag - hooligan_
 
-chain
+
+
+### 🥒chain(urls)
 Chaining urls.
 
 example
+```javascript
 var chainedUrls = ct.url.chain(['https://google.com?url=', 'https://papajohns.com']);
 // https%3A%2F%2Fgoogle.com%3Furl%3Dhttps%3A%2F%2Fpapajohns.com
+```
 
-used in: 
-src/tagjs/lib/event_factory.js - tagjs
+_used in: _  
+_src/tagjs/lib/event_factory.js - tagjs_
+
+
+
+
 
 
 📑 FILE: util.js
 
-isObject
+### 🥒isObject(obj)
 Determine if a given value is an object. Returns a boolean
 
 example
+```javascript
 ct.util.isObject({}); // true
 ct.util.isObject([1, 2]); // false
 ct.util.isObject('foo'); // false
+```
 
-used in:
-src/tagjs/dom.js - tagjs
-src/tagjs/util.js - tagjs
-isArray
+_used in:_  
+_src/tagjs/dom.js - tagjs_
+_src/tagjs/util.js - tagjs_
+
+
+
+### 🥒isArray(arg)
 Determine if a given value is an array. Returns a boolean
 
 example
+```javascript
 ct.util.isObject([1, 2]); // true
 ct.util.isObject({}); // false
 ct.util.isObject('foo'); // false
+```
 
-tags/canopy.tag- hooligan
- tags/mapbox.tag- hooligan
-src/creative-toolkit/dom.js - tagjs
-src/creative-toolkit/query.js - tagjs
-src/creative-toolkit/util.js - tagjs
-src/creative-toolkit/window_bridge.js - tagjs
+_used in:_  
+_tags/canopy.tag- hooligan_
+_tags/mapbox.tag- hooligan_
+_src/creative-toolkit/dom.js - tagjs_
+_src/creative-toolkit/query.js - tagjs_
+_src/creative-toolkit/util.js - tagjs_
+_src/creative-toolkit/window_bridge.js - tagjs_
 
 
-extend
+
+### 🥒extend(obj)
 Extend an object with another object. Takes infinite objects as arguments. Supports nested objects. The function should extend the base object with key values from source objects and override values in the base with values from the sources.
 
 example
+```javascript
 ct.util.extend({}, {foo: 'bar'}); // {foo: 'bar'}
 ct.util.extend({foo: 'bar'}, {kanye: 'west'}); // {foo: 'bar', kanye: 'west'}
 ct.util.extend({}, {foo: 'bar'}, {kanye: 'west'}); // {foo: 'bar', kanye: 'west'}
-
-used in:
-mapbox-gljs.js - hooligan
-
-src/creative-toolkit/log.js - tagjs
-src/tagjs/controllers/bases/ad_base.js - tagjs
-src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs
-src/tagjs/lib/logger.js - tagjs
-src/tagjs/models/config.js - tagjs
-src/tagjs/views/creative_tag.js - tagjs
+```
 
 
+_used in:_  
+_mapbox-gljs.js - hooligan_
+
+_src/creative-toolkit/log.js - tagjs_
+_src/tagjs/controllers/bases/ad_base.js - tagjs_
+_src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs_
+_src/tagjs/lib/logger.js - tagjs_
+_src/tagjs/models/config.js - tagjs_
+_src/tagjs/views/creative_tag.js - tagjs_
 
 
-📑 FILE: entry.js
-Here we are importing expose-loader and making ct object global.
-The expose-loader allows to expose a module (in whole or in part) to global object (self, window and global).
+
+## 📑 FILE: entry.js
+Here we are importing `expose-loader` and making `ct` object global.
+The `expose-loader` allows exposing a module (in whole or in part) to a global object (self, window, and global).
 		
 
-📑 FILE: location.js
+
+## 📑 FILE: location.js
 This function is requesting user location from the window.navigator.geolocation.getCurrentPosition, but it is never used.
 
 
-📑 FILE: messages.js
+
+## 📑 FILE: messages.js
 TODO
-Here we are auto-registering windows that we receive messages from
- to support creatives display within iframes (sometimes the tag and expanded panels are in different windows)
+Here we are auto-registering windows that we receive messages from to support creatives display within iframes (sometimes the tag and expanded panels are in different windows)
 
 
 
-📑 FILE: version.js
-For assigning current version.
+## 📑 FILE: version.js
+For assigning the current version.
 
 
-📑 FILE: features.js
-Decoding creative’s location.hash we can get a lot of info about the creative. When this hash info is passing here we will talk in the second section. But now we can see here that from the location we are creating the most important features object, where we are saving info about device type, info about mraid support, ad choices, and native close.
+
+## 📑 FILE: features.js
+Decoding the creative's `location.hash` we can get a lot of info about the creative. When this hash info is passing here we will talk in the second section. But now we can see here that from the location we are creating the most essential features object, where we are saving info about device type, info about mraid support, ad choices, and native close.
 
 
-📑 FILE: index.js
-Importing and exporting all data. When you change something here, please be sure that calling ct will not be changed, because the global object ‘ct’ using the hooligan, creatives, and maybe some other projects :)
+
+## 📑 FILE: index.js
+Importing and exporting all data. When you change something here, please be sure that calling ct will not be changed, because the global object ‘`ct`’ using the hooligan, creatives, and maybe some other projects :)
