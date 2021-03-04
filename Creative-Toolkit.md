@@ -1,1 +1,800 @@
---
+Now let’s go dive into the code
+There are two sections. Let's start from src/creative-toolkit. 
+We can see many functions from creative-toolkit (ct) in the whole tag.js repository and hooligan, the functions also used in the creative-builder repository and maybe somewhere else, that I don’t know yet. I'll mention the lines of projects where functions are used.
+
+📑 FILE: dom.js
+Here  are many functions that are used in other functions and titled with very simple names, describing all their functionality.
+
+
+__in__ 
+Return the index of the element in the array.
+
+used in:
+src/creative-toolkit/dom.js - tagjs
+
+const dom - this is an object with many useful functions.
+
+
+
+ready(callback) 
+Runs a callback after the DOM is loaded. Same as JQuery's `$(document).ready` function.
+
+example
+ct.dom.ready(function() {
+// magic goes here
+});
+
+used in: --
+
+
+
+
+isNode(obj) 
+Determines if a given object is an instance of Node.
+
+example
+var obj = {};
+var node = document.createElement('div');
+
+ct.dom.isNode(obj); // false
+ct.dom.isNode(node); // true
+
+used in: --
+
+
+isElement(obj) 
+Determines if a given object is an instance of HTMLElement.
+
+example
+var obj = {};
+var node = document.createElement('div');
+
+ct.dom.isElement(obj); // false
+ct.dom.isElement(node); // true
+ct.dom.isElement(document.body); // true
+
+used in: 
+src/creative-toolkit/dom.js - tagjs
+
+
+
+elementOrFind(elOrSelector) 
+Returns element via selector, or the element passed in as an argument.
+
+example
+ct.dom.elementOrFind('.foo') // <div class="foo"><div>
+
+used in:
+ src/creative-toolkit/dom.js - tagjs
+
+
+
+
+
+
+find(selector, context) 
+Returns an element via a selector
+
+example
+ct.dom.find('#foo');
+ct.dom.find('.bar');
+
+used in: 
+src/creative-toolkit/dom.js - tagjs
+
+
+
+findAll(selector, context)
+Returns all elements given a selector
+
+example
+ct.dom.findAll('.foo');
+
+used in: --
+
+
+attr(el, name, value)
+Sets or retrieves an element's attribute depending on the number of arguments.
+
+example
+ct.dom.attr(el, 'data-foo', 'bar'); //set
+ct.dom.attr(el, 'data-foo') // 'bar' //get
+
+used in: 
+src/creative-toolkit/dom.js - tagjs
+
+
+addClass(el, className)
+Adds a class name to an element
+
+example
+ct.dom.addClass(el, 'foo');
+
+used in: --
+
+
+
+
+
+removeClass(el, className)
+Removes a class name from an element.
+
+example
+ct.dom.removeClass(el, 'foo');
+
+used in: --
+
+
+style(el, nameOrAttributes, value)
+Sets or retrieves a style or object of style declarations from an element.
+
+example
+ct.dom.style(el, 'height'); // '100px';
+ct.dom.style(el, 'height', '100px');
+ct.dom.style(el, {height: '100px', width: '100px'});
+
+used in: 
+src/creative-toolkit/dom.js - tagjs
+src/creative-toolkit/domFx.js - tagjs
+src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
+src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
+
+
+unstyle(el, value) 
+Removes a single style property from an element.
+
+example
+ct.dom.unstyle(el, 'display');
+
+used in:
+src/creative-toolkit/domFx.js - tagjs
+
+
+
+
+
+
+create(name, attributesOrChildren = {}, children = []) 
+Builds DOM element(s), including children, and sets attributes. Can be called recursively to build DOM structures.
+
+example
+ct.dom.create('div', {'data-foo': 'bar'});
+// <div data-foo="bar"></div>
+
+ct.dom.create('div', {'data-foo': 'bar'}, [
+	ct.dom.create('h1', [
+		document.createTextNode('Hello world!')
+	]),
+	ct.dom.create('p', [
+		document.createTextNode('This is a DOM structure :D')
+	])
+]);
+/*
+<div data-foo="bar">
+	<h1>Hello world!</h1>
+	<p> This is a DOM structure :D </p>
+</div>
+*/
+
+used in:
+src/creative-toolkit/url.js - tagjs
+src/tagjs/controllers/app_expandable_ad.js - tagjs
+src/tagjs/lib/logger.js - tagjs 
+src/tagjs/views/tag.js - tagjs
+
+
+
+on(el, eventName, callback)
+Sets an event listener on a given element.
+
+example
+ct.dom.on(el, 'click', function() {
+	// magic goes here
+});
+
+used in:
+
+
+
+
+
+append(elOrSelector, child)
+Appends an element to another element or selector
+
+example
+ct.dom.append('.foo', child);
+ct.dom.append(parent, child)
+
+used in:
+src/creative-toolkit/dom.js - tagjs
+src/tagjs/lib/logger.js - tagjs
+src/tagjs/views/tag.js - tagjs
+
+
+remove(el)
+Removes an element from the DOM.
+
+example
+var el = ct.dom.find('#main');
+ct.dom.remove(el);
+
+used in:
+src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
+src/tagjs/lib/logger.js - tagjs
+src/tagjs/views/tag.js - tagjs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+📑 FILE: domFx.js
+
+show
+Removes display property from a given element (assumes it was previously `display:none;`).
+
+example
+var el = ct.dom.find('.button');
+ct.domFx.show(el);
+
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+src/tagjs/views/tag.js - tagjs
+
+
+hide
+Sets `display:none;` on a given element.
+
+example
+var el = ct.dom.find('.button');
+ct.domFx.hide(el);
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+src/tagjs/views/tag.js - tagjs
+
+
+
+toggle
+Toggles `display` property of a given element between `block` and `none`.
+
+example
+var el = ct.dom.find('.button');
+ct.domFx.toggle(el);
+
+used in:
+ src/creative-toolkit/dom.js - tagjs
+
+
+
+
+transition
+Low-level animation function. Accepts options object with optional callbacks and a duration property. The default duration is 400ms. Returns a promise object.
+
+example
+var el = ct.dom.find('.car');
+var opacity = 0;
+
+ct.domFx.transition({
+	init() {
+		ct.dom.style(el, "opacity", opacity);
+		this.show(el);
+	},
+	step(interval, duration, elapsed) {
+		opacity = elapsed / duration;
+		ct.dom.style(el, "opacity", opacity);
+	},
+	done() {
+		ct.dom.unstyle(el, "opacity");
+	}
+}).then(function() {
+	console.log('element has faded into view');
+});
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+
+
+fadeIn
+Transitions an elements `opacity` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+example
+ct.domFx.fadeIn(el).then(function() {
+	ct.domFx.fadeIn(anotherEl);
+})
+
+used in:
+ src/creative-toolkit/domFx.js - tagjs
+
+
+
+
+fadeOut
+Transitions an elements `opacity` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+example
+ct.domFx.fadeOut(el).then(function() {
+	ct.domFx.fadeOut(anotherEl);
+})
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+
+
+slideIn
+Transitions an elements `top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+example
+ct.domFx.slideUp(el).then(function() {
+	ct.domFx.slideUp(anotherEl);
+})
+
+used in: --
+
+
+slideDown
+Transitions an elements `top` property from 100% to -100% (slides it from the top down). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+example
+ct.domFx.slideDown(el).then(function() {
+	ct.domFx.slideDown(anotherEl);
+})
+
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+
+
+
+
+
+
+zoomIn
+Transitions an elements `zoom` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+example
+ct.domFx.zoomIn(el).then(function() {
+	ct.domFx.zoomIn(anotherEl);
+})
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+
+
+zoomOut
+Transitions an elements `zoom` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+example
+ct.domFx.zoomOut(el).then(function() {
+	ct.domFx.zoomOut(anotherEl);
+})
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+
+animateIn
+Delegates to either the `slideUp` or `zoomIn` transition to animate an element into view.
+
+example
+ct.domFx.animateIn(el, 'zoom');
+ct.domFx.animateIn(el, 'slide');
+
+used in:
+ src/creative-toolkit/domFx.js - tagjs
+src/tagjs/views/tag.js - tagjs
+
+
+
+
+
+animateOut
+Delegates to either the `slideDown` or `zoomOut` transition to animate an element out of view.
+
+example
+ct.domFx.animateOut(el, 'zoom');
+ct.domFx.animateOut(el, 'slide');
+
+used in: 
+src/creative-toolkit/domFx.js - tagjs
+ src/tagjs/views/tag.js - tagjs
+
+
+
+animate
+Higher level function over `animateIn` and `animateOut` that detects if an element is in view and applies the correct animation. If an element is `display:none;` it will `animateOut`, otherwise it will `animateIn`.
+
+example
+ct.domFx.animate(el, 'slide');
+ct.domFx.animate(el, 'zoom');
+
+
+used in: 
+src/tagjs/views/tag.js - tagjs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+📑 FILE: message_man.js
+
+subscribe
+Subscribe to a message with a callback.
+Here 3 arguments,
+messageName
+windowOrCallback
+callback
+But we can pass 2 arguments, then the second will be the callback. Technically here we are creating a listener object with our arguments and passing also an id and pushing it in the listeners' array. After all, we are returning listener.id :). Sorry for my detailed explanation. I don’t know how to write serious and difficult documentation :)
+
+example
+ct.messages.subscribe('someMessage', function(data) {
+	// do stuff with data
+});
+
+
+used in: 
+src/tagjs/controllers/app_expandable_ad.js - tagjs
+src/tagjs/controllers/banner_ad.js - tagjs
+src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
+src/tagjs/controllers/mraid_expandable_ad.js - tagjs
+src/tagjs/controllers/mraid_banner_ad.js - tagjs
+src/tagjs/controllers/ad_base.js - tagjs
+src/tagjs/controllers/bases/expandable_ad_base.js - tagjs
+src/tagjs/lib/visibility.js - tagjs
+src/tagjs/lib/window_bridge.js - tagjs
+
+ mraid-bridge.js - hooligan
+vrvsdk.js - hooligan
+tags/panel.tag - hooligan
+tags/verve-video.tag - hooligan
+
+in_some_creative/scroll.js - National_Ad_Custom
+
+
+
+
+
+
+
+
+unsubscribe
+Remove a subscription via an ID. `ct.messgaes.subscribe()` returns an ID for the purposes of unsubscribing.
+
+example
+var subscriptionId = ct.messages.subscribe('someMessage', function(data) {
+	// magic goes here
+});
+
+ct.messages.unsubscribe(subscriptionId);
+
+
+used in: 
+src/tagjs/controllers/ad_base.js - tagjs
+ src/tagjs/lib/visibility.js - tagjs
+ mraid-bridge.js - hooligan
+ in_some_creative/scroll.js - National_Ad_Custom
+
+
+
+
+publish
+Publish a message to all registered windows.
+3 arguments,
+messageName
+payload
+targetWindow
+Here we are making a data object with messageName, type: 'verve-message', and payload. If we have a target window, we are posting from this window to all others, else we are posting from all windows 'registered' in _otherWindows array (actually this is an array with windows. Windows are pushing in the registerWindow function if there does not exist a given window).
+
+example
+ct.messages.publish('someMessage', {data: someData});
+ct.messages.publish('someMessage');
+ct.messages.publish('someMessage', {foo: bar});
+
+
+
+used in: src/creative-toolkit/controllers/log.js - tagjs
+src/creative-toolkit/controllers/message_man.js - tagjs
+src/tagjs/controllers/app_expandable_ad.js - tagjs
+src/tagjs/controllers/app_interstitial_ad.js - tagjs
+src/tagjs/controllers/banner_ad.js - tagjs
+src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
+src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
+src/tagjs/controllers/mraid_banner_ad.js - tagjs
+src/tagjs/controllers/mraid_expandable_ad.js - tagjs
+src/tagjs/controllers/mraid_interstitial_ad.js - tagjs
+src/tagjs/controllers/ad_base.js - tagjs
+src/tagjs/lib/window_bridge.js - tagjs
+
+ in_some_creative/scroll.js - National_Ad_Custom
+
+ cls.js - hooligan
+ config.js - hooligan
+ mraid-bridge.js - hooligan
+ vrvsdk.js - hooligan
+ tags/banner.tag- hooligan
+ tags/canopy.tag- hooligan
+ tags/close-button.tag- hooligan
+ tags/panel.tag- hooligan
+
+
+
+broadcast
+Send a message to all creative windows on the page. TagJS is responsible for receiving the message and rebroadcasting to all other windows with new property: broadcast: true}.
+2 arguments 
+messageName 
+Payload
+
+example
+// banner.js
+ct.messages.broadcast('clsData', {pois: pois});
+
+// panel.js
+ct.messages.subscribe('clsData', function(data) {
+	// do something with data.pois
+});
+
+used in:
+src/creative-toolkit/controllers/message_man.js - tagjs
+
+
+
+
+
+registerWindow
+1 argument - otherWindow
+We are pushing otherWindow in the _otherWindows array. And then from them calling postMessage to all windows if we are broadcasting or publishing without target window :)
+
+used in:
+src/creative-toolkit/controllers/message_man.js - tagjs
+src/tagjs/controllers/app_expandable_ad.js - tagjs
+src/tagjs/controllers/app_interstitial_ad.js - tagjs
+src/tagjs/controllers/banner_ad.js - tagjs
+src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
+src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
+src/tagjs/controllers/mraid_banner_ad.js - tagjs
+src/tagjs/controllers/mraid_expandable_ad.js - tagjs
+src/tagjs/controllers/mraid_interstitial_ad.js - tagjs
+
+
+
+isWindowRegistered
+Checking existence given window.
+
+used in:
+src/creative-toolkit/controllers/message_man.js - tagjs
+src/creative-toolkit/controllers/messages.js - tagjs
+
+_handleWindowMessage
+1 argument - messageObject
+If the argument has broadcast and rebroadcast options then data are publishing from all items _otherWindows array. Else calling callback functions of the _listeners array items with message payload.
+
+used in:
+src/creative-toolkit/controllers/message_man.js - tagjs
+
+
+
+
+
+
+
+
+
+
+📑 FILE: log.js
+
+track
+Track an event to Verve's Event Service.
+
+example
+ct.log.track('cta_tap');
+ct.log.track('cta_swipe', {o: slideNumber});
+
+ in_some_creative/scroll.js - National_Ad_Custom
+ in_some_creative/panel.js - National_Ad_Custom
+
+ tags/canopy.tag- hooligan
+ tags/click-tracker.tag- hooligan
+ tags/daa.tag- hooligan
+ tags/mapbox-direction.tag- hooligan
+tags/verve-video.tag- hooligan
+
+
+
+
+📑 FILE: query.js
+
+encode
+Flattens and then builds a query string from an object. Supports nested objects and objects with arrays as values.
+
+example
+var obj = {
+	foo: 'bar',
+	kanye: 'west'
+};
+
+var nested = {
+	foo: 'bar',
+	artists: {
+		kanye: 'west',
+		justin: 'beiber',
+	}
+};
+
+var arrayValue = {
+	foo: 'bar',
+	artists: ['kanye', 'justin']
+};
+
+ct.query.encode(obj); // foo=bar&kanye=west
+ct.query.encode(nested); // foo=bar&artists[kanye]=west&artists[justin]=beiber
+ct.query.encode(arrayValue); // foo=bar&artists[]=kanye&artists[]=justin
+
+used in:
+src/tagjs/controllers/banner_ad.js - tagjs
+src/tagjs/controllers/app_expandable_ad.js - tagjs
+src/tagjs/controllers/mraid_banner_ad.js - tagjs
+
+src/tagjs/controllers/bases/expandable_ad_base.js - tagjs
+src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs
+src/tagjs/lib/event_factory.js - tagjs
+
+
+
+decode
+Builds an object from a query string. Unfortunately, this does not support query strings with arrays as values (third example for `ct.query.encode`), as there is no way to differentiate the key when building an object.
+
+example
+var basicQuery = 'foo=bar&kanye=west';
+var nestedQuery = 'foo=bar&artists[kanye]=west&artists[justin]=beiber';
+
+ct.query.decode(basicQuery); // {foo: 'bar', kanye: 'west'}
+ct.query.decode(nestedQuery); // {foo: "bar", artists[kanye]: "west", artists[justin]: "beiber"}
+
+used in:
+src/creative-toolkit/features.js - tagjs
+src/creative-toolkit/util.js - tagjs
+config.js - hooligan
+
+
+_flatten
+Flattens object
+
+Example
+
+var obj = {foo: {bar: {kanye: 'west'}}};
+obj = this._flatten(obj); //  'foo[bar][kanye]': 'west'
+used in:
+src/creative-toolkit/query.js - tagjs
+📑 FILE: url.js
+
+parse
+Wraps given url with an interface to query many different properties.
+
+example
+var interface = ct.url.parse('https://google.com/some/path#foo=bar?kanye=west');
+
+interface.hash // #foo=bar
+interface.searh // ?kanye=west
+interface.host // google.com
+interface.hostname // google.com
+interface.href // https://google.com
+interface.origin // https://google.com
+interface.pathname // /some/path
+interface.port // ""
+interface.protocol // https:
+
+used in:
+src/tagjs/util.js - tagjs
+tags/map.tag - hooligan
+
+chain
+Chaining urls.
+
+example
+var chainedUrls = ct.url.chain(['https://google.com?url=', 'https://papajohns.com']);
+// https%3A%2F%2Fgoogle.com%3Furl%3Dhttps%3A%2F%2Fpapajohns.com
+
+used in: 
+src/tagjs/lib/event_factory.js - tagjs
+
+
+📑 FILE: util.js
+
+isObject
+Determine if a given value is an object. Returns a boolean
+
+example
+ct.util.isObject({}); // true
+ct.util.isObject([1, 2]); // false
+ct.util.isObject('foo'); // false
+
+used in:
+src/tagjs/dom.js - tagjs
+src/tagjs/util.js - tagjs
+isArray
+Determine if a given value is an array. Returns a boolean
+
+example
+ct.util.isObject([1, 2]); // true
+ct.util.isObject({}); // false
+ct.util.isObject('foo'); // false
+
+tags/canopy.tag- hooligan
+ tags/mapbox.tag- hooligan
+src/creative-toolkit/dom.js - tagjs
+src/creative-toolkit/query.js - tagjs
+src/creative-toolkit/util.js - tagjs
+src/creative-toolkit/window_bridge.js - tagjs
+
+
+extend
+Extend an object with another object. Takes infinite objects as arguments. Supports nested objects. The function should extend the base object with key values from source objects and override values in the base with values from the sources.
+
+example
+ct.util.extend({}, {foo: 'bar'}); // {foo: 'bar'}
+ct.util.extend({foo: 'bar'}, {kanye: 'west'}); // {foo: 'bar', kanye: 'west'}
+ct.util.extend({}, {foo: 'bar'}, {kanye: 'west'}); // {foo: 'bar', kanye: 'west'}
+
+used in:
+mapbox-gljs.js - hooligan
+
+src/creative-toolkit/log.js - tagjs
+src/tagjs/controllers/bases/ad_base.js - tagjs
+src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs
+src/tagjs/lib/logger.js - tagjs
+src/tagjs/models/config.js - tagjs
+src/tagjs/views/creative_tag.js - tagjs
+
+
+
+
+📑 FILE: entry.js
+Here we are importing expose-loader and making ct object global.
+The expose-loader allows to expose a module (in whole or in part) to global object (self, window and global).
+		
+
+📑 FILE: location.js
+This function is requesting user location from the window.navigator.geolocation.getCurrentPosition, but it is never used.
+
+
+📑 FILE: messages.js
+TODO
+Here we are auto-registering windows that we receive messages from
+ to support creatives display within iframes (sometimes the tag and expanded panels are in different windows)
+
+
+
+📑 FILE: version.js
+For assigning current version.
+
+
+📑 FILE: features.js
+Decoding creative’s location.hash we can get a lot of info about the creative. When this hash info is passing here we will talk in the second section. But now we can see here that from the location we are creating the most important features object, where we are saving info about device type, info about mraid support, ad choices, and native close.
+
+
+📑 FILE: index.js
+Importing and exporting all data. When you change something here, please be sure that calling ct will not be changed, because the global object ‘ct’ using the hooligan, creatives, and maybe some other projects :)
