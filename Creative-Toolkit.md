@@ -2,162 +2,181 @@ Now let’s go dive into the code
 There are two sections. Let's start from src/creative-toolkit. 
 We can see many functions from creative-toolkit (ct) in the whole tag.js repository and hooligan, the functions also used in the creative-builder repository and maybe somewhere else, that I don’t know yet. I'll mention the lines of projects where functions are used.
 
-📑 FILE: dom.js
+## 📑 FILE: dom.js
 Here  are many functions that are used in other functions and titled with very simple names, describing all their functionality.
 
 
-__in__ 
+### 🥝\_\_in\_\_ 
 Return the index of the element in the array.
 
-used in:
-src/creative-toolkit/dom.js - tagjs
+_used in:_
+_src/creative-toolkit/dom.js - tagjs_
 
 const dom - this is an object with many useful functions.
 
 
 
-ready(callback) 
+### 🥒ready(callback) 
 Runs a callback after the DOM is loaded. Same as JQuery's `$(document).ready` function.
 
 example
+```
 ct.dom.ready(function() {
 // magic goes here
 });
+```
 
-used in: --
+_used in: --_
 
 
 
-
-isNode(obj) 
+### 🥒isNode(obj) 
 Determines if a given object is an instance of Node.
 
 example
+```
 var obj = {};
 var node = document.createElement('div');
 
 ct.dom.isNode(obj); // false
 ct.dom.isNode(node); // true
+```
 
-used in: --
+_used in: --_
 
 
-isElement(obj) 
+
+### 🥒isElement(obj) 
 Determines if a given object is an instance of HTMLElement.
 
 example
+```
 var obj = {};
 var node = document.createElement('div');
 
 ct.dom.isElement(obj); // false
 ct.dom.isElement(node); // true
 ct.dom.isElement(document.body); // true
+```
 
-used in: 
-src/creative-toolkit/dom.js - tagjs
+_used in: _
+_src/creative-toolkit/dom.js - tagjs_
 
 
 
-elementOrFind(elOrSelector) 
+### 🥒elementOrFind(elOrSelector) 
 Returns element via selector, or the element passed in as an argument.
 
 example
+```
 ct.dom.elementOrFind('.foo') // <div class="foo"><div>
+```
 
-used in:
- src/creative-toolkit/dom.js - tagjs
-
-
-
+_used in:_
+ _src/creative-toolkit/dom.js - tagjs_
 
 
 
-find(selector, context) 
+### 🥒find(selector, context) 
 Returns an element via a selector
 
 example
+```
 ct.dom.find('#foo');
-ct.dom.find('.bar');
+ct.dom.find('.bar'); 
+```
 
-used in: 
-src/creative-toolkit/dom.js - tagjs
+_used in: _
+_src/creative-toolkit/dom.js - tagjs_
 
 
 
-findAll(selector, context)
+### 🥒findAll(selector, context)
 Returns all elements given a selector
 
 example
+```
 ct.dom.findAll('.foo');
+```
 
-used in: --
+_used in: --_
 
 
-attr(el, name, value)
+
+### 🥒attr(el, name, value)
 Sets or retrieves an element's attribute depending on the number of arguments.
 
 example
+```
 ct.dom.attr(el, 'data-foo', 'bar'); //set
 ct.dom.attr(el, 'data-foo') // 'bar' //get
+```
 
-used in: 
-src/creative-toolkit/dom.js - tagjs
+_used in: _  
+_src/creative-toolkit/dom.js - tagjs_
 
 
-addClass(el, className)
+
+### 🥒addClass(el, className)
 Adds a class name to an element
 
 example
+```
 ct.dom.addClass(el, 'foo');
+```
 
-used in: --
-
-
-
+_used in: --_
 
 
-removeClass(el, className)
+
+### 🥒removeClass(el, className)
 Removes a class name from an element.
 
 example
+```
 ct.dom.removeClass(el, 'foo');
+```
 
-used in: --
+_used in: --_
 
 
-style(el, nameOrAttributes, value)
+
+### 🥒style(el, nameOrAttributes, value)
 Sets or retrieves a style or object of style declarations from an element.
 
 example
+```
 ct.dom.style(el, 'height'); // '100px';
 ct.dom.style(el, 'height', '100px');
 ct.dom.style(el, {height: '100px', width: '100px'});
+```
 
-used in: 
-src/creative-toolkit/dom.js - tagjs
-src/creative-toolkit/domFx.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
+_used in: _  
+_src/creative-toolkit/dom.js - tagjs_
+_src/creative-toolkit/domFx.js - tagjs_
+_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
 
 
-unstyle(el, value) 
+
+### 🥒unstyle(el, value) 
 Removes a single style property from an element.
 
 example
+```
 ct.dom.unstyle(el, 'display');
+```
 
-used in:
-src/creative-toolkit/domFx.js - tagjs
-
-
-
+_used in:_  
+_src/creative-toolkit/domFx.js - tagjs_
 
 
 
-create(name, attributesOrChildren = {}, children = []) 
+### 🥒create(name, attributesOrChildren = {}, children = []) 
 Builds DOM element(s), including children, and sets attributes. Can be called recursively to build DOM structures.
 
 example
+```
 ct.dom.create('div', {'data-foo': 'bar'});
 // <div data-foo="bar"></div>
 
@@ -175,50 +194,54 @@ ct.dom.create('div', {'data-foo': 'bar'}, [
 	<p> This is a DOM structure :D </p>
 </div>
 */
+```
 
-used in:
-src/creative-toolkit/url.js - tagjs
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/lib/logger.js - tagjs 
-src/tagjs/views/tag.js - tagjs
+_used in:_  
+_src/creative-toolkit/url.js - tagjs_
+_src/tagjs/controllers/app_expandable_ad.js - tagjs_
+_src/tagjs/lib/logger.js - tagjs _
+_src/tagjs/views/tag.js - tagjs_
 
 
 
-on(el, eventName, callback)
+### 🥒on(el, eventName, callback)
 Sets an event listener on a given element.
 
 example
+```
 ct.dom.on(el, 'click', function() {
 	// magic goes here
 });
+```
 
-used in:
-
-
-
+_used in: --_
 
 
-append(elOrSelector, child)
+
+### 🥒append(elOrSelector, child)
 Appends an element to another element or selector
 
 example
+```
 ct.dom.append('.foo', child);
-ct.dom.append(parent, child)
+ct.dom.append(parent, child);
+```
 
-used in:
-src/creative-toolkit/dom.js - tagjs
-src/tagjs/lib/logger.js - tagjs
-src/tagjs/views/tag.js - tagjs
+_used in:_  
+_src/creative-toolkit/dom.js - tagjs_
+_src/tagjs/lib/logger.js - tagjs_
+_src/tagjs/views/tag.js - tagjs_
 
 
-remove(el)
+
+### 🥒remove(el)
 Removes an element from the DOM.
 
 example
 var el = ct.dom.find('#main');
 ct.dom.remove(el);
 
-used in:
+used in:  
 src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
 src/tagjs/lib/logger.js - tagjs
 src/tagjs/views/tag.js - tagjs
@@ -227,62 +250,59 @@ src/tagjs/views/tag.js - tagjs
 
 
 
+## 📑 FILE: domFx.js
 
 
-
-
-
-
-
-
-
-
-
-📑 FILE: domFx.js
-
-show
+### 🥒show
 Removes display property from a given element (assumes it was previously `display:none;`).
 
 example
+```
 var el = ct.dom.find('.button');
 ct.domFx.show(el);
+```
 
 
-used in: 
-src/creative-toolkit/domFx.js - tagjs
-src/tagjs/views/tag.js - tagjs
+`used in: `  
+`src/creative-toolkit/domFx.js - tagjs`
+`src/tagjs/views/tag.js - tagjs`
 
 
-hide
+
+### 🥒hide
 Sets `display:none;` on a given element.
 
 example
+```
 var el = ct.dom.find('.button');
 ct.domFx.hide(el);
+```
 
-used in: 
-src/creative-toolkit/domFx.js - tagjs
-src/tagjs/views/tag.js - tagjs
+_used in: _  
+_src/creative-toolkit/domFx.js - tagjs_
+_src/tagjs/views/tag.js - tagjs_
 
 
 
-toggle
+### 🥒toggle
 Toggles `display` property of a given element between `block` and `none`.
 
 example
+```
 var el = ct.dom.find('.button');
 ct.domFx.toggle(el);
+```
 
-used in:
- src/creative-toolkit/dom.js - tagjs
+_used in:_  
+_src/creative-toolkit/dom.js - tagjs_
 
 
 
-
-transition
+### 🥒transition
 Low-level animation function. Accepts options object with optional callbacks and a duration property. The default duration is 400ms. Returns a promise object.
 
 example
+```
 var el = ct.dom.find('.car');
 var opacity = 0;
 
@@ -301,140 +321,143 @@ ct.domFx.transition({
 }).then(function() {
 	console.log('element has faded into view');
 });
+```
 
-used in: 
-src/creative-toolkit/domFx.js - tagjs
+_used in: _  
+_src/creative-toolkit/domFx.js - tagjs_
 
 
-fadeIn
+
+### 🥒fadeIn
 Transitions an elements `opacity` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
+```
 ct.domFx.fadeIn(el).then(function() {
 	ct.domFx.fadeIn(anotherEl);
 })
+```
 
-used in:
- src/creative-toolkit/domFx.js - tagjs
+_used in:_  
+_src/creative-toolkit/domFx.js - tagjs_
 
 
 
-
-fadeOut
+### 🥒fadeOut
 Transitions an elements `opacity` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
+```
 ct.domFx.fadeOut(el).then(function() {
 	ct.domFx.fadeOut(anotherEl);
 })
+```
 
-used in: 
-src/creative-toolkit/domFx.js - tagjs
+_used in: _  
+_src/creative-toolkit/domFx.js - tagjs_
 
 
-slideIn
+
+### 🥒slideIn
 Transitions an elements `top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
+```
 ct.domFx.slideUp(el).then(function() {
 	ct.domFx.slideUp(anotherEl);
 })
+```
 
-used in: --
+_used in: --_
 
 
-slideDown
+
+### 🥒slideDown
 Transitions an elements `top` property from 100% to -100% (slides it from the top down). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
+```
 ct.domFx.slideDown(el).then(function() {
 	ct.domFx.slideDown(anotherEl);
 })
+```
 
-
-used in: 
-src/creative-toolkit/domFx.js - tagjs
-
-
-
+__used in: _  _  
+__src/creative-toolkit/domFx.js - tagjs__
 
 
 
-zoomIn
+### 🥒zoomIn
 Transitions an elements `zoom` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
+```
 ct.domFx.zoomIn(el).then(function() {
 	ct.domFx.zoomIn(anotherEl);
 })
+```
 
-used in: 
-src/creative-toolkit/domFx.js - tagjs
+_used in: _  
+_src/creative-toolkit/domFx.js - tagjs_
 
 
-zoomOut
+
+### 🥒zoomOut
 Transitions an elements `zoom` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
+```
 ct.domFx.zoomOut(el).then(function() {
 	ct.domFx.zoomOut(anotherEl);
 })
+```
 
-used in: 
-src/creative-toolkit/domFx.js - tagjs
+_used in: _
+_src/creative-toolkit/domFx.js - tagjs_
 
-animateIn
+
+
+### 🥒animateIn
 Delegates to either the `slideUp` or `zoomIn` transition to animate an element into view.
 
 example
+```
 ct.domFx.animateIn(el, 'zoom');
 ct.domFx.animateIn(el, 'slide');
+```
 
-used in:
- src/creative-toolkit/domFx.js - tagjs
-src/tagjs/views/tag.js - tagjs
-
-
-
+_used in:_  
+_src/creative-toolkit/domFx.js - tagjs_
+_src/tagjs/views/tag.js - tagjs_
 
 
-animateOut
+
+### 🥒animateOut
 Delegates to either the `slideDown` or `zoomOut` transition to animate an element out of view.
 
 example
+```
 ct.domFx.animateOut(el, 'zoom');
 ct.domFx.animateOut(el, 'slide');
+```
 
-used in: 
-src/creative-toolkit/domFx.js - tagjs
- src/tagjs/views/tag.js - tagjs
+_used in: _  
+_src/creative-toolkit/domFx.js - tagjs_
+_src/tagjs/views/tag.js - tagjs_
 
 
 
-animate
+### 🥒animate
 Higher level function over `animateIn` and `animateOut` that detects if an element is in view and applies the correct animation. If an element is `display:none;` it will `animateOut`, otherwise it will `animateIn`.
 
 example
+```
 ct.domFx.animate(el, 'slide');
 ct.domFx.animate(el, 'zoom');
+```
 
-
-used in: 
-src/tagjs/views/tag.js - tagjs
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+_used in: _  
+_src/tagjs/views/tag.js - tagjs_
 
 
 
