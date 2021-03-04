@@ -465,113 +465,102 @@ _src/tagjs/views/tag.js - tagjs_
 
 📑 FILE: message_man.js
 
-subscribe
+
+### 🥒subscribe(messageName, windowOrCallback, callback)
 Subscribe to a message with a callback.
-Here 3 arguments,
-messageName
-windowOrCallback
-callback
-But we can pass 2 arguments, then the second will be the callback. Technically here we are creating a listener object with our arguments and passing also an id and pushing it in the listeners' array. After all, we are returning listener.id :). Sorry for my detailed explanation. I don’t know how to write serious and difficult documentation :)
+Here 3 arguments - messageName, windowOrCallback and callback.
+But we can pass 2 arguments, then the second will be the callback. Technically here we are creating a listener object with our arguments and passing also an id and pushing it in the listeners' array. After all, we are returning listener.id :). 
 
 example
+```javascript
 ct.messages.subscribe('someMessage', function(data) {
 	// do stuff with data
 });
+```
 
+_used in: _  
+_src/tagjs/controllers/app_expandable_ad.js - tagjs_
+_src/tagjs/controllers/banner_ad.js - tagjs_
+_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mraid_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
+_src/tagjs/controllers/ad_base.js - tagjs_
+_src/tagjs/controllers/bases/expandable_ad_base.js - tagjs_
+_src/tagjs/lib/visibility.js - tagjs_
+_src/tagjs/lib/window_bridge.js - tagjs_
 
-used in: 
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/banner_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-src/tagjs/controllers/ad_base.js - tagjs
-src/tagjs/controllers/bases/expandable_ad_base.js - tagjs
-src/tagjs/lib/visibility.js - tagjs
-src/tagjs/lib/window_bridge.js - tagjs
+_mraid-bridge.js - hooligan_
+_vrvsdk.js - hooligan_
+_tags/panel.tag - hooligan_
+_tags/verve-video.tag - hooligan_
 
- mraid-bridge.js - hooligan
-vrvsdk.js - hooligan
-tags/panel.tag - hooligan
-tags/verve-video.tag - hooligan
-
-in_some_creative/scroll.js - National_Ad_Custom
-
-
-
+_in_some_creative/scroll.js - National_Ad_Custom_
 
 
 
-
-
-unsubscribe
+### 🥒unsubscribe(id)
 Remove a subscription via an ID. `ct.messgaes.subscribe()` returns an ID for the purposes of unsubscribing.
 
 example
+```javascript
 var subscriptionId = ct.messages.subscribe('someMessage', function(data) {
 	// magic goes here
 });
-
 ct.messages.unsubscribe(subscriptionId);
+```
+
+_used in: _
+_src/tagjs/controllers/ad_base.js - tagjs_
+_src/tagjs/lib/visibility.js - tagjs_
+_mraid-bridge.js - hooligan_
+_in_some_creative/scroll.js - National_Ad_Custom_
 
 
-used in: 
-src/tagjs/controllers/ad_base.js - tagjs
- src/tagjs/lib/visibility.js - tagjs
- mraid-bridge.js - hooligan
- in_some_creative/scroll.js - National_Ad_Custom
 
-
-
-
-publish
+### 🥒publish(messageName, payload, targetWindow)
 Publish a message to all registered windows.
-3 arguments,
-messageName
-payload
-targetWindow
+
 Here we are making a data object with messageName, type: 'verve-message', and payload. If we have a target window, we are posting from this window to all others, else we are posting from all windows 'registered' in _otherWindows array (actually this is an array with windows. Windows are pushing in the registerWindow function if there does not exist a given window).
 
 example
+```javascript
 ct.messages.publish('someMessage', {data: someData});
 ct.messages.publish('someMessage');
 ct.messages.publish('someMessage', {foo: bar});
+```
+
+_used in:_  
+_src/creative-toolkit/controllers/log.js - tagjs_
+_src/creative-toolkit/controllers/message_man.js - tagjs_
+_src/tagjs/controllers/app_expandable_ad.js - tagjs_
+_src/tagjs/controllers/app_interstitial_ad.js - tagjs_
+_src/tagjs/controllers/banner_ad.js - tagjs_
+_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
+_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
+_src/tagjs/controllers/mraid_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mraid_interstitial_ad.js - tagjs_
+_src/tagjs/controllers/ad_base.js - tagjs_
+_src/tagjs/lib/window_bridge.js - tagjs_
+
+_in_some_creative/scroll.js - National_Ad_Custom_
+
+_cls.js - hooligan_
+_config.js - hooligan_
+_mraid-bridge.js - hooligan_
+_vrvsdk.js - hooligan_
+_tags/banner.tag- hooligan_
+_tags/canopy.tag- hooligan_
+_tags/close-button.tag- hooligan_
+_tags/panel.tag- hooligan_
 
 
 
-used in: src/creative-toolkit/controllers/log.js - tagjs
-src/creative-toolkit/controllers/message_man.js - tagjs
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/app_interstitial_ad.js - tagjs
-src/tagjs/controllers/banner_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-src/tagjs/controllers/mraid_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_interstitial_ad.js - tagjs
-src/tagjs/controllers/ad_base.js - tagjs
-src/tagjs/lib/window_bridge.js - tagjs
-
- in_some_creative/scroll.js - National_Ad_Custom
-
- cls.js - hooligan
- config.js - hooligan
- mraid-bridge.js - hooligan
- vrvsdk.js - hooligan
- tags/banner.tag- hooligan
- tags/canopy.tag- hooligan
- tags/close-button.tag- hooligan
- tags/panel.tag- hooligan
-
-
-
-broadcast
+### 🥒broadcast(messageName, payload)
 Send a message to all creative windows on the page. TagJS is responsible for receiving the message and rebroadcasting to all other windows with new property: broadcast: true}.
-2 arguments 
-messageName 
-Payload
 
 example
+```javascript
 // banner.js
 ct.messages.broadcast('clsData', {pois: pois});
 
@@ -579,44 +568,46 @@ ct.messages.broadcast('clsData', {pois: pois});
 ct.messages.subscribe('clsData', function(data) {
 	// do something with data.pois
 });
+```
 
-used in:
-src/creative-toolkit/controllers/message_man.js - tagjs
-
-
-
+_used in:_  
+_src/creative-toolkit/controllers/message_man.js - tagjs_
 
 
-registerWindow
-1 argument - otherWindow
+
+### 🥒registerWindow(otherWindow)
 We are pushing otherWindow in the _otherWindows array. And then from them calling postMessage to all windows if we are broadcasting or publishing without target window :)
 
-used in:
-src/creative-toolkit/controllers/message_man.js - tagjs
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/app_interstitial_ad.js - tagjs
-src/tagjs/controllers/banner_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-src/tagjs/controllers/mraid_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_interstitial_ad.js - tagjs
+_used in:_  
+_src/creative-toolkit/controllers/message_man.js - tagjs_
+_src/tagjs/controllers/app_expandable_ad.js - tagjs_
+_src/tagjs/controllers/app_interstitial_ad.js - tagjs_
+_src/tagjs/controllers/banner_ad.js - tagjs_
+_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
+_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
+_src/tagjs/controllers/mraid_expandable_ad.js - tagjs_
+_src/tagjs/controllers/mraid_interstitial_ad.js - tagjs_
 
 
 
-isWindowRegistered
+
+### 🥒isWindowRegistered(otherWindow)
 Checking existence given window.
 
-used in:
-src/creative-toolkit/controllers/message_man.js - tagjs
-src/creative-toolkit/controllers/messages.js - tagjs
+_used in:_. 
+_src/creative-toolkit/controllers/message_man.js - tagjs_
+_src/creative-toolkit/controllers/messages.js - tagjs_
 
-_handleWindowMessage
-1 argument - messageObject
+
+
+
+### 🥝_handleWindowMessage(messageObject)
+
 If the argument has broadcast and rebroadcast options then data are publishing from all items _otherWindows array. Else calling callback functions of the _listeners array items with message payload.
 
-used in:
-src/creative-toolkit/controllers/message_man.js - tagjs
+_used in:_  
+_src/creative-toolkit/controllers/message_man.js - tagjs_
 
 
 
