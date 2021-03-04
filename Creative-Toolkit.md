@@ -6,13 +6,11 @@ We can see many functions from creative-toolkit (ct) in the whole tag.js reposit
 Here  are many functions that are used in other functions and titled with very simple names, describing all their functionality.
 
 
-### 🥝\_\_in\_\_ 
+### 🥝\_\_in\_\_(needle, haystack)
 Return the index of the element in the array.
 
 _used in:_
 _src/creative-toolkit/dom.js - tagjs_
-
-const dom - this is an object with many useful functions.
 
 
 
@@ -253,7 +251,7 @@ src/tagjs/views/tag.js - tagjs
 ## 📑 FILE: domFx.js
 
 
-### 🥒show
+### 🥒show(el)
 Removes display property from a given element (assumes it was previously `display:none;`).
 
 example
@@ -269,7 +267,7 @@ ct.domFx.show(el);
 
 
 
-### 🥒hide
+### 🥒hide(el)
 Sets `display:none;` on a given element.
 
 example
@@ -284,7 +282,7 @@ _src/tagjs/views/tag.js - tagjs_
 
 
 
-### 🥒toggle
+### 🥒toggle(el)
 Toggles `display` property of a given element between `block` and `none`.
 
 example
@@ -298,7 +296,7 @@ _src/creative-toolkit/dom.js - tagjs_
 
 
 
-### 🥒transition
+### 🥒transition(options = {})
 Low-level animation function. Accepts options object with optional callbacks and a duration property. The default duration is 400ms. Returns a promise object.
 
 example
@@ -328,7 +326,7 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 
-### 🥒fadeIn
+### 🥒fadeIn(el)
 Transitions an elements `opacity` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
@@ -343,7 +341,7 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 
-### 🥒fadeOut
+### 🥒fadeOut(el)
 Transitions an elements `opacity` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
@@ -358,7 +356,7 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 
-### 🥒slideIn
+### 🥒slideIn(el)
 Transitions an elements `top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
@@ -372,7 +370,7 @@ _used in: --_
 
 
 
-### 🥒slideDown
+### 🥒slideDown(el)
 Transitions an elements `top` property from 100% to -100% (slides it from the top down). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
@@ -387,7 +385,7 @@ __src/creative-toolkit/domFx.js - tagjs__
 
 
 
-### 🥒zoomIn
+### 🥒zoomIn(el)
 Transitions an elements `zoom` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
@@ -402,7 +400,7 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 
-### 🥒zoomOut
+### 🥒zoomOut(el)
 Transitions an elements `zoom` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
 example
@@ -417,7 +415,7 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 
-### 🥒animateIn
+### 🥒animateIn(el, transition)
 Delegates to either the `slideUp` or `zoomIn` transition to animate an element into view.
 
 example
@@ -432,7 +430,7 @@ _src/tagjs/views/tag.js - tagjs_
 
 
 
-### 🥒animateOut
+### 🥒animateOut(el, transition)
 Delegates to either the `slideDown` or `zoomOut` transition to animate an element out of view.
 
 example
@@ -447,7 +445,7 @@ _src/tagjs/views/tag.js - tagjs_
 
 
 
-### 🥒animate
+### 🥒animate(el, transition)
 Higher level function over `animateIn` and `animateOut` that detects if an element is in view and applies the correct animation. If an element is `display:none;` it will `animateOut`, otherwise it will `animateIn`.
 
 example
