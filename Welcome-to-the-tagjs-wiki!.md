@@ -1,33 +1,18 @@
-#Welcome to the vteargvee wiki!
 
-```javascript
-var obj = {};
-var node = document.createElement('div');
+Welcome to the most important repository tag.js. Here you will discover how to create creatives with their essential power-handling events.
+In this documentation, you can find info about every function or method and every additional info about their use and effects.
 
-ct.dom.isElement(obj); // false
-ct.dom.isElement(node); // true
-ct.dom.isElement(document.body); // true
+Tagjs repository gives you two nested projects.
+ 
+**TAGJS**   
+**CREATIVE-TOOLKIT** 
+ 
+Those are related to each other. Tag.js uses the functionality of creative-toolkit, but besides tag.js, the functionality of creative-toolkit use also  [Hooligan](https://github.com/VerveWireless/hooligan), [Tag-builder](https://github.com/VerveWireless/tag-builder), [National Ad Custom](https://github.com/VerveWireless/National_Ad_Custom), and [National Ad Development](https://github.com/VerveWireless/National_Ad_Development). When you are making some changes in these projects, please test also in mentioned projects.
 
-```
+In creative-toolkit, you can find only functions. In tag.js you can find a project written by MVC pattern.
+The code of tag.js starts run from every runned creative. The first method you can find in demo.js - [makeAd](https://github.com/VerveWireless/National_Ad_Custom/blob/c439935bb4548a2e21bb2bd45273b503e190aca8/test/examples/expandable_ad/demo.html#L26) method. For better understanding and investigating please use also test files. They are created by karma, mocka, chai, and sinon.
 
-```
-project
-│   README.md
-│   file001.txt    
-│
-└───folder1
-│   │   file011.txt
-│   │   file012.txt
-│   │
-│   └───subfolder1
-│       │   file111.txt
-│       │   file112.txt
-│       │   ...
-│   
-└───folder2
-    │   file021.txt
-    │   file022.txt
-```
+Structure of code.  
 
 ```
 📦src
