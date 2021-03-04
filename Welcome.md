@@ -1,37 +1,67 @@
-Welcome to the most important repository tag.js. Here you will discover how to create our creatives with their essential power-handling events. 
+Welcome to the most important repository tag.js. Here you will discover how to create creatives with their essential power-handling events.
+In this documentation, you can find info about every function or method and every additional info about their use and effects.
 
-First of all, you would like to try logging some properties or test something somewhere for more deep understanding. And for this reason, start to run the code first of all.
+Tagjs repository gives you two nested projects.
+ 
+**TAGJS**   
+**CREATIVE-TOOLKIT** 
+ 
+Those are related to each other. Tag.js uses the functionality of creative-toolkit, but besides tag.js, the functionality of creative-toolkit use also  [Hooligan](https://github.com/VerveWireless/hooligan), [Tag-builder](https://github.com/VerveWireless/tag-builder), [National Ad Custom](https://github.com/VerveWireless/National_Ad_Custom), and [National Ad Development](https://github.com/VerveWireless/National_Ad_Development). When you are making some changes in these projects, please test also in mentioned projects.
 
-Go to the National Ad Development repository and clone it.
+In creative-toolkit, you can find only functions. In tag.js you can find a project written by MVC pattern.
+The code of tag.js starts run from every runned creative. The first method you can find in demo.js - [makeAd](https://github.com/VerveWireless/National_Ad_Custom/blob/c439935bb4548a2e21bb2bd45273b503e190aca8/test/examples/expandable_ad/demo.html#L26) method. For better understanding and investigating please use also test files. They are created by karma, mocka, chai, and sinon.
 
-Open in the terminal and run
-	 $ npm i
-	 $ git submodule init 
-	National Ad Custom is the submodule repository (it can take 			 considerable time).
-	
-	About National Ad Development and National Ad Custom 
-	you can read on the magic pages of our documentation.
+Structure of code.  
 
-3. Only there is a horrible thing that you have to set up ->
-read here
-			If you have some questions, please free to ask us
-			ext_arevik.arevyan@pubnative.net 
-			ext_seda.hayrapetyan@pubnative.net
-  
-4. Now all our creatives are on your computer in the public/custom directory. Please find it in the test creative folder and open it in the terminal (If you prefer to create your own creative - read here). 
-This is expandable creative with a map. Open it in the terminal.
-
-5. $ npm i 
-
-6. $ gulp dev 
-Tad-am you now could see the creative in the browser 🎉🎉🎉.
-	
-7. Go to the demo.html file and change the value of <script> src attribute to the ran on localhost tag.js file (http://xxx.x.x.x:5500/dist/tag.1.6.0.js). But now let’s go running our tag.js code.
-
-8. For building tag.js run in terminal 
-$ npm run build:watch
-
-You can find in the dist folder the output result. We need the tag.1.6.0.js file served on the local server.
-9. Download the live-server extension for vs code and install it. Run server and open from browser dist/tag.1.6.0.js, copy the source, and past in demo.html.
-
-10.Go to the src/tagjs/index.js and log something. You can see the result in the browser inspect on http://localhost:3000/demo-phone.html
+```
+📦src
+ ┣ 📂creative-toolkit
+ ┃ ┣ 📜dom.js
+ ┃ ┣ 📜domFx.js
+ ┃ ┣ 📜entry.js
+ ┃ ┣ 📜features.js
+ ┃ ┣ 📜index.js
+ ┃ ┣ 📜location.js
+ ┃ ┣ 📜log.js
+ ┃ ┣ 📜message_man.js
+ ┃ ┣ 📜messages.js
+ ┃ ┣ 📜query.js
+ ┃ ┣ 📜url.js
+ ┃ ┣ 📜util.js
+ ┃ ┗ 📜version.js
+ ┗ 📂tagjs
+ ┃ ┣ 📂controllers
+ ┃ ┃ ┣ 📂bases
+ ┃ ┃ ┃ ┣ 📜ad_base.js
+ ┃ ┃ ┃ ┣ 📜expandable_ad_base.js
+ ┃ ┃ ┃ ┗ 📜interstitial_ad_base.js
+ ┃ ┃ ┣ 📂factories
+ ┃ ┃ ┃ ┗ 📜ad_factory.js
+ ┃ ┃ ┣ 📜app_expandable_ad.js
+ ┃ ┃ ┣ 📜app_interstitial_ad.js
+ ┃ ┃ ┣ 📜banner_ad.js
+ ┃ ┃ ┣ 📜mobile_web_expandable_ad.js
+ ┃ ┃ ┣ 📜mobile_web_interstitial_ad.js
+ ┃ ┃ ┣ 📜mraid_banner_ad.js
+ ┃ ┃ ┣ 📜mraid_expandable_ad.js
+ ┃ ┃ ┗ 📜mraid_interstitial_ad.js
+ ┃ ┣ 📂lib
+ ┃ ┃ ┣ 📜event_factory.js
+ ┃ ┃ ┣ 📜heart_beater.js
+ ┃ ┃ ┣ 📜logger.js
+ ┃ ┃ ┣ 📜timer.js
+ ┃ ┃ ┣ 📜visibility.js
+ ┃ ┃ ┗ 📜window_bridge.js
+ ┃ ┣ 📂models
+ ┃ ┃ ┗ 📜config.js
+ ┃ ┣ 📂views
+ ┃ ┃ ┣ 📜creative_tag.js
+ ┃ ┃ ┣ 📜creative_tag_expanded.js
+ ┃ ┃ ┣ 📜iframe_tag.js
+ ┃ ┃ ┗ 📜tag.js
+ ┃ ┣ 📜config.js
+ ┃ ┣ 📜entry.js
+ ┃ ┣ 📜index.js
+ ┃ ┣ 📜util.js
+ ┃ ┗ 📜version.js
+```
