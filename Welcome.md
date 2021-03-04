@@ -1,4 +1,4 @@
-Welcome to the most important repository **tagjs**. Here you will discover how to create creatives with their essential power-handling events.
+Welcome to the most important repository tagjs. Here you will discover how to create creatives with their essential power-handling events.
 In this documentation, you can find info about every function or method and every additional info about their use and effects.
 
 Tagjs repository gives you two nested projects.
