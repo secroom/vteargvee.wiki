@@ -33,3 +33,8 @@ You can find in the dist folder the output result. We need the tag.x.x.x.js file
 - Download the [live-server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension for vs code and install it. Run server and open from browser dist/tag.1.6.0.js, copy the source, and past in demo.html.
 
 - Go to the `src/tagjs/index.js` and log something. You can see the result in the browser inspect on `http://localhost:3000/demo-phone.html`
+
+- You can also test creatives with Verve test [apk](https://drive.google.com/file/d/1YDhIkxODHStuIxvjGhTS5OugztNCXC49/view?usp=sharing), changing src with Charles proxy :)
+Rewrite
+``https://creative-platform.vrvm.com/tagjs/tag.1.6.0.js`` to
+``http://localhost.charlesproxy.com:5500/dist/tag.1.6.0.js`.`
