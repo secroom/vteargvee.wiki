@@ -37,4 +37,4 @@ You can find in the dist folder the output result. We need the tag.x.x.x.js file
 - You can also test creatives with Verve test [apk](https://drive.google.com/file/d/1YDhIkxODHStuIxvjGhTS5OugztNCXC49/view?usp=sharing), changing src with Charles proxy :)
 Rewrite
 ``https://creative-platform.vrvm.com/tagjs/tag.1.6.0.js`` to
-``http://localhost.charlesproxy.com:5500/dist/tag.1.6.0.js`.`
+``http://localhost.charlesproxy.com:5500/dist/tag.1.6.0.js``.
