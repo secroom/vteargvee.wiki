@@ -46,6 +46,7 @@ _used in: --_
 
 ### 🥒isElement(obj) 
 Determines if a given object is an instance of HTMLElement.
+Used in `elementOrFind(elOrSelector)` function for getting data by element and in `append(elOrSelector, child)` function for checking given argument (if it is not element then creating text node and appending to the element. `append(elOrSelector, child)` function used in tagjs Views/tag.js in `appendTo(selector)` function which is getting from controllers selector which is `<div class=vrvWrap>` for banners and `<body>` for panels and creating `<iframe>` element by given options appending to selector).
 
 example
 ```javascript
@@ -64,6 +65,7 @@ _src/creative-toolkit/dom.js - tagjs_
 
 ### 🥒elementOrFind(elOrSelector) 
 Returns element via selector, or the element passed in as an argument.
+Used in `append(elOrSelector, child)` function for getting element for appending some data or element. `append(elOrSelector, child)` function used in tagjs Views/tag.js in `appendTo(selector)` function which is getting from controllers selector which is `<div class=vrvWrap>` for banners and `<body>` for panels(with help of `append(elOrSelector, child)` -> elementOrFind(elOrSelector)) and creating `<iframe>` element by given options appending to selector).  
 
 example
 ```javascript
@@ -76,7 +78,8 @@ _used in:_
 
 
 ### 🥒find(selector, context) 
-Returns an element via a selector
+Returns an element via a selector.
+Used in `elementOrFind(elOrSelector)` function. Function, eventually serving for appending banner or panel iframe in the correct (finding via `find(selector, context)`, `isElement(obj)`, `elementOrFind(elOrSelector)` functions selector). 
 
 example
 ```javascript
@@ -90,7 +93,8 @@ _src/creative-toolkit/dom.js - tagjs_
 
 
 ### 🥒findAll(selector, context)
-Returns all elements given a selector
+Returns all elements given a selector.
+This function is not used.
 
 example
 ```javascript
@@ -103,6 +107,26 @@ _used in: --_
 
 ### 🥒attr(el, name, value)
 Sets or retrieves an element's attribute depending on the number of arguments.
+Used in `create(name, attributesOrChildren = {}, children = [])`. And the create function used for creating element, for example the creative's `iframe` in tagjs Views/tag.js `constructor()` (`iframe_tag.js` passing the element name).
+Or for creating <a> element with href in tagjs lib/logger.js `trackRedirect(eventData, options)`. 
+
+For example when we are tapping to panel,   
+`<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_lp&cpv=1.6.0&hbt=6&pul=1""></a>`
+call button,    
+
+   
+
+`<a href="https://go.vrvm.com/t?f=42&amp;c=42&amp;r=42&amp;adnet=42&amp;paid=42&amp;poid=42&amp;ui=42&amp;uis=42&amp;e=cta_call&amp;cpv=1.6.0&amp;hbt=19&amp;pul=18&amp;u=tel%3A555-324-5678"></a>`   
+or  
+DAA(disclose) button. 
+`<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=disclose&o=daa&cpv=1.6.0&hbt=7&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F""></a>`
+  
+_(logs from mobile web, expandable, and not publishing creative)_
+  
+in controllers/app_expandable_ad.js `handleClick()` 
+TODO
+in creative-toolkit/url.js
+TODO
 
 example
 ```javascript
