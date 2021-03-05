@@ -166,6 +166,10 @@ _used in: --_
 ### 🥒style(el, nameOrAttributes, value)
 Sets or retrieves a style or object of style declarations from an element.
 
+Used in functions of creative-toolkit/domFx.js for hiding element, transitioning, animations...
+Here in `create(name, attributesOrChildren = {}, children = [])`.
+In mobile_web controllers for preventing parent scroll or enabling (TODO).
+
 example
 ```javascript
 ct.dom.style(el, 'height'); // '100px';
@@ -183,6 +187,7 @@ _src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
 
 ### 🥒unstyle(el, value) 
 Removes a single style property from an element.
+Used in functions of creative-toolkit/domFx.js for showing element, transitioning, animations...
 
 example
 ```javascript
@@ -196,6 +201,26 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 ### 🥒create(name, attributesOrChildren = {}, children = []) 
 Builds DOM element(s), including children, and sets attributes. Can be called recursively to build DOM structures.
+Used for creating element, for example the creative's `iframe` in tagjs Views/tag.js `constructor()` (`iframe_tag.js` passing the element name).
+Or for creating <a> element with href in tagjs lib/logger.js `trackRedirect(eventData, options)`. 
+
+For example when we are tapping to panel,   
+`<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_lp&cpv=1.6.0&hbt=6&pul=1""></a>`
+call button,    
+
+   
+
+`<a href="https://go.vrvm.com/t?f=42&amp;c=42&amp;r=42&amp;adnet=42&amp;paid=42&amp;poid=42&amp;ui=42&amp;uis=42&amp;e=cta_call&amp;cpv=1.6.0&amp;hbt=19&amp;pul=18&amp;u=tel%3A555-324-5678"></a>`   
+or  
+DAA(disclose) button. 
+`<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=disclose&o=daa&cpv=1.6.0&hbt=7&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F""></a>`
+  
+_(logs from mobile web, expandable, and not publishing creative)_
+  
+in controllers/app_expandable_ad.js `handleClick()` 
+TODO
+in creative-toolkit/url.js
+TODO
 
 example
 ```javascript
@@ -242,6 +267,7 @@ _used in: --_
 
 ### 🥒append(elOrSelector, child)
 Appends an element to another element or selector
+Used in tagjs Views/tag.js in `appendTo(selector)` function which is getting from controllers selector which is `<div class=vrvWrap>` for banners and `<body>` for panels and creating `<iframe>` element by given options appending to selector).  
 
 example
 ```javascript
@@ -258,6 +284,9 @@ _src/tagjs/views/tag.js - tagjs_
 
 ### 🥒remove(el)
 Removes an element from the DOM.
+The main purpose of this function is destructing in tagjs, views/tag.js, `destruct()`.
+Tagjs, lib/logger.js `destruct()` function, for removing anchor tag (anchor tag is adding for trigger redirect - wen we are tapping to DAA button(disclose), to panel(cta-lp), to phone number on expandable map(cta-call), to direction on expandable map(cta_map)....
+Using also in mobile web interstitial controller in the `destruct()` method for removing friendly frame(TODO).
 
 example
 ```javascript
