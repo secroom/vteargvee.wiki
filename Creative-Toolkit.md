@@ -46,7 +46,7 @@ _used in: --_
 
 ### 🥒isElement(obj) 
 Determines if a given object is an instance of HTMLElement.
-Used in `elementOrFind(elOrSelector)` function for getting data by element and in `append(elOrSelector, child)` function for checking given argument (if it is not element then creating text node and appending to the element. `append(elOrSelector, child)` function used in tagjs Views/tag.js in `appendTo(selector)` function which is getting from controllers selector which is `<div class=vrvWrap>` for banners and `<body>` for panels and creating `<iframe>` element by given options appending to selector).
+Used in `elementOrFind(elOrSelector)` function for getting data by element and in `append(elOrSelector, child)` function for checking given argument (if it is not element then creating text node and appending to the element. `append(elOrSelector, child)` function used in tagjs Views/tag.js in `appendTo(selector)` function which is getting from controllers selector which is `<div class=vrvWrap>` for banners and `<body>` for panels and creating `<iframe>` element by given options appending to selector).  
 
 example
 ```javascript
@@ -79,7 +79,7 @@ _used in:_
 
 ### 🥒find(selector, context) 
 Returns an element via a selector.
-Used in `elementOrFind(elOrSelector)` function. Function, eventually serving for appending banner or panel iframe in the correct (finding via `find(selector, context)`, `isElement(obj)`, `elementOrFind(elOrSelector)` functions selector). 
+Used in `elementOrFind(elOrSelector)` function. Function, eventually serving for appending banner or panel iframe in the correct (finding via `find(selector, context)`, `isElement(obj)`, `elementOrFind(elOrSelector)` functions selector).  
 
 example
 ```javascript
@@ -108,7 +108,7 @@ _used in: --_
 ### 🥒attr(el, name, value)
 Sets or retrieves an element's attribute depending on the number of arguments.
 Used in `create(name, attributesOrChildren = {}, children = [])`. And the create function used for creating element, for example the creative's `iframe` in tagjs Views/tag.js `constructor()` (`iframe_tag.js` passing the element name).
-Or for creating <a> element with href in tagjs lib/logger.js `trackRedirect(eventData, options)`. 
+Or for creating <a> element with href in tagjs lib/logger.js `trackRedirect(eventData, options)`.   
 
 For example when we are tapping to panel,   
 `<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_lp&cpv=1.6.0&hbt=6&pul=1""></a>`
@@ -119,7 +119,7 @@ call button,
 `<a href="https://go.vrvm.com/t?f=42&amp;c=42&amp;r=42&amp;adnet=42&amp;paid=42&amp;poid=42&amp;ui=42&amp;uis=42&amp;e=cta_call&amp;cpv=1.6.0&amp;hbt=19&amp;pul=18&amp;u=tel%3A555-324-5678"></a>`   
 or  
 DAA(disclose) button. 
-`<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=disclose&o=daa&cpv=1.6.0&hbt=7&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F""></a>`
+`<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=disclose&o=daa&cpv=1.6.0&hbt=7&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F""></a>`   
   
 _(logs from mobile web, expandable, and not publishing creative)_
   
@@ -164,11 +164,11 @@ _used in: --_
 
 
 ### 🥒style(el, nameOrAttributes, value)
-Sets or retrieves a style or object of style declarations from an element.
+Sets or retrieves a style or object of style declarations from an element.  
 
-Used in functions of creative-toolkit/domFx.js for hiding element, transitioning, animations...
-Here in `create(name, attributesOrChildren = {}, children = [])`.
-In mobile_web controllers for preventing parent scroll or enabling (TODO).
+Used in functions of creative-toolkit/domFx.js for hiding element, transitioning, animations...  
+Here in `create(name, attributesOrChildren = {}, children = [])`.  
+In mobile_web controllers for preventing parent scroll or enabling (TODO).  
 
 example
 ```javascript
@@ -186,8 +186,8 @@ _src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
 
 
 ### 🥒unstyle(el, value) 
-Removes a single style property from an element.
-Used in functions of creative-toolkit/domFx.js for showing element, transitioning, animations...
+Removes a single style property from an element.  
+Used in functions of creative-toolkit/domFx.js for showing element, transitioning, animations...  
 
 example
 ```javascript
@@ -199,18 +199,18 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 
-### 🥒create(name, attributesOrChildren = {}, children = []) 
-Builds DOM element(s), including children, and sets attributes. Can be called recursively to build DOM structures.
-Used for creating element, for example the creative's `iframe` in tagjs Views/tag.js `constructor()` (`iframe_tag.js` passing the element name).
-Or for creating <a> element with href in tagjs lib/logger.js `trackRedirect(eventData, options)`. 
+### 🥒create(name, attributesOrChildren = {}, children = [])   
+Builds DOM element(s), including children, and sets attributes. Can be called recursively to build DOM structures.  
+Used for creating element, for example the creative's `iframe` in tagjs Views/tag.js `constructor()` (`iframe_tag.js` passing the element name).  
+Or for creating <a> element with href in tagjs lib/logger.js `trackRedirect(eventData, options)`.   
 
-For example when we are tapping to panel,   
+For example when we are tapping to panel,     
 `<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_lp&cpv=1.6.0&hbt=6&pul=1""></a>`
-call button,    
+call button,      
 
    
 
-`<a href="https://go.vrvm.com/t?f=42&amp;c=42&amp;r=42&amp;adnet=42&amp;paid=42&amp;poid=42&amp;ui=42&amp;uis=42&amp;e=cta_call&amp;cpv=1.6.0&amp;hbt=19&amp;pul=18&amp;u=tel%3A555-324-5678"></a>`   
+`<a href="https://go.vrvm.com/t?f=42&amp;c=42&amp;r=42&amp;adnet=42&amp;paid=42&amp;poid=42&amp;ui=42&amp;uis=42&amp;e=cta_call&amp;cpv=1.6.0&amp;hbt=19&amp;pul=18&amp;u=tel%3A555-324-5678"></a>`    
 or  
 DAA(disclose) button. 
 `<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=disclose&o=daa&cpv=1.6.0&hbt=7&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F""></a>`
@@ -244,10 +244,10 @@ ct.dom.create('div', {'data-foo': 'bar'}, [
 ```
 
 _used in:_  
-_src/creative-toolkit/url.js - tagjs_
-_src/tagjs/controllers/app_expandable_ad.js - tagjs_
-_src/tagjs/lib/logger.js - tagjs _
-_src/tagjs/views/tag.js - tagjs_
+_src/creative-toolkit/url.js - tagjs_  
+_src/tagjs/controllers/app_expandable_ad.js - tagjs_  
+_src/tagjs/lib/logger.js - tagjs _  
+_src/tagjs/views/tag.js - tagjs_  
 
 
 
@@ -266,8 +266,8 @@ _used in: --_
 
 
 ### 🥒append(elOrSelector, child)
-Appends an element to another element or selector
-Used in tagjs Views/tag.js in `appendTo(selector)` function which is getting from controllers selector which is `<div class=vrvWrap>` for banners and `<body>` for panels and creating `<iframe>` element by given options appending to selector).  
+Appends an element to another element or selector.  
+Used in tagjs Views/tag.js in `appendTo(selector)` function which is getting from controllers selector which is `<div class=vrvWrap>` for banners and `<body>` for panels and creating `<iframe>` element by given options appending to selector).    
 
 example
 ```javascript
@@ -276,17 +276,17 @@ ct.dom.append(parent, child);
 ```
 
 _used in:_  
-_src/creative-toolkit/dom.js - tagjs_
-_src/tagjs/lib/logger.js - tagjs_
-_src/tagjs/views/tag.js - tagjs_
+_src/creative-toolkit/dom.js - tagjs_  
+_src/tagjs/lib/logger.js - tagjs_  
+_src/tagjs/views/tag.js - tagjs_  
 
 
 
 ### 🥒remove(el)
-Removes an element from the DOM.
-The main purpose of this function is destructing in tagjs, views/tag.js, `destruct()`.
-Tagjs, lib/logger.js `destruct()` function, for removing anchor tag (anchor tag is adding for trigger redirect - wen we are tapping to DAA button(disclose), to panel(cta-lp), to phone number on expandable map(cta-call), to direction on expandable map(cta_map)....
-Using also in mobile web interstitial controller in the `destruct()` method for removing friendly frame(TODO).
+Removes an element from the DOM.  
+The main purpose of this function is destructing in tagjs, views/tag.js, `destruct()`.  
+Tagjs, lib/logger.js `destruct()` function, for removing anchor tag (anchor tag is adding for trigger redirect - wen we are tapping to DAA button(disclose), to panel(cta-lp), to phone number on expandable map(cta-call), to direction on expandable map(cta_map)....  
+Using also in mobile web interstitial controller in the `destruct()` method for removing friendly frame(TODO).  
 
 example
 ```javascript
@@ -295,9 +295,9 @@ ct.dom.remove(el);
 ```
 
 used in:  
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
-src/tagjs/lib/logger.js - tagjs
-src/tagjs/views/tag.js - tagjs
+src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs  
+src/tagjs/lib/logger.js - tagjs  
+src/tagjs/views/tag.js - tagjs  
 
 
 
@@ -308,6 +308,8 @@ src/tagjs/views/tag.js - tagjs
 
 ### 🥒show(el)
 Removes display property from a given element (assumes it was previously `display:none;`).
+First use in tag.js, views/tag.js, `show` method. And from here using app expandable ad for showing panel and in the mraid ads.
+Using also here for animations and `toogle(el)` function.   
 
 example
 ```javascript
@@ -324,6 +326,7 @@ ct.domFx.show(el);
 
 ### 🥒hide(el)
 Sets `display:none;` on a given element.
+Using here for animations and `toogle(el)` function.  And in ads controllers in expanded close handlers.  
 
 example
 ```javascript
@@ -339,6 +342,7 @@ _src/tagjs/views/tag.js - tagjs_
 
 ### 🥒toggle(el)
 Toggles `display` property of a given element between `block` and `none`.
+A useless function :D. We can get only in tagjs, views/tag.js.
 
 example
 ```javascript
@@ -352,7 +356,8 @@ _src/creative-toolkit/dom.js - tagjs_
 
 
 ### 🥒transition(options = {})
-Low-level animation function. Accepts options object with optional callbacks and a duration property. The default duration is 400ms. Returns a promise object.
+Low-level animation function. Accepts options object with optional callbacks and a duration property. The default duration is 400ms. Returns a promise object.  
+Use here for `fadeIn(el)`, fadeOut(el), slideUp(el), slideDown(el), zoomIn(el), zoomOut(el).
 
 example
 ```javascript
@@ -382,8 +387,8 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 ### 🥒fadeIn(el)
-Transitions an elements `opacity` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
-
+Transitions an elements `opacity` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
+Use here for `animateIn(el, transition)`. 
 example
 ```javascript
 ct.domFx.fadeIn(el).then(function() {
@@ -397,7 +402,8 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 ### 🥒fadeOut(el)
-Transitions an elements `opacity` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+Transitions an elements `opacity` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
+Use here for `animateOut(el, transition)`. 
 
 example
 ```javascript
@@ -412,7 +418,8 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 
 ### 🥒slideIn(el)
-Transitions an elements `top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+Transitions an elements `top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
+Use here for `animateIn(el, transition)`.  
 
 example
 ```javascript
@@ -427,6 +434,7 @@ _used in: --_
 
 ### 🥒slideDown(el)
 Transitions an elements `top` property from 100% to -100% (slides it from the top down). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+Use here for `animateOut(el, transition)`.   
 
 example
 ```javascript
@@ -442,6 +450,7 @@ __src/creative-toolkit/domFx.js - tagjs__
 
 ### 🥒zoomIn(el)
 Transitions an elements `zoom` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+Use here for `animateIn(el, transition)`.  
 
 example
 ```javascript
@@ -457,6 +466,7 @@ _src/creative-toolkit/domFx.js - tagjs_
 
 ### 🥒zoomOut(el)
 Transitions an elements `zoom` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+Use here for `animateOut(el, transition)`.  
 
 example
 ```javascript
@@ -502,6 +512,7 @@ _src/tagjs/views/tag.js - tagjs_
 
 ### 🥒animate(el, transition)
 Higher level function over `animateIn` and `animateOut` that detects if an element is in view and applies the correct animation. If an element is `display:none;` it will `animateOut`, otherwise it will `animateIn`.
+A useless function :D. We can get only in tagjs, views/tag.js.
 
 example
 ```javascript
