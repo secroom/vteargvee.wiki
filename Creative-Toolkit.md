@@ -866,9 +866,22 @@ For assigning the current version.
 
 
 ## 📑 FILE: features.js
-Decoding the creative's `location.hash` we can get a lot of info about the creative. When this hash info is passing here we will talk in the second section. But now we can see here that from the location we are creating the most essential features object, where we are saving info about device type, info about mraid support, ad choices, and native close.
+Decoding the creative's `location.hash` we can get a lot of info about the creative. When this hash info is passing here we will talk in the second section. But now we can see here that from the location we are creating the most essential features object, where we are saving info about device type, info about mraid support, ad choices, and native close. 
+
+Used in tagjs controllers/factories/ad_factory.js in function `_useMraid(appmw)` for getting info about supporting mraid and select correct controller, but here hardcoded be falsy for mraid ://.
+
+Features using in ad_base.js controller for passing info in env field about device type(IOS or Android), mraid support, creative runs in verve sdk or no, and is preview or no.
+
+We can find usage in hooligan also. 
+In config.js `refreshLocation()` for android some versions (< 3.3.6) getting location works differently and function isIOS helps us to get correct device type. 
+Some tags use helpful functions of the `features` object.
+In the tilt.tag. That is unused tag.
+In the daa.tag for `requiresAdChoices`(display DAA tag or not).
+In the close-button.tag for features.nativeClose, if there are native close then creative should not show close button.
+In the canopy.tag for `transformTouchIgnoreZones(function)`. There are some differences between Android and IOS sizes and function isIOS helps us to get correct calculations.
+And in creatives scroll.js file in `getWindowScroll()` function.
 
 
 
 ## 📑 FILE: index.js
-Importing and exporting all data. When you change something here, please be sure that calling ct will not be changed, because the global object ‘`ct`’ using the hooligan, creatives, and maybe some other projects :)
+Importing and exporting all data. When you change something here, please be sure that calling `ct` will not be changed, because the global object ‘`ct`’ using in the hooligan, creatives, and maybe some other projects :)
