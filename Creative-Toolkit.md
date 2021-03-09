@@ -1,16 +1,16 @@
 Now let’s go dive into the code
-There are two sections. Let's start from src/creative-toolkit. 
-We can see many functions from creative-toolkit (ct) in the whole tag.js repository and hooligan, the functions also used in the creative-builder repository and maybe somewhere else, that I don’t know yet. I'll mention the lines of projects where functions are used.
+There are two sections. Let's start with src/creative-toolkit. 
+We can see many functions from creative-toolkit (ct) in the whole tag.js repository and hooligan, the functions also used in the creative-builder repository, and maybe somewhere else, that I don’t know yet. I'll mention the lines of projects where functions are used.
 
 ## 📑 FILE: dom.js
-Here  are many functions that are used in other functions and titled with very simple names, describing all their functionality.
+Here are many functions that are used in other functions and titled with very simple names, describing all their functionality.
 
 
 ### 🥝\_\_in\_\_(needle, haystack)
 Return the index of the element in the array.
 
-_used in:_
-_src/creative-toolkit/dom.js - tagjs_
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/dom.js - tagjs</sup>        
 
 
 
@@ -24,7 +24,7 @@ ct.dom.ready(function() {
 });
 ```
 
-_used in: --_
+<sup>used in: --</sup>
 
 
 
@@ -40,7 +40,7 @@ ct.dom.isNode(obj); // false
 ct.dom.isNode(node); // true
 ```
 
-_used in: --_
+<sup>used in: --</sup>
 
 
 
@@ -58,8 +58,8 @@ ct.dom.isElement(node); // true
 ct.dom.isElement(document.body); // true
 ```
 
-_used in: _
-_src/creative-toolkit/dom.js - tagjs_
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/dom.js - tagjs</sup>        
 
 
 
@@ -72,8 +72,8 @@ example
 ct.dom.elementOrFind('.foo') // <div class="foo"><div>
 ```
 
-_used in:_
- _src/creative-toolkit/dom.js - tagjs_
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/dom.js - tagjs</sup>        
 
 
 
@@ -87,8 +87,8 @@ ct.dom.find('#foo');
 ct.dom.find('.bar'); 
 ```
 
-_used in: _
-_src/creative-toolkit/dom.js - tagjs_
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/dom.js - tagjs</sup>        
 
 
 
@@ -101,7 +101,7 @@ example
 ct.dom.findAll('.foo');
 ```
 
-_used in: --_
+<sup>used in: --</sup>
 
 
 
@@ -121,7 +121,7 @@ or
 DAA(disclose) button. 
 `<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=disclose&o=daa&cpv=1.6.0&hbt=7&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F""></a>`   
   
-_(logs from mobile web, expandable, and not publishing creative)_
+(logs from mobile web, expandable, and not publishing creative)
   
 in controllers/app_expandable_ad.js `handleClick()` 
 TODO
@@ -134,8 +134,8 @@ ct.dom.attr(el, 'data-foo', 'bar'); //set
 ct.dom.attr(el, 'data-foo') // 'bar' //get
 ```
 
-_used in: _  
-_src/creative-toolkit/dom.js - tagjs_
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/dom.js - tagjs</sup>       
 
 
 
@@ -147,7 +147,7 @@ example
 ct.dom.addClass(el, 'foo');
 ```
 
-_used in: --_
+<sup>used in: -- </sup>
 
 
 
@@ -159,7 +159,7 @@ example
 ct.dom.removeClass(el, 'foo');
 ```
 
-_used in: --_
+<sup> used in: --</sup>
 
 
 
@@ -168,7 +168,7 @@ Sets or retrieves a style or object of style declarations from an element.
 
 Used in functions of creative-toolkit/domFx.js for hiding element, transitioning, animations...  
 Here in `create(name, attributesOrChildren = {}, children = [])`.  
-In mobile_web controllers for preventing parent scroll or enabling (TODO).  
+In mobileweb controllers for preventing parent scroll or enabling (TODO).  
 
 example
 ```javascript
@@ -177,12 +177,11 @@ ct.dom.style(el, 'height', '100px');
 ct.dom.style(el, {height: '100px', width: '100px'});
 ```
 
-_used in: _  
-_src/creative-toolkit/dom.js - tagjs_
-_src/creative-toolkit/domFx.js - tagjs_
-_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
-
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/dom.js - tagjs</sup>        
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>        
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>        
 
 
 ### 🥒unstyle(el, value) 
@@ -194,9 +193,8 @@ example
 ct.dom.unstyle(el, 'display');
 ```
 
-_used in:_  
-_src/creative-toolkit/domFx.js - tagjs_
-
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
 
 
 ### 🥒create(name, attributesOrChildren = {}, children = [])   
@@ -243,12 +241,11 @@ ct.dom.create('div', {'data-foo': 'bar'}, [
 */
 ```
 
-_used in:_  
-_src/creative-toolkit/url.js - tagjs_  
-_src/tagjs/controllers/app_expandable_ad.js - tagjs_  
-_src/tagjs/lib/logger.js - tagjs _  
-_src/tagjs/views/tag.js - tagjs_  
-
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/url.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/lib/logger.js - tagjs</sup>           
+<sup>src/tagjs/views/tag.js - tagjs</sup>          
 
 
 ### 🥒on(el, eventName, callback)
@@ -261,8 +258,7 @@ ct.dom.on(el, 'click', function() {
 });
 ```
 
-_used in: --_
-
+<sup>used in: --  </sup>
 
 
 ### 🥒append(elOrSelector, child)
@@ -275,11 +271,10 @@ ct.dom.append('.foo', child);
 ct.dom.append(parent, child);
 ```
 
-_used in:_  
-_src/creative-toolkit/dom.js - tagjs_  
-_src/tagjs/lib/logger.js - tagjs_  
-_src/tagjs/views/tag.js - tagjs_  
-
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/dom.js - tagjs</sup>          
+<sup>src/tagjs/lib/logger.js - tagjs</sup>          
+<sup>src/tagjs/views/tag.js - tagjs</sup>          
 
 
 ### 🥒remove(el)
@@ -294,11 +289,10 @@ var el = ct.dom.find('#main');
 ct.dom.remove(el);
 ```
 
-used in:  
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs  
-src/tagjs/lib/logger.js - tagjs  
-src/tagjs/views/tag.js - tagjs  
-
+<sup>used in:</sup>    
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/lib/logger.js - tagjs</sup>          
+<sup>src/tagjs/views/tag.js - tagjs</sup>          
 
 
 
@@ -318,10 +312,9 @@ ct.domFx.show(el);
 ```
 
 
-`used in: `  
-`src/creative-toolkit/domFx.js - tagjs`
-`src/tagjs/views/tag.js - tagjs`
-
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
+<sup>src/tagjs/views/tag.js - tagjs</sup>        
 
 
 ### 🥒hide(el)
@@ -334,10 +327,9 @@ var el = ct.dom.find('.button');
 ct.domFx.hide(el);
 ```
 
-_used in: _  
-_src/creative-toolkit/domFx.js - tagjs_
-_src/tagjs/views/tag.js - tagjs_
-
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
+<sup>src/tagjs/views/tag.js - tagjs</sup>        
 
 
 ### 🥒toggle(el)
@@ -350,9 +342,8 @@ var el = ct.dom.find('.button');
 ct.domFx.toggle(el);
 ```
 
-_used in:_  
-_src/creative-toolkit/dom.js - tagjs_
-
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/dom.js - tagjs</sup>        
 
 
 ### 🥒transition(options = {})
@@ -381,9 +372,8 @@ ct.domFx.transition({
 });
 ```
 
-_used in: _  
-_src/creative-toolkit/domFx.js - tagjs_
-
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
 
 
 ### 🥒fadeIn(el)
@@ -396,9 +386,8 @@ ct.domFx.fadeIn(el).then(function() {
 })
 ```
 
-_used in:_  
-_src/creative-toolkit/domFx.js - tagjs_
-
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
 
 
 ### 🥒fadeOut(el)
@@ -412,13 +401,12 @@ ct.domFx.fadeOut(el).then(function() {
 })
 ```
 
-_used in: _  
-_src/creative-toolkit/domFx.js - tagjs_
-
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>         
 
 
 ### 🥒slideIn(el)
-Transitions an elements `top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
+Transitions an elements` top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
 Use here for `animateIn(el, transition)`.  
 
 example
@@ -428,7 +416,7 @@ ct.domFx.slideUp(el).then(function() {
 })
 ```
 
-_used in: --_
+<sup>used in: --</sup>
 
 
 
@@ -443,9 +431,8 @@ ct.domFx.slideDown(el).then(function() {
 })
 ```
 
-__used in: _  _  
-__src/creative-toolkit/domFx.js - tagjs__
-
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
 
 
 ### 🥒zoomIn(el)
@@ -459,9 +446,8 @@ ct.domFx.zoomIn(el).then(function() {
 })
 ```
 
-_used in: _  
-_src/creative-toolkit/domFx.js - tagjs_
-
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
 
 
 ### 🥒zoomOut(el)
@@ -475,9 +461,8 @@ ct.domFx.zoomOut(el).then(function() {
 })
 ```
 
-_used in: _
-_src/creative-toolkit/domFx.js - tagjs_
-
+<sup>used in:</sup>     
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>        
 
 
 ### 🥒animateIn(el, transition)
@@ -489,10 +474,9 @@ ct.domFx.animateIn(el, 'zoom');
 ct.domFx.animateIn(el, 'slide');
 ```
 
-_used in:_  
-_src/creative-toolkit/domFx.js - tagjs_
-_src/tagjs/views/tag.js - tagjs_
-
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>          
+<sup>src/tagjs/views/tag.js - tagjs</sup>        
 
 
 ### 🥒animateOut(el, transition)
@@ -504,10 +488,9 @@ ct.domFx.animateOut(el, 'zoom');
 ct.domFx.animateOut(el, 'slide');
 ```
 
-_used in: _  
-_src/creative-toolkit/domFx.js - tagjs_
-_src/tagjs/views/tag.js - tagjs_
-
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/domFx.js - tagjs</sup>          
+<sup>src/tagjs/views/tag.js - tagjs</sup>        
 
 
 ### 🥒animate(el, transition)
@@ -520,11 +503,8 @@ ct.domFx.animate(el, 'slide');
 ct.domFx.animate(el, 'zoom');
 ```
 
-_used in: _  
-_src/tagjs/views/tag.js - tagjs_
-
-
-
+<sup>used in:</sup>     
+<sup>src/tagjs/views/tag.js - tagjs</sup>        
 
 
 ## 📑 FILE: message_man.js
@@ -545,23 +525,23 @@ ct.messages.subscribe('someMessage', function(data) {
 });
 ```
 
-_used in: _  
-_src/tagjs/controllers/app_expandable_ad.js - tagjs_
-_src/tagjs/controllers/banner_ad.js - tagjs_
-_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mraid_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
-_src/tagjs/controllers/ad_base.js - tagjs_
-_src/tagjs/controllers/bases/expandable_ad_base.js - tagjs_
-_src/tagjs/lib/visibility.js - tagjs_
-_src/tagjs/lib/window_bridge.js - tagjs_
+<sup>used in:</sup>     
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/ad_base.js - tagjs</sup>          
+<sup>src/tagjs/controllers/bases/expandable_ad_base.js - tagjs</sup>          
+<sup>src/tagjs/lib/visibility.js - tagjs</sup>          
+<sup>src/tagjs/lib/window_bridge.js - tagjs</sup>          
 
-_mraid-bridge.js - hooligan_
-_vrvsdk.js - hooligan_
-_tags/panel.tag - hooligan_
-_tags/verve-video.tag - hooligan_
+<sup>mraid-bridge.js - hooligan</sup>              
+<sup>vrvsdk.js - hooligan</sup>              
+<sup>tags/panel.tag - hooligan</sup>              
+<sup>tags/verve-video.tag - hooligan</sup>              
 
-_in_some_creative/scroll.js - National_Ad_Custom_
+<sup>in_some_creative/scroll.js - National_Ad_Custom</sup>  
 
 
 
@@ -576,12 +556,11 @@ var subscriptionId = ct.messages.subscribe('someMessage', function(data) {
 ct.messages.unsubscribe(subscriptionId);
 ```
 
-_used in: _
-_src/tagjs/controllers/ad_base.js - tagjs_
-_src/tagjs/lib/visibility.js - tagjs_
-_mraid-bridge.js - hooligan_
-_in_some_creative/scroll.js - National_Ad_Custom_
-
+<sup>used in:</sup>   
+<sup>src/tagjs/controllers/ad_base.js - tagjs</sup>        
+<sup>src/tagjs/lib/visibility.js - tagjs</sup>        
+<sup>mraid-bridge.js - hooligan</sup>            
+<sup>in_some_creative/scroll.js - National_Ad_Custom  
 
 
 ### 🥒publish(messageName, payload, targetWindow)
@@ -596,31 +575,30 @@ ct.messages.publish('someMessage');
 ct.messages.publish('someMessage', {foo: bar});
 ```
 
-_used in:_  
-_src/creative-toolkit/controllers/log.js - tagjs_
-_src/creative-toolkit/controllers/message_man.js - tagjs_
-_src/tagjs/controllers/app_expandable_ad.js - tagjs_
-_src/tagjs/controllers/app_interstitial_ad.js - tagjs_
-_src/tagjs/controllers/banner_ad.js - tagjs_
-_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
-_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
-_src/tagjs/controllers/mraid_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mraid_interstitial_ad.js - tagjs_
-_src/tagjs/controllers/ad_base.js - tagjs_
-_src/tagjs/lib/window_bridge.js - tagjs_
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/controllers/log.js - tagjs</sup>          
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/ad_base.js - tagjs</sup>          
+<sup>src/tagjs/lib/window_bridge.js - tagjs</sup>          
 
-_in_some_creative/scroll.js - National_Ad_Custom_
+<sup>in_some_creative/scroll.js - National_Ad_Custom  
 
-_cls.js - hooligan_
-_config.js - hooligan_
-_mraid-bridge.js - hooligan_
-_vrvsdk.js - hooligan_
-_tags/banner.tag- hooligan_
-_tags/canopy.tag- hooligan_
-_tags/close-button.tag- hooligan_
-_tags/panel.tag- hooligan_
-
+<sup>cls.js - hooligan</sup>            
+<sup>config.js - hooligan</sup>            
+<sup>mraid-bridge.js - hooligan</sup>            
+<sup>vrvsdk.js - hooligan</sup>            
+<sup>tags/banner.tag- hooligan</sup>            
+<sup>tags/canopy.tag- hooligan</sup>            
+<sup>tags/close-button.tag- hooligan</sup>            
+<sup>tags/panel.tag- hooligan</sup>     
 
 
 ### 🥒broadcast(messageName, payload)
@@ -637,47 +615,39 @@ ct.messages.subscribe('clsData', function(data) {
 });
 ```
 
-_used in:_  
-_src/creative-toolkit/controllers/message_man.js - tagjs_
-
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>    
 
 
 ### 🥒registerWindow(otherWindow)
 We are pushing otherWindow in the _otherWindows array. And then from them calling postMessage to all windows if we are broadcasting or publishing without target window :)
 
-_used in:_  
-_src/creative-toolkit/controllers/message_man.js - tagjs_
-_src/tagjs/controllers/app_expandable_ad.js - tagjs_
-_src/tagjs/controllers/app_interstitial_ad.js - tagjs_
-_src/tagjs/controllers/banner_ad.js - tagjs_
-_src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs_
-_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
-_src/tagjs/controllers/mraid_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mraid_interstitial_ad.js - tagjs_
-
-
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_interstitial_ad.js - tagjs</sup>          
 
 
 ### 🥒isWindowRegistered(otherWindow)
 Checking existence given window.
 
-_used in:_. 
-_src/creative-toolkit/controllers/message_man.js - tagjs_
-_src/creative-toolkit/controllers/messages.js - tagjs_
-
-
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
+<sup>src/creative-toolkit/controllers/messages.js - tagjs</sup>          
 
 
 ### 🥝_handleWindowMessage(messageObject)
 
 If the argument has broadcast and rebroadcast options then data are publishing from all items _otherWindows array. Else calling callback functions of the _listeners array items with message payload.
 
-_used in:_  
-_src/creative-toolkit/controllers/message_man.js - tagjs_
-
-
-
+<sup>used in:</sup>        
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
 
 
 📑 FILE: log.js
@@ -694,11 +664,11 @@ ct.log.track('cta_swipe', {o: slideNumber});
  in_some_creative/scroll.js - National_Ad_Custom
  in_some_creative/panel.js - National_Ad_Custom
 
- tags/canopy.tag- hooligan
- tags/click-tracker.tag- hooligan
- tags/daa.tag- hooligan
- tags/mapbox-direction.tag- hooligan
-tags/verve-video.tag- hooligan
+ tags/canopy.tag- hooligan</sup>            
+ tags/click-tracker.tag- hooligan</sup>            
+ tags/daa.tag- hooligan</sup>            
+ tags/mapbox-direction.tag- hooligan</sup>            
+tags/verve-video.tag- hooligan</sup>            
 ```
 
 
@@ -735,16 +705,14 @@ ct.query.encode(nested); // foo=bar&artists[kanye]=west&artists[justin]=beiber
 ct.query.encode(arrayValue); // foo=bar&artists[]=kanye&artists[]=justin
 ```
 
+<sup>used in:</sup>        
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>          
 
-_used in:_  
-_src/tagjs/controllers/banner_ad.js - tagjs_
-_src/tagjs/controllers/app_expandable_ad.js - tagjs_
-_src/tagjs/controllers/mraid_banner_ad.js - tagjs_
-
-_src/tagjs/controllers/bases/expandable_ad_base.js - tagjs_
-_src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs_
-_src/tagjs/lib/event_factory.js - tagjs_
-
+<sup>src/tagjs/controllers/bases/expandable_ad_base.js - tagjs</sup>          
+<sup>src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs</sup>          
+<sup>src/tagjs/lib/event_factory.js - tagjs</sup>          
 
 
 ### 🥒decode(str)
@@ -759,10 +727,10 @@ ct.query.decode(basicQuery); // {foo: 'bar', kanye: 'west'}
 ct.query.decode(nestedQuery); // {foo: "bar", artists[kanye]: "west", artists[justin]: "beiber"}
 ```
 
-_used in:_  
-_src/creative-toolkit/features.js - tagjs_
-_src/creative-toolkit/util.js - tagjs_
-_config.js - hooligan_
+<sup>used in:</sup>        
+<sup>src/creative-toolkit/features.js - tagjs</sup>          
+<sup>src/creative-toolkit/util.js - tagjs</sup>          
+<sup>config.js - hooligan</sup>              
 
 
 ### 🥝_flatten
@@ -772,11 +740,10 @@ Example
 ```javascript
 var obj = {foo: {bar: {kanye: 'west'}}};
 obj = this._flatten(obj); //  'foo[bar][kanye]': 'west'
-used in:
-src/creative-toolkit/query.js - tagjs
 ```
 
-
+<sup>used in:</sup>  
+<sup>src/creative-toolkit/query.js - tagjs</sup>      
 
 
 📑 FILE: url.js
@@ -800,11 +767,10 @@ interface.port // ""
 interface.protocol // https:
 ```
 
-_used in:_  
-_src/tagjs/util.js - tagjs_
-_tags/map.tag - hooligan_
-
-
+<sup>used in:</sup>        
+<sup>src/tagjs/util.js - tagjs</sup>          
+<sup>_tags/map.tag - hooligan</sup>              
+ 
 
 ### 🥒chain(urls)
 Chaining urls.
@@ -815,12 +781,8 @@ var chainedUrls = ct.url.chain(['https://google.com?url=', 'https://papajohns.co
 // https%3A%2F%2Fgoogle.com%3Furl%3Dhttps%3A%2F%2Fpapajohns.com
 ```
 
-_used in: _  
-_src/tagjs/lib/event_factory.js - tagjs_
-
-
-
-
+<sup>used in:</sup>  _  
+<sup>src/tagjs/lib/event_factory.js - tagjs</sup>          
 
 
 📑 FILE: util.js
@@ -835,10 +797,9 @@ ct.util.isObject([1, 2]); // false
 ct.util.isObject('foo'); // false
 ```
 
-_used in:_  
-_src/tagjs/dom.js - tagjs_
-_src/tagjs/util.js - tagjs_
-
+<sup>used in:</sup>        
+<sup>src/tagjs/dom.js - tagjs</sup>          
+<sup>src/tagjs/util.js - tagjs</sup>          
 
 
 ### 🥒isArray(arg)
@@ -851,14 +812,13 @@ ct.util.isObject({}); // false
 ct.util.isObject('foo'); // false
 ```
 
-_used in:_  
-_tags/canopy.tag- hooligan_
-_tags/mapbox.tag- hooligan_
-_src/creative-toolkit/dom.js - tagjs_
-_src/creative-toolkit/query.js - tagjs_
-_src/creative-toolkit/util.js - tagjs_
-_src/creative-toolkit/window_bridge.js - tagjs_
-
+<sup>used in:</sup>     
+<sup>_tags/canopy.tag - hooligan</sup>  
+<sup>_tags/mapbox.tag - hooligan</sup>  
+<sup>src/creative-toolkit/dom.js - tagjs</sup>  
+<sup>src/creative-toolkit/query.js - tagjs</sup>  
+<sup>src/creative-toolkit/util.js - tagjs</sup>  
+<sup>src/creative-toolkit/window_bridge.js - tagjs</sup>  
 
 
 ### 🥒extend(obj)
@@ -872,16 +832,15 @@ ct.util.extend({}, {foo: 'bar'}, {kanye: 'west'}); // {foo: 'bar', kanye: 'west'
 ```
 
 
-_used in:_  
-_mapbox-gljs.js - hooligan_
+<sup>used in:</sup>        
+<sup>_mapbox-gljs.js - hooligan</sup>              
 
-_src/creative-toolkit/log.js - tagjs_
-_src/tagjs/controllers/bases/ad_base.js - tagjs_
-_src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs_
-_src/tagjs/lib/logger.js - tagjs_
-_src/tagjs/models/config.js - tagjs_
-_src/tagjs/views/creative_tag.js - tagjs_
-
+<sup>src/creative-toolkit/log.js - tagjs</sup>          
+<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>          
+<sup>src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs</sup>          
+<sup>src/tagjs/lib/logger.js - tagjs</sup>          
+<sup>src/tagjs/models/config.js - tagjs</sup>          
+<sup>src/tagjs/views/creative_tag.js - tagjs</sup>          
 
 
 ## 📑 FILE: entry.js
