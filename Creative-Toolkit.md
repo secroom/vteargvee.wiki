@@ -655,12 +655,15 @@ If the argument has broadcast and rebroadcast options then data are publishing f
 
 ### 🥒track(eventName, params = {}, options = {})
 Track an event to Verve's Event Service.
+This function mostly used in hooligan. For example in hooligan tags/daa.tag, 
+here tracked "disclose" event and passing to params redirectUrl and object- "daa", then track function publishing "track" event with data and it's catching in tagjs controllers/bases/ad_base.js when it is subscriing to track and using handleTrack method and by passing argument it'is firing pixel. As ad_base is the base of all ads, then all ads are subscribing to this event.
+Track function is used in following files for the same purpose
 
 example
 ```javascript
 ct.log.track('cta_tap');
 ct.log.track('cta_swipe', {o: slideNumber});
-
+```
  in_some_creative/scroll.js - National_Ad_Custom
  in_some_creative/panel.js - National_Ad_Custom
 
@@ -668,8 +671,8 @@ ct.log.track('cta_swipe', {o: slideNumber});
  tags/click-tracker.tag- hooligan</sup>            
  tags/daa.tag- hooligan</sup>            
  tags/mapbox-direction.tag- hooligan</sup>            
-tags/verve-video.tag- hooligan</sup>            
-```
+ tags/verve-video.tag- hooligan</sup>            
+
 
 
 
@@ -679,6 +682,7 @@ tags/verve-video.tag- hooligan</sup>
 
 ### 🥒encode(obj = {})
 Flattens and then builds a query string from an object. Supports nested objects and objects with arrays as values.
+Using for getting url params and handle events. For example in tagjs lib/event_factory.js `_buildVerveEventUrl(data)` function or in the thagjs controllers/app_expandable_ad.js `handleClick()` we are encoding expandedParams and using for creating `<a>` element with url (where is the encoded params) and dispatching event. In the following files it used for the same purpose.
 
 example
 ```javascript
@@ -717,6 +721,7 @@ ct.query.encode(arrayValue); // foo=bar&artists[]=kanye&artists[]=justin
 
 ### 🥒decode(str)
 Builds an object from a query string. Unfortunately, this does not support query strings with arrays as values (third example for `ct.query.encode`), as there is no way to differentiate the key when building an object.
+When we are passing some params to url, we have some information in these params and for executing them we use `decode(str)` for example in tagjs creative-toolkit/features.js we decoding the params and getting info about device type, mraid support, ad choice requires...
 
 example
 ```javascript
@@ -734,7 +739,8 @@ ct.query.decode(nestedQuery); // {foo: "bar", artists[kanye]: "west", artists[ju
 
 
 ### 🥝_flatten
-Flattens object
+Flattens object.
+`_flatten()` uses here for right encoding. 
 
 Example
 ```javascript
@@ -751,6 +757,7 @@ obj = this._flatten(obj); //  'foo[bar][kanye]': 'west'
 
 ### 🥒parse(urlString)
 Wraps are given URL with an interface to query many different properties.
+It is use in tagjs tagjs/util.js `configParams()`. 
 
 example
 ```javascript
@@ -768,12 +775,11 @@ interface.protocol // https:
 ```
 
 <sup>used in:</sup>        
-<sup>src/tagjs/util.js - tagjs</sup>          
-<sup>_tags/map.tag - hooligan</sup>              
+<sup>src/tagjs/util.js - tagjs</sup>                       
  
 
 ### 🥒chain(urls)
-Chaining urls.
+Chaining urls. Used in tagjs tagjs/lib/event_factory.js in _buildUrlChain(urls). TODO
 
 example
 ```javascript
