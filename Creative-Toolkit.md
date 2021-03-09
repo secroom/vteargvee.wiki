@@ -650,7 +650,7 @@ If the argument has broadcast and rebroadcast options then data are publishing f
 <sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
 
 
-📑 FILE: log.js
+## 📑 FILE: log.js
 
 
 ### 🥒track(eventName, params = {}, options = {})
@@ -675,7 +675,7 @@ tags/verve-video.tag- hooligan</sup>
 
 
 
-📑 FILE: query.js
+## 📑 FILE: query.js
 
 ### 🥒encode(obj = {})
 Flattens and then builds a query string from an object. Supports nested objects and objects with arrays as values.
@@ -746,7 +746,7 @@ obj = this._flatten(obj); //  'foo[bar][kanye]': 'west'
 <sup>src/creative-toolkit/query.js - tagjs</sup>      
 
 
-📑 FILE: url.js
+## 📑 FILE: url.js
 
 
 ### 🥒parse(urlString)
@@ -785,7 +785,7 @@ var chainedUrls = ct.url.chain(['https://google.com?url=', 'https://papajohns.co
 <sup>src/tagjs/lib/event_factory.js - tagjs</sup>          
 
 
-📑 FILE: util.js
+## 📑 FILE: util.js
 
 ### 🥒isObject(obj)
 Determine if a given value is an object. Returns a boolean
