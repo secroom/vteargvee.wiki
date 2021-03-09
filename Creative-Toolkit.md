@@ -788,7 +788,8 @@ var chainedUrls = ct.url.chain(['https://google.com?url=', 'https://papajohns.co
 ## 📑 FILE: util.js
 
 ### 🥒isObject(obj)
-Determine if a given value is an object. Returns a boolean
+Determine if a given value is an object. Returns a boolean.
+Used in tagjs creative-toolkit/dom.js in `style()` function for determining second argument object or no. And here in the `extend(obj)` function for the same purpose.
 
 example
 ```javascript
@@ -823,6 +824,7 @@ ct.util.isObject('foo'); // false
 
 ### 🥒extend(obj)
 Extend an object with another object. Takes infinite objects as arguments. Supports nested objects. The function should extend the base object with key values from source objects and override values in the base with values from the sources.
+Using only in tagjs project for extending objects in following files.
 
 example
 ```javascript
