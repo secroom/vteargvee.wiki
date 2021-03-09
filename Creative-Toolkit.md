@@ -664,14 +664,17 @@ example
 ct.log.track('cta_tap');
 ct.log.track('cta_swipe', {o: slideNumber});
 ```
- in_some_creative/scroll.js - National_Ad_Custom
- in_some_creative/panel.js - National_Ad_Custom
 
- tags/canopy.tag- hooligan</sup>            
- tags/click-tracker.tag- hooligan</sup>            
- tags/daa.tag- hooligan</sup>            
- tags/mapbox-direction.tag- hooligan</sup>            
- tags/verve-video.tag- hooligan</sup>            
+ <sup>used in:</sup>   
+ <sup>in_some_creative/scroll.js - National_Ad_Custom</sup>  
+ <sup>in_some_creative/panel.js - National_Ad_Custom</sup>  
+
+
+ <sup>tags/canopy.tag- hooligan</sup>       
+ <sup>tags/click-tracker.tag- hooligan</sup>          
+ <sup>tags/daa.tag- hooligan</sup>          
+ <sup>tags/mapbox-direction.tag- hooligan</sup>  
+ <sup>tags/verve-video.tag- hooligan</sup>  
 
 
 
