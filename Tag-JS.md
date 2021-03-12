@@ -143,6 +143,7 @@ Looking for current script on document and returning.
 
 ### 🥒configParams()  
 Getting the current script from currentScript function and parsing with ct.url.parse. Returning url search params in decoded format with ct.query.decode function.  
+  
 <sup>used in: --</sup>  
 
 
@@ -161,14 +162,14 @@ This function returns top.document.body via parentBody function.
 ### 🥒parentWindow()
 This function returns top.window.  
 
-<sup>used in:</sup>  
+<sup>used in:</sup>   
 <sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
 <sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>  
 
 ### 🥒parentDocument()  
 This function returns top.document.  
 
-<sup>used in:</sup> 
+<sup>used in:</sup>  
 <sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
 <sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>  
 
@@ -176,10 +177,10 @@ This function returns top.document.
 ### 🥒body()
 This function returns a document body.  
 
-<sup>used in:</sup> 
-<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup> 
-<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup> 
-<sup>src/tagjs/lib/logger.js - tagjs</sup> 
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>  
+<sup>src/tagjs/lib/logger.js - tagjs</sup>  
 
 
 ### 🥒parentBody()  
