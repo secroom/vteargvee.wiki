@@ -5,86 +5,86 @@ The short workflow of tag.js you can find here.
 ## 📑 FILE: index.js
 Importing and exporting all data. When you change something here, please be sure that calling `Verve` will not be changed, because the global object `Verve` is used in the hooligan, creatives, and maybe some other projects :)
 
-📑 FILE: entry.js
+## 📑 FILE: entry.js
 Here we are importing expose-loader and making `Verve` object global.
 The expose-loader allows to expose a module (in whole or in part) to global object (self, window and global).
 
-📑 FILE: version.js
+## 📑 FILE: version.js
 For assigning current version.
 
-📑 FILE: config.js
+## 📑 FILE: config.js
 Here we can find two arrays
 VALID_EVENTS and 
 PULSE_EVENTS where are all possible events that creative can have and trigger.
 
 
-**'imp'**
+🏓 **'imp'**  
 Formerly "adimp", this is an impression event. Any time a banner is rendered, the event tracker should fire this request. "Rendered" means that the creative actual rendered on a user's device.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API) 
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API) 
 
-**'imp_poi'**  
+🏓 **'imp_poi'**  
 POI specific event. Originally the POI information was bundled with the imp event, but we've recently discovered that if VLS may not always return a timely response. The imp event will fire first and the imppoi will fire when we receive the VLS response. In the situation where VLS doesn't respond, an error event should be sent.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)
 
-**'click'**  	
+🏓 **'click'**  	
 The first tap on the banner. Can lead to a landing page or an expanded panel. Expanded panels were known as "ExpandImp" but we should just consolidate this to a click.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)
 
-**'cta_tap'**  
+🏓 **'cta_tap'**  
 Call to action-tap. This describes a tap on a page but doesn't direct the user to an external location. The object will specify what was specifically tapped. In the example of a JCP creative, a user can tap the logo to change the brand they want to view. Each brand is a different object such as jcp, fiesta, or cosmo.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)   
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411524612/2013-05-01+Samsung+Project+J+-+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)   
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411524612/2013-05-01+Samsung+Project+J+-+Production+Page)  
 
-**'cta_face'**  
+🏓 **'cta_face'**  
 When tapping FB Like button.   
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411523907/2013-03-25+Firefly+Campaign+Production+Page)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411523907/2013-03-25+Firefly+Campaign+Production+Page)
   
-**'cta_call'**  
+🏓 **'cta_call'**  
 Click cta_call, phone number should pop up like from cls response and cta_call event should be fired once.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077018691/Tag+Builder+QA)  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077018691/Tag+Builder+QA)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
 
-**'cta_cal'**  
+🏓 **'cta_cal'**  
 When tapping on Add to Calendar button (Important: the calendar event should be dynamically created to match the month, day & time of the event shown on the panel - this is the first time we have done dynamic iCal file creation since there are about 50 individual calendar items needed).  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518028/2013-02-14+Cub+Cadet+Production+Page)  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518028/2013-02-14+Cub+Cadet+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
 
-**'cta_map'**  
+🏓 **'cta_map'**  
 Click cta_map, should be redirected to map with address like from cls response, map is in the panel.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
 
-**'refresh'**
+🏓 **'refresh'**
 This was formerly labeled as cta_refresh, however it was never user initiated. We removed the cta pre-fix to correctly capture the intent.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
-[read comments](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read comments</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)  
 
-**'cta_tap_refresh'**  
+🏓 **'cta_tap_refresh'**  
 Call to action-tap for user to update their location voluntarily. This event only fires when the user taps yes on the secondary OS prompt. For this event to fire-two taps have to occur-the tap to refresh voluntarily and the tap on the OS to use location. 
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
-[read comments](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read comments</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)  
 
-**'cta_twit'**  
+🏓 **'cta_twit'**  
 Event when tapping Twitter icon or on click to Twitter share. 
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518491/2012-01-21+McDonalds+MBO+5+for+5+Production+Page)  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1116568917/VLM+DataSphere+-+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518491/2012-01-21+McDonalds+MBO+5+for+5+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1116568917/VLM+DataSphere+-+Production+Page)  
 
-**'cta_lp'**  
+🏓 **'cta_lp'**  
 Event firing when we clicking anywhere on the panel (landing page).  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518763/2013-05-13+USAA+Life+Sweeps+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518763/2013-05-13+USAA+Life+Sweeps+Production+Page)  
 
-**'cta_video'**  
+🏓 **'cta_video'**  
 Call to action-tap to launch video. The cta_video – gets triggered any time video play() happens.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518033/2013-02-13+Wilson+Electronics+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518033/2013-02-13+Wilson+Electronics+Production+Page)  
   
-**'cta_swipe'**  
+🏓 **'cta_swipe'**  
 This event indicates the interaction when a use moves through a gallery. Each "swipe" is an interaction when they view the next picture/page/image.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)
 
-**'cta_save_coupon'**  
+🏓 **'cta_save_coupon'**  
 Call to action-tap to save image / coupon. Optionally the object param can be used to specify what type of coupon was downloaded.  
-[read here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
   'cta_email',  
   'video0',  
   'video25',  
