@@ -273,44 +273,36 @@ Example is
 
 ## 📑 FILE: lib/logger.js
 
-_isValidEvent(name, eventList = VALID_EVENTS)
+### 🥝_isValidEvent(name, eventList = VALID_EVENTS)  
+
 Logging the name we are getting event names by action.
 E.g 
-imp
-Imp_poi
-click
-cta_scroll_map
-cta_swipe_poi
-
-And filtering with function __in__
-Function returns true if event name matching to a item from VALID_EVENTS
-If yes → we are returning true
-If splitting name we get some array with > 1 length then we must check the existence of all events with __in__ function, then return true or false depending on event names existence in VALID_EVENTS.
+`imp`  
+`imp_poi`  
+`click`  
+`cta_scroll_map`  
+`cta_swipe_poi`  
 
 
-_createClickEvent()
-Creating event for ios and non ios :D 
+And filtering with function `__in__`.  
+Function returns true if event name matching to some item from `VALID_EVENTS`.  
+If yes → we are returning `true`.  
+If splitting name we get some array with > 1 length then we must check the existence of all events with `__in__` function, then return `true` or `false` depending on event names existence in `VALID_EVENTS`.
 
 
-_updateAnchor(href)
+### 🥝_createClickEvent()
+Creating event for ios and all types devices except IOS :D 
+
+
+### 🥝_updateAnchor(href)
 Updating an element href by argument.
 
+### 🍊constructor(options = {}, timer = null, pulseTimer = null)
 
+Logging -  
 
-
-
-
-
-
-
-
-
-constructor(options = {}, timer = null, pulseTimer = null)
-
-Logging 
-
-options - 
-	cpv: "1.6.0"
+```json options -   
+cpv: "1.6.0"
 isAndroid: false
 isIOS: false
 isPreview: false  TODO
@@ -318,137 +310,154 @@ mraid: true
 trackBase: "https%3A%2F%2Fgo.vrvm.com%2Ft%3Ff%3D42%26c%3D42%26r%3D42%26adnet%3D42%26paid%3D42%26poid%3D42%26ui%3D42%26uis%3D42"
 trackClick: ""
 trackImp: ""
-vrvsdk: true
-timer - 
-{started: true, offset: 0, startTime: 1613665883130}
-
-pulseTimer - 
-{started: false, offset: 0}
+vrvsdk: true ```  
 
 
-If we have not baseUr -- throw "Must pass trackBase to Logger"
+timer -  
+```json
+{
+  started: true, 
+  offset: 0, 
+  startTime: 1613665883130
+}
+```  
 
-params
-
-    this.baseUrl = decodeURIComponent(decodeURIComponent(options.trackBase));
-    if (options.dfpUrl) { this.dfpUrl = options.dfpUrl; }
-
-    this.timer = timer;
-    this.pulseTimer = pulseTimer;
-
-    this.ctaCount = 0;
-    this.implyClickOnCta = options.implyClickOnCta || false;
-    this.trackImp = options.trackImp || options.thirdPartyImp;
-    this.trackClick = options.trackClick || options.thirdPartyClick;
-    this.anchor = ct.dom.create('a');
-    this.options = options;
-
-Here we are appending this.anchor to tag.util.body(), if options.isPreview is true else to tag.util parentBody(). But I am logging isPreview in a banner and expandable and in these two cases it is false. I don't know when it has true value. I hardcoded false to true and notice```
-isPreview - false
-<a> element is in the main html document
-isPreview - true 
-<a> element is in nested iframe, where is 
+pulseTimer -  
+```json
+{
+  started: false, 
+  offset: 0
+}
+```  
 
 
+If we have not `baseUrl` -- throw `"Must pass trackBase to Logger"`  
+
+**params**  
+```javascript 
+this.baseUrl = decodeURIComponent(decodeURIComponent(options.trackBase));
+
+if (options.dfpUrl) { this.dfpUrl = options.dfpUrl; }
+this.timer = timer;
+this.pulseTimer = pulseTimer;
+
+this.ctaCount = 0;
+this.implyClickOnCta = options.implyClickOnCta || false;
+this.trackImp = options.trackImp || options.thirdPartyImp;
+this.trackClick = options.trackClick || options.thirdPartyClick;
+this.anchor = ct.dom.create('a');
+this.options = options;
+```  
+
+Here we are appending `this.anchor` to `tag.util.body()`, if `options.isPreview` is `true` else to `tag.util` `parentBody()`. But I am logging isPreview in a banner and expandable and in these two cases it is false. It can be true only from `demo.html`. I hardcoded false to true in function and notice - 
+**`isPreview` - `false`**  
+`<a>` element is in the main html document  
+**`isPreview` - `true`**  
+`<a>` element is in nested iframe, where is  
+There is also difference --  
+if `isPreview` - `true`, then anchor tag have attribute `target="_blank"`  
+
+```html 
 <div id="app-nav"></div>
 <div id="app"></div>
 <div id="vrvWrapContainer"></div>
 <a></a>
-TODO where the isPreview is true 
+```
 
 
-used in:
-src/tagjs/controllers/bases/ad_base.js - tagjs
-src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs
-
-
-
-
-defaultParams()
-Here we are returning an object  {cpv: tag.version}
-And if we have this.timer we are adding also params.hbt = this.timer.getDuration()
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
+<sup>src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs</sup>  
 
 
 
 
-destruct()
-Removing anchor tag via ct.dom.remove.
+### 🥒defaultParams()  
+The function is returning an object  `{cpv: tag.version}`.  
+And if we have `this.timer` we are adding also `params.hbt = this.timer.getDuration()`.  
+
+
+
+
+### 🥒destruct()  
+Function is removing anchor tag via `ct.dom.remove`.
+```javascript
 This.anchor = null
+```
 
 
-trackPixel(eventName, params = {})
-If event name is not matching to list of config file -- throw "Invalid event name"
-TODO I can’t say  when is calling track pixel ::: in every action,,,but after banner show we can notice the second call with poi_imp, the first is “imp” (event name),,,,maybe I can ask to Arevik 
-Using ct.util.extend we are joining params with this.defaultParams()
+### 🥒trackPixel(eventName, params = {})  
+If event name is not matching to list of config file -- throw `"Invalid event name"`.   
+Using `ct.util.extend` we are joining params with `this.defaultParams()`
 
 
-Logs Before calling the ct.util.extend: 
-At the first:
-Params: -- {cpv: "1.6.0", hbt: 0}
-defaultParams: --  {cpv: "1.6.0", hbt: 0}
 
-Then:
-Params: -- {cpv: "1.6.0", hbt: 1, lat: 33.1785, long: -117.3301, poi: 9090937, x: 3.34}
-defaultParams: --  {cpv: "1.6.0", hbt: 1}
-
-Tapping on banner:
-Params: -- {cpv: "1.6.0", hbt: 44, pul: 0}
-defaultParams: --  {cpv: "1.6.0", hbt: 44}
-
+**Logs Before calling the** `ct.util.extend`:  
+At the first:   
+Params: -- `{cpv: "1.6.0", hbt: 0}`  
+defaultParams: --  `{cpv: "1.6.0", hbt: 0}`  
 
 Then:
-Params: -- {cpv: "1.6.0", hbt: 52, pul: 8}
-defaultParams: --  {cpv: "1.6.0", hbt: 52}
+Params: -- `{cpv: "1.6.0", hbt: 1, lat: 33.1785, long: -117.3301, poi: 9090937, x: 3.34}`   
+defaultParams: --  `{cpv: "1.6.0", hbt: 1}`  
 
-Tapping to the map slider:
-Params: -- {cpv: "1.6.0", hbt: 57, o: "poi2", pul: 14}
-defaultParams: --  {cpv: "1.6.0", hbt: 57}
-….
-
-
-Now we must add pulseTimer,,,but pulseTimer adding only if event name is matching with list of config’s PULSE_EVENTS and the event name is not 'visibility:false'  (TODO I can’t find a circumstance when I can get this event name). Actually it is starting from expandable or interstitial,pulse is not counting on banner.
+Tapping on banner:  
+Params: -- `{cpv: "1.6.0", hbt: 44, pul: 0}`  
+defaultParams: --  `{cpv: "1.6.0", hbt: 44}`  
 
 
-Now, we are creating an data object with eventName,
-      eventParams: params,
-      baseUrl: this.baseUrl
-Please remember this object, because in the end of this function we must use
+Then:  
+Params: -- {cpv: "1.6.0", hbt: 52, pul: 8}`  
+defaultParams: --  {cpv: "1.6.0", hbt: 52}`  
 
-Then we test the cta string for a match in an event name and if yes we are increasing this.ctaCount by 1. But before that if our this.implyClickOnCta is true (TODO I don't know when it is true, because we don't have such as data in our options and there are by default value - false )  and our ctaCount is 0 we are changing event name on `click|${eventName}`and giving to our data,that we must remember.  TODO(I don't know why)
+Tapping to the map slider:  
+Params: -- {cpv: "1.6.0", hbt: 57, o: "poi2", pul: 14}`  
+defaultParams: --  {cpv: "1.6.0", hbt: 57}`  
+….  
 
 
-If our string is not contain cta but contain imp 😋😋😋 and moreover we have trackImp
-We are firing impression by very interest way, we are making Image element with trackImp(this is url, and we are getting this from tag integration from options.thirdPartyClick) source and assigning our event to this url 🤗🤗.
+Now we must add `pulseTimer`. But `pulseTimer` adding only if event name is matching with list of config’s `PULSE_EVENTS` and the event name is not `'visibility:false'`. Pulse timer starts after the first action/event on creative. Usually it is the click event on banner, when we want to open the expandable panel.  
 
-But if our string is not contain neither cta nor imp and not even click,,o noooo 
-Let's  imagine that it is contain click :))
-We are checking two things:
-If we have dfpUrl we are giving to our data, that we must remember -- data.dfpUrl = this url :D 
-(TODO) I don’t know for what it is and why we are using dfpUrl, but it must come from tag integration.
-If we have a trackClick then we are firing image with track click url:
-(TODO) I don’t know for what it is and why we are using dfpUrl, but it must come from tag integration.
+Now, we are creating an data object with `eventName`,
+```javascript
+eventParams: params,
+baseUrl: this.baseUrl
+```  
 
-And in the end if our string is not contain neither cta nor imp and not even click we just firing an image with EventFactory.build(data)
+-Please remember this object, because in the end of this function we must use.-
+
+Then we test the cta string for a match in an event name and if yes we are increasing this.ctaCount by 1. But before that if our this.implyClickOnCta is true (TODO I don't know when it is true, because we don't have such as data in our options and there are by default value - false )  and our ctaCount is 0 we are changing event name on `click|${eventName}` and giving to our data, that we must remember.  
+
+
+If our string is not contain `cta` but contain `imp` 😋😋😋 and moreover we have `trackImp`
+We are firing impression by very interest way, we are making `Image` element with trackImp(this is url, and we are getting this from tag integration from `options.thirdPartyClick`) source and assigning our event to this url 🤗🤗.  
+
+But if our string is not contain neither `cta` nor `imp` and not even `click`,,o noooo 
+
+We are checking two things:  
+If we have `dfpUrl` we are giving to our data, that we must remember -- `data.dfpUrl = this.url` :D 
+(TODO) I don’t know for what it is and why we are using `dfpUrl`, but it must come from tag integration.
+If we have a `trackClick` then we are firing image with track click url:
+
+And in the end if our string is not contain neither `cta` nor `imp` and not even `click` we just firing an image with `EventFactory.build(data)`
 source. Tadamm! the data here, in our magic build method :D yuhuuu
 
 
-trackChain(...events)
-This function is only called by ad_base, banner_ad.js,mraid_banner_ad.js, mraid_expandable_ad.js, and mraid_interstitial_ad.js. I can only run with banner_ad.js because 
-In ad_base it is only if (redirectUrl || type === 'redirect') and with mraid creatives I can’t, because of ad_factory
- _useMraid(appmw) {
-    // return appmw === 'app' && ct.features.mraid;
-    return false;
-  },
-The function is calling this.trackRedirect(events);
+### 🥒trackChain(...events)
+This function is called by ad_base, banner_ad.js ,mraid_banner_ad.js, mraid_expandable_ad.js, and mraid_interstitial_ad.js. 
+The function is calling `this.trackRedirect(events)`;
 
-mraidTrackChain(...events)
+
+### 🥒mraidTrackChain(...events)
 This function is only called by mraid_expandable_ad.js and mraid_interstitial_ad.js. I can’t make creative with mraid support because in ad_factory we have 
   _useMraid(appmw) {
     // return appmw === 'app' && ct.features.mraid;
     return false;
   },
 The function is calling this.trackRedirect(events, {mraid: true});
-trackRedirect(eventData, options)
+
+
+### 🥒trackRedirect(eventData, options)
 LOGGING:
 Tapping on the banner in banner creative, because it working only on banner
 eventData:
@@ -471,11 +480,10 @@ We are getting url from EventFactory.build(data)
 And triggering this._triggerRedirect(eventUrl, options); 
 TODO now the options is undefined and I don’t know when it is defined :D
 
-_triggerRedirect(destination, options = {})
-If our creative support mraid if I can call like that
-We are opening it by window.mraid.open(destination);
-Destination is the url building with EventFactory.build(data) in trackRedirect 
-method.
+### 🥝_triggerRedirect(destination, options = {})  
+
+If our creative support mraid then we are opening it by `window.mraid.open(destination)`;
+Destination is the url building with `EventFactory.build(data)` in `trackRedirect` method.
 Else we are updating our anchor with new destination, creating click event and dispatching.
 
 ## 📑 FILE: lib/timer.js
