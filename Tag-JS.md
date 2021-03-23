@@ -238,6 +238,7 @@ In the end we will have this url (params will be changed by event)
 `https://go.vrvm.com/t?f=1&c=2&r=3&e=cta_lp&u=https%3A%2F%2Ftrackclick.com%26url%3D`  
 
 
+
 ### 🥝_reformatPhoneNumber(redirectUrl)
 
 Here are two types - `tel:`  or `sms:` 
@@ -257,6 +258,7 @@ This function using `ct.url.chain` function from creative-toolkit.
 
 
 
+
 ### 🥒build(data)
 This is the main function of the EventFactory object that is used to get our event urls and trigger events 😍😍😍.
 Here an array that are filling with _buildVerveEventUrl(data) and if we have dfpUrl(TODO) then it is shifting in array. If the event is `cta_call` then the redirect url represented phone number and we are pushing with formatted type (`_reformatPhoneNumber(redirectUrl)`) and the same with `redirectUrl` and `trackClick(TODO)`. After all we are returning this array via `_buildUrlChain(urls)`.   
@@ -264,12 +266,12 @@ Example is
 
 `https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_call&cpv=1.6.0&hbt=22&pul=11&u=tel%3A555-324-5678`
 
-used in:
-src/tagjs/lib/logger.js - tagjs
+<sup>used in:</sup>
+<sup>src/tagjs/lib/logger.js - tagjs</sup>
 
 
 
-##  📑 FILE: lib/logger.js
+## 📑 FILE: lib/logger.js
 
 _isValidEvent(name, eventList = VALID_EVENTS)
 Logging the name we are getting event names by action.
@@ -478,77 +480,81 @@ Else we are updating our anchor with new destination, creating click event and d
 
 ## 📑 FILE: lib/timer.js
 
-The result of timer we can notice at the first when we are firing img in 
-tackPixel(eventName, params = {})
+The result of timer we can notice at the first when we are firing `imp` in 
+`tackPixel(eventName, params = {})`
 
-Logging the params argument we can get hbt and pul
+Logging the params argument we can get `hbt` and `pul`
+```json
 cpv: "1.6.0"
 hbt: 11
 pul: 4
+```
 
-In expandable creative at the first is working hbt - heart beat, it is starting from the first second with imp event and counting seconds without interruption(may be there are cases, but I don’t come across these :// ). When we are tapping to the banner starting count pulse and after closing expandable it continues counting.
-In case of interstitial pulsate starting count after 1 second. At the first counting hbt, and all this time the count of pulsate is by 1 less than hbt.
+In expandable creative at the first is working hbt - heart beat, it is starting from the first second with imp event and counting seconds without interruption(_may be there are cases, but I don’t come across these ://_ ). When we are tapping to the banner then starting count pulse and after closing expandable it continues counting.
+In case of interstitial pulsate starting count after 1 second. At the first counting `hbt`, and all this time the count of pulsate is by 1 less than `hbt`.  
 
-In the case of the banner working only hbt.
+For banner type creative working only `hbt`.
 
-
-constructor()
+### 🍊constructor()
 In Timer class we have constructor that have two fields 
 this.started = false;
-this.offset = 0;
-used in:
-src/tagjs/controllers/bases/ad_base.js - tagjs
+this.offset = 0;  
+
+<sup>used in:</sup>   
+<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
 
 
-setOffset(amount)
-This is for app expandables. Banners must pass the current hbt value through to the panel. And for pulse timer - in the expandable it must continue time from previous banner click
-	This.offset = amount;
-	We are using offset for the getDuration method.
+### 🥒setOffset(amount)
+This is for app expandable type. 
+Banners must pass the current `hbt` value through to the panel. And for pulse timer - in the expandable it must continue time from previous banner click  
+`this.offset = amount;`  
+We are using offset for the `getDuration` method.
 
-used in:
-src/tagjs/controllers/bases/ad_base.js - tagjs
-
-
-
-start()
-If the field started has false value then we are getting current date/time and giving it to this.startTime.
-used in:
-src/tagjs/controllers/bases/ad_base.js - tagjs
-src/tagjs/lib/logger.js - tagjs
-src/tagjs/lib/heart_beater.js - tagjs
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
 
 
 
-getDuration()
-Here we are counting initialDuration what is the difference between date now and this.startTime and if we have offset then we are adding it also.
-used in:
-src/tagjs/controllers/bases/app_expandable_ad.js - tagjs
-src/tagjs/lib/logger.js - tagjs
+### 🥒start()
+If the field `started` has `false` value then we are getting current date/time and giving it to `this.startTime`.
+
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
+<sup>src/tagjs/lib/logger.js - tagjs</sup>  
+<sup>src/tagjs/lib/heart_beater.js - tagjs</sup>  
+
+
+
+### 🥒getDuration()
+Here we are counting `initialDuration` what is the difference between date now and `this.startTime`. If we have `offset` then we are adding it also.  
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/bases/app_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/lib/logger.js - tagjs</sup>  
 
 
 ## 📑 FILE: lib/visibility.js
-Here we are using page visibility api. The Page Visibility API is a browser-based interface that tells your JavaScript application if the page is visible to the user or in the background.
-Read more 
-Read more
-Read more
+Here we are using page visibility api. The Page `Visibility API` is a browser-based interface that tells your JavaScript application if the page is visible to the user or in the background.
+[<sup>read more</sup>](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event) 
+[<sup>read more</sup>](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
+[<sup>read more</sup>](https://golb.hplar.ch/2019/07/page-visibility-api.html)
 
 In this file we have an object visibility with subscribe(callback, errorCallback).
-Callback comes from the ad_base.js handleVisibility(state).
+Callback comes from the ad_base.js `handleVisibility(state)`.  
 
 
-subscribe(callback, errorCallback)
-If we are using creative on verve sdk we are calling subscribeApp(callback, errorCallback)else subscribeWeb(callback)
-used in:
-src/tagjs/controllers/bases/ad_base.js - tagjs
+### 🥒subscribe(callback, errorCallback)
+If we are using creative on verve sdk we are calling subscribeApp(callback, errorCallback) else subscribeWeb(callback)
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
 
 
-subscribeApp(callback, errorCallback)
-
-Here we are adding event listener with the visibilitychange event name (or msvisibilitychange, or webkitvisibilitychange) if in the document.hidden we have not undefined value  and function callback({visible: !document[hidden]}).
+### 🥒subscribeApp(callback, errorCallback)  
+Here we are adding event listener with the `visibilitychange` event name (or `msvisibilitychange`, or `webkitvisibilitychange`).  
+If in the `document.hidden` we haven’t undefined value and function callback({visible: !document[hidden]}).
 TODO more details
 
 
-subscribeWeb(callback)
+### 🥒subscribeWeb(callback)  
 This function is very familiar with subscribeApp but here we are subscribing to the vrvsdk (vrvsdk.subscribeVisibilityChangeListener). 
 TODO more details
 
