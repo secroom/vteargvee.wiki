@@ -200,72 +200,72 @@ Returning a given string across  ct.query.decode function.
 
 ##  📑 FILE: lib/event_factory.js
 
-_buildVerveEventUrl(data)
+### 🥝_buildVerveEventUrl(data)
 Here we are preparing our url for triggering events. Logging the data argument we are getting in creative’s browser window this data -
 
-When creative appears
+When creative appears  
+```json
 baseUrl: "https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42"
 eventName: "imp"
 eventParams: {cpv: "1.6.0", hbt: 0}
+```
 
-Clicking on banner
+Clicking on banner. 
+```json
 baseUrl: "https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42"
 eventName: "click"
 eventParams: {cpv: "1.6.0", hbt: 72, pul: 0}
+```
 
-Scrolling to map
+Scrolling to map. 
+```json
 baseUrl: "https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42"
 eventName: "cta_scroll_map"
 eventParams: {cpv: "1.6.0", hbt: 233, pul: 160}
+```  
+...  
 
-...
+All our actions are calling this function and passing data about action/event. All possible events you can find in config.js.  
 
-All our actions are calling this function and passing data about action/event. All possible events you can find in config.js.
-
-Now we will figure out our function. After getting data we are starting to make our url. First of all we are going to concatenate the base url,
- (baseUrl coming from creatives demo.html, after publishing creative we can get base url in https://ads.verve.com/creatives/{creative_id} 
- or  https://ads.verve.com/creatives/2848488 in finel tag tab,
- 'trackBase': '%%VTRACK_BASE%%',
- that is meen that we must get it from macros via ad server)
-
-event name, params, if we have (cpv: "1.6.0", hbt: 233, pul: 160), redirect url or track click with value u=
-
-
+Now we will figure out our function. After getting data we are starting to make our url. First of all we are going to concatenate the base url, event name, params, if we have (cpv: "1.6.0", hbt: 233, pul: 160), redirect url or track click with value u=
+ 
+_baseUrl coming from creatives demo.html, after publishing creative we can get base url in_  
+_`https://ads.verve.com/creatives/{creative_id}` or  `https://ads.verve.com/creatives/2848488` in finel tag tab,_
+_'trackBase': '%%VTRACK_BASE%%',_
+_that is mean that we must get it from macros via ad server_  
 
 In the end we will have this url (params will be changed by event)
-"https://go.vrvm.com/t?f=1&c=2&r=3&e=cta_lp&u=https%3A%2F%2Ftrackclick.com%26url%3D"
-_reformatPhoneNumber(redirectUrl)
-Here are two types - tel:  or sms: 
-Our expecting format is 
-
-'tel:1-858-555-3555'
-or without country code 'tel:858-555-3555'
-or for sms 'sms:1-858-555-3555'
-or without country code 'sms:858-555-3555'
-
-In this function we are only formatting given us data.
+`https://go.vrvm.com/t?f=1&c=2&r=3&e=cta_lp&u=https%3A%2F%2Ftrackclick.com%26url%3D`  
 
 
-_buildUrlChain(urls)
-In this function we are using a function from creative-toolkit  ct.url.chain. 
+### 🥝_reformatPhoneNumber(redirectUrl)
+
+Here are two types - `tel:`  or `sms:` 
+This function only formatting data.
+
+Expecting format is  
+
+`'tel:1-858-555-3555'`  
+or without country code `'tel:858-555-3555'`  
+or for sms `'sms:1-858-555-3555'`  
+or without country code `'sms:858-555-3555'`  
 
 
 
-build(data)
-This is the main function of the EventFactory object that is used to have our event urls and trigger events 😍😍😍.
-Here one array that are filling with _buildVerveEventUrl(data) returning data and if we have dfpUrl(TODO) then it is shifting in array, if the event is cta_call then the redirect url represented phone number and we are pushing with formatted type across _reformatPhoneNumber(redirectUrl) function and the same with redirectUrl and trackClick(TODO).  After all we are returning this array via _buildUrlChain(urls) functions. Example is 
+### 🥝_buildUrlChain(urls)
+This function using `ct.url.chain` function from creative-toolkit.  
 
-https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_call&cpv=1.6.0&hbt=22&pul=11&u=tel%3A555-324-5678
+
+
+### 🥒build(data)
+This is the main function of the EventFactory object that is used to get our event urls and trigger events 😍😍😍.
+Here an array that are filling with _buildVerveEventUrl(data) and if we have dfpUrl(TODO) then it is shifting in array. If the event is `cta_call` then the redirect url represented phone number and we are pushing with formatted type (`_reformatPhoneNumber(redirectUrl)`) and the same with `redirectUrl` and `trackClick(TODO)`. After all we are returning this array via `_buildUrlChain(urls)`.   
+Example is 
+
+`https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_call&cpv=1.6.0&hbt=22&pul=11&u=tel%3A555-324-5678`
 
 used in:
 src/tagjs/lib/logger.js - tagjs
-
-
-
-
-
-
-
 
 
 
