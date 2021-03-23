@@ -3,7 +3,7 @@ In this folder we can find 5 files and 4 folders. Let's start from files.
 The short workflow of tag.js you can find here.
 
 ## 📑 FILE: index.js
-Importing and exporting all data. When you change something here, please be sure that calling ct will not be changed, because the global object `Verve` is used in the hooligan, creatives, and maybe some other projects :)
+Importing and exporting all data. When you change something here, please be sure that calling `Verve` will not be changed, because the global object `Verve` is used in the hooligan, creatives, and maybe some other projects :)
 
 📑 FILE: entry.js
 Here we are importing expose-loader and making `Verve` object global.
