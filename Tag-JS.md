@@ -2,17 +2,17 @@ This is a second part of documentation tag.js repository. Here are creating our 
 In this folder we can find 5 files and 4 folders. Let's start from files.
 The short workflow of tag.js you can find here.
 
-## 📑 FILE: index.js
+##  📑 FILE: index.js
 Importing and exporting all data. When you change something here, please be sure that calling `Verve` will not be changed, because the global object `Verve` is used in the hooligan, creatives, and maybe some other projects :)
 
-## 📑 FILE: entry.js
+##  📑 FILE: entry.js
 Here we are importing expose-loader and making `Verve` object global.
 The expose-loader allows to expose a module (in whole or in part) to global object (self, window and global).
 
-## 📑 FILE: version.js
+##  📑 FILE: version.js
 For assigning current version.
 
-## 📑 FILE: config.js
+##  📑 FILE: config.js
 Here we can find two arrays
 VALID_EVENTS and 
 PULSE_EVENTS where are all possible events that creative can have and trigger.
@@ -130,7 +130,7 @@ Call to action-tap to save image / coupon. Optionally the object param can be us
 
 
 
-## 📑 FILE: util.js
+##  📑 FILE: util.js
 There are 8 functions usefull functions. These functions only help us in tag.js project.
 
 
@@ -198,7 +198,7 @@ Returning a given string across  ct.query.decode function.
 
 
 
-## 📑 FILE: lib/event_factory.js
+##  📑 FILE: lib/event_factory.js
 
 _buildVerveEventUrl(data)
 Here we are preparing our url for triggering events. Logging the data argument we are getting in creative’s browser window this data -
@@ -269,7 +269,7 @@ src/tagjs/lib/logger.js - tagjs
 
 
 
-📑 FILE: lib/logger.js
+##  📑 FILE: lib/logger.js
 
 _isValidEvent(name, eventList = VALID_EVENTS)
 Logging the name we are getting event names by action.
@@ -476,7 +476,7 @@ Destination is the url building with EventFactory.build(data) in trackRedirect
 method.
 Else we are updating our anchor with new destination, creating click event and dispatching.
 
-📑 FILE: lib/timer.js
+## 📑 FILE: lib/timer.js
 
 The result of timer we can notice at the first when we are firing img in 
 tackPixel(eventName, params = {})
@@ -526,7 +526,7 @@ src/tagjs/controllers/bases/app_expandable_ad.js - tagjs
 src/tagjs/lib/logger.js - tagjs
 
 
-📑 FILE: lib/visibility.js
+## 📑 FILE: lib/visibility.js
 Here we are using page visibility api. The Page Visibility API is a browser-based interface that tells your JavaScript application if the page is visible to the user or in the background.
 Read more 
 Read more
@@ -553,18 +553,18 @@ This function is very familiar with subscribeApp but here we are subscribing to 
 TODO more details
 
 
-📑 FILE: lib/window_bridge.js
+## 📑 FILE: lib/window_bridge.js
 TODO
 
 
-📑 FILE: lib/heart_beater
+## 📑 FILE: lib/heart_beater
 Not used
 TODO
 
 
 🥅Controllers
 
-📑 FILE: controllers/bases/ad_base.js
+## 📑 FILE: controllers/bases/ad_base.js
 The base of creatives. Main controller in the NVC pattern.
 
 constructor(options={})
@@ -726,7 +726,7 @@ Publishing 'visibilityChange' with current state. Read more in visibility.js
 
 
 
-📑 FILE: controllers/bases/expandable_ad_base.js
+## 📑 FILE: controllers/bases/expandable_ad_base.js
 
 constructor(options = {})
 super(options)
@@ -939,7 +939,7 @@ Creative tag is making iframe element and pushing in corresponding parent elemen
 
 
 
-📑 FILE: controllers/bases/interstitial_ad_base.js
+## 📑 FILE: controllers/bases/interstitial_ad_base.js
 
 constructor(options = {})
 super(options)
@@ -1024,7 +1024,7 @@ Empty
 
 
 
-📑 FILE: factories/ad_factory.js
+## 📑 FILE: factories/ad_factory.js
 
 makeAd(tagElement = document.body, options = {})
 The most interesting function in all tag.js project. At the first go to the creative and check the demo.html. From there starting work tag.js, we are calling the makeAd with our creative params.
@@ -1070,7 +1070,7 @@ TODO   why mraid is false
 
 
 
-📑 FILE: controllers/mobile_web_expandable.js
+## 📑 FILE: controllers/mobile_web_expandable.js
 
 constructor(options = {})
 Fields
@@ -1167,7 +1167,7 @@ TODO
 
 
 
-📑 FILE: controllers/mobile_web_interstitial.js
+## 📑 FILE: controllers/mobile_web_interstitial.js
 
 constructor(options = {})
 Fields
@@ -1268,7 +1268,7 @@ TODO
 
 
 
-📑 FILE: controllers/banner_ad.js
+## 📑 FILE: controllers/banner_ad.js
 
 constructor(options = {})
 config:
@@ -1391,7 +1391,7 @@ Chaining new invent with click name and notification.trackClick || this.config.p
 
 
 
-📑 FILE: controllers/app_expandable_ad.js
+## 📑 FILE: controllers/app_expandable_ad.js
 
 
 constructor(options = {})
@@ -1463,7 +1463,7 @@ this.expandedFrame.hide();
 
 
 
-📑 FILE: controllers/app_interstitial_ad.js
+## 📑 FILE: controllers/app_interstitial_ad.js
 constructor(options = {})
 this.interstitialFrame = this.buildInterstitialFrame();
 Appending interstitialFrame to expandedTarget and registering window
@@ -1479,24 +1479,24 @@ super.destruct();
 
 
 
-📑 FILE: controllers/mraid_banner_ad.js
+## 📑 FILE: controllers/mraid_banner_ad.js
 I can't test it because we have not received mraid creatives. Please find it in ad_factory, when we are choosing a controller for creative. Looking to the code you can notice that here we haven't event subscription in constructor resizeBanner and restoreBanneSize, and we are not appending to tagElement banner frame and in setupBannerAd that is same with usual banner buildBannerFrame method there is only missing this.messageMan.registerWindow(this.bannerFrame.window());
 line.  Other methods are the same.
 
 
 
 
-📑 FILE: controllers/mraid_expandable_ad.js
+## 📑 FILE: controllers/mraid_expandable_ad.js
 
 
-📑 FILE: controllers/mraid_interstitial_ad.js
+## 📑 FILE: controllers/mraid_interstitial_ad.js
 
 
 
 
 
 🥅Views
-📑 FILE: view/tag.js
+## 📑 FILE: view/tag.js
   constructor(name = 'div', attributes = {}, children = []) {
     this.el = ct.dom.create(name, attributes, children);
   }
@@ -1535,7 +1535,7 @@ appendTo(selector)
 
 
 
-📑 FILE: view/iframe_tag.js
+## 📑 FILE: view/iframe_tag.js
 
 
 constructor(options = {})
@@ -1554,7 +1554,7 @@ window
 Returning this.el.contentWindow;
 
 
-📑 FILE: view/creative_tag.js
+## 📑 FILE: view/creative_tag.js
 Calling super constructor with following attributes
  src: options.src,
       class: (options.class ? `verve-creative ${options.class}` : 'verve-creative'),
@@ -1572,7 +1572,7 @@ Calling super constructor with following attributes
       }, options.style)
 
 
-📑 FILE: view/creative_tag_expanded.js
+## 📑 FILE: view/creative_tag_expanded.js
 Calling super constructor with following attributes
 src: options.src,
       class: 'verve-creative-expanded',
