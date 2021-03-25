@@ -46,7 +46,7 @@ Click cta_call, phone number should pop up like from cls response and cta_call e
 
 🏓 **'cta_cal'**  
 When tapping on Add to Calendar button (Important: the calendar event should be dynamically created to match the month, day & time of the event shown on the panel - this is the first time we have done dynamic iCal file creation since there are about 50 individual calendar items needed).  
-[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518028/2013-02-14+Cub+Cadet+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518028/2013-02-14+Cub+Cadet+Production+Page)   
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
 
 🏓 **'cta_map'**  
@@ -55,17 +55,17 @@ Click cta_map, should be redirected to map with address like from cls response, 
 
 🏓 **'refresh'**
 This was formerly labeled as cta_refresh, however it was never user initiated. We removed the cta pre-fix to correctly capture the intent.  
-[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
-[<sup>read comments</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)    
+[<sup>read comments</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)   
 
 🏓 **'cta_tap_refresh'**  
 Call to action-tap for user to update their location voluntarily. This event only fires when the user taps yes on the secondary OS prompt. For this event to fire-two taps have to occur-the tap to refresh voluntarily and the tap on the OS to use location. 
-[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)    
 [<sup>read comments</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)  
 
 🏓 **'cta_twit'**  
 Event when tapping Twitter icon or on click to Twitter share. 
-[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518491/2012-01-21+McDonalds+MBO+5+for+5+Production+Page)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518491/2012-01-21+McDonalds+MBO+5+for+5+Production+Page)   
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1116568917/VLM+DataSphere+-+Production+Page)  
 
 🏓 **'cta_lp'**  
@@ -133,9 +133,8 @@ Track when privacy or other disclosure related actions occur. Object describes p
 **'auto_video50'**   
 **'auto_video75'**   
 **'auto_video100'**   
-[<sup>read here</sup>] 
-(https://pubnativegmbh.atlassian.net/wiki/spaces/EN/pages/1006833180/Smartrise+Video)  
-[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EN/pages/1006833180/Smartrise+Video)   
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)   
  
 🏓 **'auto_panel_video100'**  
 -TODO.   
@@ -169,7 +168,7 @@ User unmutes video.
 **'initial_scroll_quartile_50'**  
 **'initial_scroll_quartile_75'**   
 **'initial_scroll_quartile_100'**  
-[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)   
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051418/National+QA+Process)
 
 🏓 **'repeat_scroll_quartile_0'**   
@@ -194,7 +193,7 @@ Fired both when the creative automatically collapses and when the user clicks th
 🏓 **'cinemagraph'**  
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518324/Creative+CTA)
 
-🏓 **'cinemagraph_100'** 
+🏓 **'cinemagraph_100'**  
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518324/Creative+CTA) 
 
   'visibility:true',  
