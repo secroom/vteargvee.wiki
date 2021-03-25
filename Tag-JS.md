@@ -579,10 +579,15 @@ TODO
 🥅Controllers
 
 ## 📑 FILE: controllers/bases/ad_base.js
-The base of creatives. Main controller in the NVC pattern.
 
-constructor(options={})
-Logging options - 
+The base of creatives. Main controller in the MVC pattern.
+
+
+### 🥒constructor(options={})  
+
+Logging options -   
+
+```json  
 config:
 adnetId: "42"
 appmw: "mw"
@@ -608,8 +613,11 @@ type: "expandable"
 width: "320"
 __proto__: Object
 tagElement: div.vrvWrap
+```  
 
-Here we can find fields
+The fields are - 
+
+```javascript
 this.config = new Config(options.config);
 this.env = {
       isIOS: features.isIOS,
@@ -630,17 +638,27 @@ this.messageMan = new MessageMan({rebroadcast: true});
 this.tagElement = options.tagElement || document.body;
 
 util.extend(AdBase.prototype, windowBridge);
+```
 
 
+Subscribing to  
+`click`,  
+`track`,  
+`windowEvent`,  
+`bindEvent`,  
+`query`,  
+`visibility`,  
+`subscribeWindowBridge`  
+from `window_bridge.js`
 
-Subscribing to click, track, windowEvent, bindEvent, query, visibility, and subscribeWindowBridge from window_bridge.js
+If we have `hbt` or `pul` in params then we are setting up in `setOffset` and starting timer.
+If our creative running in verve `sdk` then we are registering creative. TODO  why ???
 
-If we have hbt or pul in params then we are setting ip in setOffset and starting timer.
-If our creative running in verve sdk then we are registering creative. TODO  why ???
-
-destruct()
-The regular destruct method.
-         this.unSubscribeVisibility();
+### 🥒destruct()
+The regular destruct method.  
+    
+```javascript
+    this.unSubscribeVisibility();
     this.unsubscribeWindowBridge();
     this.config.destruct();
     this.config = null;
@@ -649,93 +667,102 @@ The regular destruct method.
     this.messageMan.destruct();
     this.messageMan = null;
     this.tagElement = null;
-used in:
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/app_interstitia_ad.js - tagjs
-src/tagjs/controllers/banner_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-src/tagjs/controllers/mraid_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_interstitial_ad.js - tagjs
+```
+
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/app_interstitia_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_interstitial_ad.js - tagjs</sup>  
 
 
-logCreativeId(results, ctg)
-Logging registration details if our creative runned in the verve sdk.
+### 🥒logCreativeId(results, ctg)  
+Logging registration details if our creative runned in the `verve sdk`.  
 
 
-belongsToFriendlyIframe()
-Checking existence of ‘friendly_iframe’ string in window.location.pathname
-This function for filling the this.scope field - if the this.belongsToFriendlyIframe() return true, then our scope will be parent window else the current window.
-Learn more 
+### 🥒belongsToFriendlyIframe()  
+Checking existence of ‘`friendly_iframe`’ string in `window.location.pathname`.
+This function for filling the `this.scope` field - if the `this.belongsToFriendlyIframe()` returns `true`, then our scope will be **parent** window else the **current** window.
+[Learn more](https://developer.mozilla.org/en-US/docs/Web/API/Window/parent)  
 
-trackImp()
-this.logger.trackPixel("imp");
-Calling in handleImp()
-
-
-trackClick() 
-this.logger.trackPixel("click");
-Calling in handleClick();
+### 🥒trackImp()
+Calling the `this.logger.trackPixel("imp")`;
+Calling from `handleImp()`;  
 
 
-handleImp()
-Calling this.trackImp();
-Calling handleImp on loading banner frame.
-used in:
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/app_interstitia_ad.js - tagjs
-src/tagjs/controllers/banner_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-src/tagjs/controllers/mraid_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_interstitial_ad.js - tagjs
+### 🥒trackClick() 
+Calling the `this.logger.trackPixel("click")`;
+Calling from `handleClick()`;  
+
+
+### 🥒handleImp()  
+Calling `this.trackImp();`
+Calling `handleImp` on loading banner frame.
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/app_interstitia_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_interstitial_ad.js - tagjs</sup>  
 
 
 
-handleClick()
-this.trackClick();
+### 🥒handleClick()   
+Calling `this.trackClick();`.
 We are subscribing to the ‘click’ event in a constructor for triggering clicks.
-this.messageMan.subscribe("click", this.handleClick.bind(this));
+`this.messageMan.subscribe("click", this.handleClick.bind(this));`
 Learn more about messageMan.
 
 used in:
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/banner_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-src/tagjs/controllers/mraid_expandable_ad.js - tagjs
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>  
 
 
-handleTrack(notification)
-Logging notification
-Tapping to the banner’s daa element
+### 🥒handleTrack(notification)  
+Logging notification  
+Tapping to the banner’s `daa` element
 
-{eventName: ‘disclose’, redirectUrl: ‘https://www.verve.com/optout/’, o: ‘daa’}
+```json
+{
+  eventName: ‘disclose’, 
+  redirectUrl: ‘https://www.verve.com/optout/’, 
+  o: ‘daa’
+}
+```
 
-If we have eventName, redirectUrl, and type we are taking from notification and if we have redirectUrl or type is ‘redirect’
+If we have `eventName`, `redirectUrl`, and `type` we are taking from notification and if we have `redirectUrl` or `type` is `redirect`
 We are calling 
-this.logger.trackChain(eventName, notification, redirectUrl || '');
-else this.logger.trackPixel(eventName, notification);
+`this.logger.trackChain(eventName, notification, redirectUrl || '');`
+`else this.logger.trackPixel(eventName, notification);`
 
 
 
-handleWindowEvent(data)
+### 🥒handleWindowEvent(data)
 TODO
 
 
-handleBindEvent(data)
+### 🥒handleBindEvent(data)
 TODO
 
 
-handleQuery(data)
+### 🥒handleQuery(data)
 TODO
 
 
-handleVisibility(state)
-Publishing 'visibilityChange' with current state. Read more in visibility.js
+### 🥒handleVisibility(state)
+Publishing `'visibilityChange'` with current state. 
+Read more in visibility.js
 
 
 
