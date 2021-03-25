@@ -196,9 +196,14 @@ Fired both when the creative automatically collapses and when the user clicks th
 🏓 **'cinemagraph_100'**  
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518324/Creative+CTA) 
 
-  'visibility:true',  
-  'visibility:false',  
-  'subscribe:visibility:failed'. 
+🏓 **'visibility:true'**  
+Tells your JavaScript application if the page is visible to the user or in the background.  
+
+🏓 **'visibility:false'**  
+Tells your JavaScript application if the page is visible to the user or in the background.  
+
+🏓 **'subscribe:visibility:failed'
+-TODO.  
 
 
 
