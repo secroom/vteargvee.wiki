@@ -85,45 +85,118 @@ This event indicates the interaction when a use moves through a gallery. Each "s
 🏓 **'cta_save_coupon'**  
 Call to action-tap to save image / coupon. Optionally the object param can be used to specify what type of coupon was downloaded.  
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)  
-  'cta_email',  
-  'video0',  
-  'video25',  
-  'video50',  
-  'video75',  
-  'video100',  
-  'duration',  
-  'error',  
-  'heartbeat',  
-  'disclose', // daa ad choices. 
-  // new events for ad dev below. 
-  'cta_scroll_map',  
-  'cta_swipe_poi',  
-  'auto_video0',  
-  'auto_video25',  
-  'auto_video50',  
-  'auto_video75',  
-  'auto_video100',  
-  'auto_panel_video100',  
-  'auto_panel_video_75',  
-  'auto_panel_video_50',  
-  'auto_panel_video_25',  
-  'auto_panel_video_0',  
-  'auto_video100_loop',  
-  'cta_mute',  
-  'cta_unmute',  
-  'initial_scroll_quartile_0',  
-  'initial_scroll_quartile_25',  
-  'initial_scroll_quartile_50',  
-  'initial_scroll_quartile_75',   
-  'initial_scroll_quartile_100',  
-  'repeat_scroll_quartile_0',   
-  'repeat_scroll_quartile_25',  
-  'repeat_scroll_quartile_50',  
-  'repeat_scroll_quartile_75',  
-  'repeat_scroll_quartile_100',  
-  'close_transparent_portion',  
-  'cinemagraph',  
-  'cinemagraph_100',  
+
+🏓 **'cta_email'**
+Call to action-tap to send e-mail. This event is sent regardless of a user entering their e-mail address or sending the client directly to the e-mail client.
+  
+🏓 **'video0'**  
+Video start--  
+The NEW video tracker is "play/pause-based", meaning you'll notice the video0 event ONLY if the video gets paused before playback reaches 25% duration.  
+ 
+🏓 **'video25'**  
+Video view through hits 25 percent.  
+
+video0,25,50,75,100 – gets triggered ONLY when a pause event happens, and will report only the highest increment that has been reached.  
+  
+🏓 **'video50'**  
+Video view through hits 50 percent.   
+
+🏓 **'video75'**  
+Video view through hits 75 percent. 
+  
+🏓 **'video100'**  
+Video view through hits 100 percent.  
+
+🏓 **'duration'**  
+Pending Deprecation. (See heartbeat.) User duration on the page. Recorded in seconds.  
+ 
+🏓 **'error'**  
+Error event, indicates when something went wrong like a VLS timeout. A separate message field will indicate the description of the error.  
+
+🏓 **'heartbeat'**  
+Pending Implementation. Replaces "duration". Fires periodically at set intervals while the user is viewing the ad in an expanded state (expandable or interstitial). The intervals (in seconds) are: 2, 5, 10, 20, 30, 60, 300, and are sent via the elap query parameter (e.g., "e=heartbeat&elap=30").  
+
+🏓 **'disclose'**  
+Track when privacy or other disclosure related actions occur. Object describes privacy partner specifics (e.g., o=daa for Digital Advertising Alliance).  
+
+🏓 **'cta_scroll_map'**  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1076199548/SDK+Integration+Test)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)  
+
+
+🏓 **'cta_swipe_poi'**  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types) 
+
+🏓🏓🏓🏓  
+**'auto_video0'**   
+**'auto_video25'**    
+**'auto_video50'**   
+**'auto_video75'**   
+**'auto_video100'**   
+[<sup>read here</sup>] 
+(https://pubnativegmbh.atlassian.net/wiki/spaces/EN/pages/1006833180/Smartrise+Video)  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)  
+ 
+🏓 **'auto_panel_video100'**  
+-TODO.   
+
+🏓 **'auto_panel_video_75'**   
+-TODO.  
+
+🏓 **'auto_panel_video_50'**  
+-TODO.  
+
+🏓 **'auto_panel_video_25'**   
+-TODO.  
+
+🏓 **'auto_panel_video_0'**   
+-TODO.   
+
+🏓 **'auto_video100_loop'**   
+-TODO.  
+
+🏓 **'cta_mute'**  
+User mutes video.  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EN/pages/1006833180/Smartrise+Video) 
+
+🏓 **'cta_unmute'**  
+User unmutes video.  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EN/pages/1006833180/Smartrise+Video)
+
+🏓🏓🏓🏓  
+**'initial_scroll_quartile_0'**   
+**'initial_scroll_quartile_25'**  
+**'initial_scroll_quartile_50'**  
+**'initial_scroll_quartile_75'**   
+**'initial_scroll_quartile_100'**  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051418/National+QA+Process)
+
+🏓 **'repeat_scroll_quartile_0'**   
+-TODO.  
+
+🏓 **'repeat_scroll_quartile_25'**  
+-TODO.  
+
+🏓 **'repeat_scroll_quartile_50'**  
+-TODO.  
+
+🏓 **'repeat_scroll_quartile_75'**   
+-TODO. 
+ 
+🏓 **'repeat_scroll_quartile_100'** 
+-TODO.  
+ 
+🏓 **'close_transparent_portion'**  
+Fired both when the creative automatically collapses and when the user clicks the X (close) CTA
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EN/pages/1006833180/Smartrise+Video)
+ 
+🏓 **'cinemagraph'**  
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518324/Creative+CTA)
+
+🏓 **'cinemagraph_100'** 
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518324/Creative+CTA) 
+
   'visibility:true',  
   'visibility:false',  
   'subscribe:visibility:failed'. 
