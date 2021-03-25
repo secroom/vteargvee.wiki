@@ -1163,16 +1163,13 @@ Empty
 
 ## 📑 FILE: factories/ad_factory.js
 
-makeAd(tagElement = document.body, options = {})
-The most interesting function in all tag.js project. At the first go to the creative and check the demo.html. From there starting work tag.js, we are calling the makeAd with our creative params.
+### 🥒makeAd(tagElement = document.body, options = {})  
+The most interesting function in all tag.js project(using factory pattern). At the first go to the creative and check the demo.html. From there starting work tag.js, we are calling the makeAd with our creative params.
 
 Logging params in expandable banner
 
-
-
-
-
 Options --
+```json
 adnetId: "42"
 appmw: "mw"
 bannerUrl: "./banner.html"
@@ -1196,14 +1193,11 @@ transition: "fade"
 type: "expandable"
 width: "320"
 tagElement
-	<div class=”vrvWrap” style=”width: 100%; height: 100%”>...</div>
+<div class=”vrvWrap” style=”width: 100%; height: 100%”>...</div>
+```  
 
-Here we are choosing controller by creative type (banner, interstitial, expandable), by environment app or mobile web and mraid type(hardcoded - false).
-TODO   why mraid is false 
-
-
-
-
+Here we are choosing controller by creative type (banner, interstitial, expandable), by environment (app, mobile web or mraid type(hardcoded - false)).
+TODO  why mraid is hardcoded false.  
 
 
 
