@@ -576,7 +576,7 @@ Not used
 TODO
 
 
-🥅Controllers
+# 🥅Controllers
 
 ## 📑 FILE: controllers/bases/ad_base.js
 
@@ -761,7 +761,7 @@ TODO
 
 
 ### 🥒handleVisibility(state)
-Publishing `'visibilityChange'` with current state. 
+Publishing `'visibilityChange'` with current state.  
 Read more in visibility.js
 
 
@@ -769,10 +769,13 @@ Read more in visibility.js
 
 ## 📑 FILE: controllers/bases/expandable_ad_base.js
 
-constructor(options = {})
-super(options)
 
-Logging the options in expandable creative
+### 🥒constructor(options = {})
+`super(options)`
+
+Logging the options in expandable creative  
+
+```javascript
 config:
 adnetId: "42"
 appmw: "mw"
@@ -798,91 +801,106 @@ type: "expandable"
 width: "320"
 __proto__: Object
 tagElement: div.vrvWrap
+```
 
-Subscribing to close, resizeBanner, and restoreBannerSize.
-
-
-handleClose()
-	Published by the creative when the close button is clicked in a panel.
-
-used in:
-src/tagjs/controllers/app_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs
-src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs
-src/tagjs/controllers/mraid_expandable_ad.js - tagjs
-src/tagjs/controllers/mraid_interstitial_ad.js - tagjs
-src/tagjs/controllers/bases/expandable_ad_base.js - tagjs
-src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs
+Subscribing to `close`, `resizeBanner`, and `restoreBannerSize`.
 
 
+### 🥒handleClose()  
+Published by the creative when the close button is clicked in a panel.
 
-
-handleLocation() {}
-Look in used files :))
-used in:
-src/tagjs/controllers/mraid_banner_ad.js - tagjs
-src/tagjs/controllers/bases/expandable_ad_base.js - tagjs
-src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs
-src/tagjs/controllers/banner_ad.js - tagjs
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/mraid_interstitial_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/bases/expandable_ad_base.js - tagjs</sup>  
+<sup>src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs</sup>  
 
 
 
-handleResize(data) {}
 
-Especially useful for MRAID resizing. `resizeBanner` takes a `width` and `height` parameter, and sets the banner iframe width and height properties. `restoreBannerSize` restores the banner to its initial dimensions. 
+### 🥒chandleLocation()  
+Find in used files :))
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>  
+<sup>src/tagjs/controllers/bases/expandable_ad_base.js - tagjs</sup>  
+<sup>src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs</sup>  
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
+
+
+
+### 🥒handleResize(data) 
+
+Especially useful for `MRAID` resizing. `resizeBanner` takes a `width` and `height` parameter, and sets the banner iframe width and height properties. `restoreBannerSize` restores the banner to its initial dimensions. 
+
 Usage:
 
+```javascript
 ct.messages.publish("resizeBanner", {
   width: "100%",
   height: "100%",
 });
+```
 
+```javascript
 ct.messages.publish("restoreBannerSize");
+```
 
 We can log data running canopy creative (more about canopy TODO:AREV)
 Logging data
- "100%" //  width
- "100%" //  height
+`"100%" //  width`  
+`"100%" //  height`
 
-handleResize is called at the first when the canopy banner is loading, then if we tapping on canopy close button handleRestoreSize()
+`handleResize` is called at the first when the canopy banner is loading, then if we tapping on canopy close button `handleRestoreSize()`.  
 
-used in:
-src/tagjs/controllers/banner_ad.js - tagjs
-
-
-
-handleRestoreSize() {}
-Also using canopy and calling when we are tapping on the canopy close button. Here we are giving usually 100% width and 50px height. Read more in handleResize(data)
-used in:
-src/tagjs/controllers/banner_ad.js - tagjs
+<sup>used in:</sup>
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>
 
 
-bannerLocation(notification) &&  expandedLocation(notification)
-Logging notification in expandable canopy creative
 
-At the first, when panel.js have not called refreshLocation, we have not lacc & la ->  here fired imp_poi (trackPixel(eventName, params))
+### 🥒handleRestoreSize()  
+Also using canopy and calling when we are tapping on the canopy close button.  
+Here we are giving usually `100% width` and `50px height`. 
+Read more in handleResize(data).  
+
+<sup>used in:</sup>  
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
+
+
+### 🥒🥒bannerLocation(notification) && expandedLocation(notification)  
+
+Logging notification in expandable canopy creative.
+
+At the first, when `panel.js` have not called `refreshLocation`, we have not `lacc` & `la` ->   
+here fired `imp_poi` `(trackPixel(eventName, params))`. 
+
+```javascript
 lat: 40.736
 long: -73.9894
 poi: 9089312
 x: 0.15
+```
+
 Logging eventName and params - 
-	imp_poi
+imp_poi
 Object
+
+```javascript
 cpv: "1.6.0"
 hbt: 2
 lat: 33.1785
 long: -117.3301
 poi: 9090937
 x: 3.34
+```
 
 
+Then we are calling `refreshLocation` and getting 
 
-
-
-
-
-Then we calling refreshLocation we are getting 
-	cpv: "1.6.0"
+```javascript
+cpv: "1.6.0"
 hbt: 1
 la: 1614022711391
 lacc: 50
@@ -890,11 +908,12 @@ lat: "40.737"
 long: "-73.992"
 poi: 9089312
 x: 0.15
-
+```
 
 Logging eventName and params - 
 
 refresh
+```javascript
 {x: 0.15, poi: 9089312, lat: "40.737", long: "-73.992", lacc: 50, …}
 cpv: "1.6.0"
 hbt: 16
@@ -904,89 +923,86 @@ lat: "40.737"
 long: "-73.992"
 poi: 9089312
 x: 0.15
-
+```
 
 Please notice conditions are different, in the banner 
-(notification.lacc || notification.la), and if it is false we are tracking pixel with imp_poi event name.
+`(notification.lacc || notification.la)`, and if it is false we are tracking pixel with imp_poi event name.
 In the panel
-(!notification.lacc || !notification.la), and if it is false we are tracking pixel with refresh event name.
+`(!notification.lacc || !notification.la)`, and if it is false we are tracking pixel with refresh event name.
 
-TODO  where is lacc and la
 TODO  why we need track ‘refresh’ event
-Learn more here
-
-la
-location age
-n
-5
-Digits 0 to 9: Verve Location Server (VLS)#LLAge
- 
-lacc
-location accuracy
-n
-5
-Digits 0-9.
+[Learn more](https://www.google.com/url?q=https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1119849452/Request%2BParameters&sa=D&source=editors&ust=1616669824158000&usg=AOvVaw0FWaSc6yMj_nrtQaoCHr5Q)  
 
 
 
 
-
-
-buildBannerFrame()
+### 🥒buildBannerFrame()  
 Here we are creating href and hashString.
 
-Logging href which is this.config.param('bannerUrl') in interstitial creative with variant - hello
+Logging href which is `this.config.param('bannerUrl')` in interstitial creative with variant - hello
 About variants TODO
-./banner.html?variant=orange
+`./banner.html?variant=orange`
 
 
 Logging the hashString which is 
-ct.query.encode(this.config.creativeParams()) + "&DAA=true"
- in interstitial creative with variant - hello
+
+`ct.query.encode(this.config.creativeParams()) + "&DAA=true"`  
+
+in interstitial creative with variant - hello
 About variants TODO
-creativeParams[variant]=&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=320&height=50&DAA=true
+
+`creativeParams[variant]=&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=320&height=50&DAA=true`
 
 
 Returning CreativeTag instance passing object with src key and joining string of hash and hashString.
+
+```javascript
 new CreativeTag({
-      src: [href, hashString].join('#')})
-
+      src: [href, hashString].join('#')}) ...
+```
 Creative tag is making iframe element and pushing in corresponding parent element(element we are giving in demo.html - creatives)
 
 
 
-buildExpandedFrame()
-Here we are creating href and hashString.
+### 🥒buildExpandedFrame()  
+Here we are creating `href` and `hashString`.
 
-Logging href which is this.config.param('panelUrl') in interstitial creative with variant - hello
+Logging href which is `this.config.param('panelUrl')` in interstitial creative with variant - hello
 About variants TODO
-./panel.html?variant=orange
+`./panel.html?variant=orange`
 
 
 Logging the hashString which is 
-ct.query.encode(this.config.creativeParams()) + "&DAA=true"
- in interstitial creative with variant - hello
+`ct.query.encode(this.config.creativeParams()) + "&DAA=true"`  
+
+in interstitial creative with variant - hello
 About variants TODO
-creativeParams[variant]=orange&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=320&height=50&DAA=false
+
+`creativeParams[variant]=orange&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=320&height=50&DAA=false`
 
 
-Returning CreativeTag instance passing object with src key and joining string of hash and hashString.
+Returning `CreativeTag` instance passing object with src key and joining string of hash and hashString.
+
+
+```javascript
 new CreativeTagExpanded({
-      src: [href, hashString].join('#')})
+      src: [href, hashString].join('#')}) ...
+```
 
 Creative tag is making iframe element and pushing in corresponding parent element(element we are giving in demo.html - creatives)
-
 
 
 
 
 ## 📑 FILE: controllers/bases/interstitial_ad_base.js
 
-constructor(options = {})
-super(options)
+`constructor(options = {})`
+`super(options)`
 
-Logging the options in interstitial creative
+Logging the options in interstitial creative  
+
 config:
+```json
 adnetId: "42"
 appmw: "mw"
 creativeId: "42"
@@ -1008,58 +1024,61 @@ transition: "fade"
 type: "interstitial"
 width: "1"
 __proto__: Object
-tagElement: div.vrvWrap
+tagElement: div.vrvWrap 
+```
 
 Subscribing to location and close.
-Calling this.logger.destruct(); TODO why
 
+Calling `this.logger.destruct();` TODO why
 
+```javascript
 this.logger = new Logger(ct.util.extend(this.config.eventParams(),
 {implyClickOnCta: true}, TODO why
 this.env), 
 this.timer, 
 this.pulseTimer);
+```
 
 
+### 🥒buildInterstitialFrame()  
+ 
+Here we are creating href and hashString.  
 
-
-
-
-
-buildInterstitialFrame()
-
-Here we are creating href and hashString.
-
-Logging href which is this.config.param('panelUrl') in interstitial creative with variant - hello
+Logging href which is `this.config.param('panelUrl')` in interstitial creative with variant - hello
 About variants TODO
-./panel.html?variant=hello
+`./panel.html?variant=hello`
 
 
 Logging the hashString which is 
-ct.query.encode(this.config.creativeParams()) + "&DAA=true"
- in interstitial creative with variant - hello
-About variants TODO
-creativeParams[variant]=hello&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=1&height=1&DAA=true 
+`ct.query.encode(this.config.creativeParams()) + "&DAA=true"`  
+in interstitial creative with variant - hello  
+About variants TODO  
+`creativeParams[variant]=hello&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=1&height=1&DAA=true`
 
 
 Returning CreativeTagExpanded instance passing object with src key and joining string of hash and hashString.
+
+```javascript
 new CreativeTagExpanded({
       src: [href, hashString].join('#')})
+```
 
 
-
-handleLocation(notification)
+### 🥒handleLocation(notification)
 Published by the creative in response to location data. Use this in response to a successful VLS call, or when you receive a user's location. The actual event that is tracked is dependent on the context. For example, location events that include `lacc` and `la` are tracked as `refresh` events.
+
 TODO
 ??????
+```javascript
 if (notification.lacc && notification.la) {
       this.logger.trackPixel('refresh', notification);
     } else {
       this.logger.trackPixel('imp_poi', notification);
     }
 }
+```
 
-handleClose()
+### 🥒handleClose()  
 Empty
 
 
