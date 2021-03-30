@@ -533,41 +533,46 @@ The function is calling `this.trackRedirect(events)`;
 
 ### 🥒mraidTrackChain(...events)
 This function is only called by mraid_expandable_ad.js and mraid_interstitial_ad.js. I can’t make creative with mraid support because in ad_factory we have 
+```javascript
   _useMraid(appmw) {
     // return appmw === 'app' && ct.features.mraid;
     return false;
-  },
-The function is calling this.trackRedirect(events, {mraid: true});
+  }
+```
+The function is calling `this.trackRedirect(events, {mraid: true});`
 
 
 ### 🥒trackRedirect(eventData, options)
 LOGGING:
-Tapping on the banner in banner creative, because it working only on banner
-eventData:
-["click", {…}, "https://www.verve.com/"]
-options: 
-undefined
+Tapping on the banner in banner creative.  
 
-Then
-    let eventName = eventData.shift(),
+eventData:  
+`["click", {…}, "https://www.verve.com/"]`  
+
+options:  
+`undefined`  
+
+Then  
+```javascript
+      let eventName = eventData.shift(),
       redirectUrl = eventData.pop(),
       eventParams = eventData[0] || {},
-      data = {eventName, eventParams, redirectUrl, baseUrl: this.baseUrl};
+      data = {eventName, eventParams, redirectUrl, baseUrl: this.baseUrl}; 
+```
+And extending `eventParams, this.defaultParams()` like `trackPixel`. 
+Then counting pulse like in `trackPixel`. 
+Testing `cta, imp, click` in the event name like in `trackPixel`. 
 
-And extending eventParams, this.defaultParams() like trackPixel
-Then counting pulse like in trackPixel
-Testing cta, imp, click in the event name like trackPixel
-
-But after all we are not firing an image like in trackPixel
-We are getting url from EventFactory.build(data)
-And triggering this._triggerRedirect(eventUrl, options); 
-TODO now the options is undefined and I don’t know when it is defined :D
+But after all we are not firing an image like in `trackPixel`.   
+We are getting url from EventFactory.build(data).  
+And triggering `this._triggerRedirect(eventUrl, options);`  
+TODO now the options is undefined and I don’t know when it is defined :D  
 
 ### 🥝_triggerRedirect(destination, options = {})  
 
 If our creative support mraid then we are opening it by `window.mraid.open(destination)`;
 Destination is the url building with `EventFactory.build(data)` in `trackRedirect` method.
-Else we are updating our anchor with new destination, creating click event and dispatching.
+Else, updating anchor with new destination, creating click event and dispatching.
 
 ## 📑 FILE: lib/timer.js
 
@@ -581,15 +586,15 @@ hbt: 11
 pul: 4
 ```
 
-In expandable creative at the first is working hbt - heart beat, it is starting from the first second with imp event and counting seconds without interruption(_may be there are cases, but I don’t come across these ://_ ). When we are tapping to the banner then starting count pulse and after closing expandable it continues counting.
-In case of interstitial pulsate starting count after 1 second. At the first counting `hbt`, and all this time the count of pulsate is by 1 less than `hbt`.  
+In expandable creative at the first is working hbt - heart beat, it is starting from the first second with imp event and counting seconds without interruption(_may be there are cases, but I don’t come across these ://_ ). When we are tapping to the banner then starting count pulse and after closing expandable it continues counting.  
+In case of interstitial, pulsate starting count after 1 second. At the first counting `hbt`, and all this time the count of pulsate is less by 1.      
 
 For banner type creative working only `hbt`.
 
 ### 🍊constructor()
-In Timer class we have constructor that have two fields 
-this.started = false;
-this.offset = 0;  
+In Timer class we have constructor that have two fields.  
+`this.started = false;`  
+`this.offset = 0;`    
 
 <sup>used in:</sup>   
 <sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
@@ -599,7 +604,7 @@ this.offset = 0;
 This is for app expandable type. 
 Banners must pass the current `hbt` value through to the panel. And for pulse timer - in the expandable it must continue time from previous banner click  
 `this.offset = amount;`  
-We are using offset for the `getDuration` method.
+We are using offset for the `getDuration` method.  
 
 <sup>used in:</sup>  
 <sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
@@ -624,29 +629,29 @@ Here we are counting `initialDuration` what is the difference between date now a
 
 
 ## 📑 FILE: lib/visibility.js
-Here we are using page visibility api. The Page `Visibility API` is a browser-based interface that tells your JavaScript application if the page is visible to the user or in the background.
-[<sup>read more</sup>](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event) 
-[<sup>read more</sup>](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
-[<sup>read more</sup>](https://golb.hplar.ch/2019/07/page-visibility-api.html)
+Using page visibility api. The Page `Visibility API` is a browser-based interface that tells your JavaScript application if the page is visible to the user or in the background.  
+[<sup>read more</sup>](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event)   
+[<sup>read more</sup>](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)  
+[<sup>read more</sup>](https://golb.hplar.ch/2019/07/page-visibility-api.html)  
 
-In this file we have an object visibility with subscribe(callback, errorCallback).
-Callback comes from the ad_base.js `handleVisibility(state)`.  
+In this file we have an object visibility with `subscribe(callback, errorCallback)`.   
+Callback comes from the ad_base.js `handleVisibility(state)`.   
 
 
 ### 🥒subscribe(callback, errorCallback)
-If we are using creative on verve sdk we are calling subscribeApp(callback, errorCallback) else subscribeWeb(callback)
-<sup>used in:</sup>  
-<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>  
+Using creative on verve sdk we are calling subscribeApp(callback, errorCallback), else subscribeWeb(callback).
+<sup>used in:</sup>   
+<sup>src/tagjs/controllers/bases/ad_base.js - tagjs</sup>   
 
 
 ### 🥒subscribeApp(callback, errorCallback)  
-Here we are adding event listener with the `visibilitychange` event name (or `msvisibilitychange`, or `webkitvisibilitychange`).  
-If in the `document.hidden` we haven’t undefined value and function callback({visible: !document[hidden]}).
+Adding event listener with the `visibilitychange` event name (or `msvisibilitychange`, or `webkitvisibilitychange`).  
+If in the `document.hidden` we haven’t undefined value and function `callback({visible: !document[hidden]})`.
 TODO more details
 
 
 ### 🥒subscribeWeb(callback)  
-This function is very familiar with subscribeApp but here we are subscribing to the vrvsdk (vrvsdk.subscribeVisibilityChangeListener). 
+This function is very familiar with subscribeApp but here we are subscribing to the vrvsdk (`vrvsdk.subscribeVisibilityChangeListener`). 
 TODO more details
 
 
