@@ -426,20 +426,24 @@ this.anchor = ct.dom.create('a');
 this.options = options;
 ```  
 
-Here we are appending `this.anchor` to `tag.util.body()`, if `options.isPreview` is `true` else to `tag.util` `parentBody()`. But I am logging isPreview in a banner and expandable and in these two cases it is false. It can be true only from `demo.html`. I hardcoded false to true in function and notice - 
+Appending `this.anchor` to `tag.util.body()`, if `options.isPreview` is `true` else to `tag.util` `parentBody()`. 
+`isPreview` can be true only from `demo.html`.  
+I hardcoded false to true in function and notice - 
 **`isPreview` - `false`**  
 `<a>` element is in the main html document  
 **`isPreview` - `true`**  
 `<a>` element is in nested iframe, where is  
-There is also difference --  
-if `isPreview` - `true`, then anchor tag have attribute `target="_blank"`  
 
 ```html 
 <div id="app-nav"></div>
 <div id="app"></div>
 <div id="vrvWrapContainer"></div>
 <a></a>
-```
+```  
+
+There is also difference --  
+if `isPreview` - `true`, then anchor tag have attribute `target="_blank"`   
+
 
 
 <sup>used in:</sup>  
@@ -450,7 +454,7 @@ if `isPreview` - `true`, then anchor tag have attribute `target="_blank"`
 
 
 ### 🥒defaultParams()  
-The function is returning an object  `{cpv: tag.version}`.  
+In this function adding default params. Function is returning an object  `{cpv: tag.version}`.  
 And if we have `this.timer` we are adding also `params.hbt = this.timer.getDuration()`.  
 
 
