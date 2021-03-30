@@ -1,4 +1,4 @@
-This is a second part of documentation tag.js repository. Here are creating our creatives.
+This is a second part of documentation tag.js repository. Creatives are creating here.
 In this folder we can find 5 files and 4 folders. Let's start from files.
 The short workflow of tag.js you can find here.
 
@@ -6,7 +6,7 @@ The short workflow of tag.js you can find here.
 Importing and exporting all data. When you change something here, please be sure that calling `Verve` will not be changed, because the global object `Verve` is used in the hooligan, creatives, and maybe some other projects :)
 
 ##  📑 FILE: entry.js
-Here we are importing expose-loader and making `Verve` object global.
+expose-loader are importing here and making global object `Verve`.
 The expose-loader allows to expose a module (in whole or in part) to global object (self, window and global).
 
 ##  📑 FILE: version.js
@@ -64,7 +64,7 @@ Call to action-tap for user to update their location voluntarily. This event onl
 [<sup>read comments</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518676/2013-05-20+MOCNI+Hot+n+Spicy+Production+Page)  
 
 🏓 **'cta_twit'**  
-Event when tapping Twitter icon or on click to Twitter share. 
+Event when tapping Twitter icon or on click to Twitter share.  
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/adops/pages/1411518491/2012-01-21+McDonalds+MBO+5+for+5+Production+Page)   
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1116568917/VLM+DataSphere+-+Production+Page)  
 
@@ -120,7 +120,7 @@ Pending Implementation. Replaces "duration". Fires periodically at set intervals
 Track when privacy or other disclosure related actions occur. Object describes privacy partner specifics (e.g., o=daa for Digital Advertising Alliance).  
 
 🏓 **'cta_scroll_map'**  
-[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1076199548/SDK+Integration+Test)
+[<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1076199548/SDK+Integration+Test)  
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/VQA/pages/1077051411/Foundry+Creative+Types)  
 
 
@@ -183,11 +183,11 @@ User unmutes video.
 🏓 **'repeat_scroll_quartile_75'**   
 -TODO. 
  
-🏓 **'repeat_scroll_quartile_100'** 
+🏓 **'repeat_scroll_quartile_100'**  
 -TODO.  
  
 🏓 **'close_transparent_portion'**  
-Fired both when the creative automatically collapses and when the user clicks the X (close) CTA
+Fired both when the creative automatically collapses and when the user clicks the X (close) CTA  
 [<sup>read here</sup>](https://pubnativegmbh.atlassian.net/wiki/spaces/EN/pages/1006833180/Smartrise+Video)
  
 🏓 **'cinemagraph'**  
@@ -208,7 +208,7 @@ Tells your JavaScript application if the page is visible to the user or in the b
 
 
 ##  📑 FILE: util.js
-There are 8 functions usefull functions. These functions only help us in tag.js project.
+There are 8 usefull functions. These functions only help us in tag.js project.
 
 
 ### 🥒currentScript()
@@ -219,8 +219,8 @@ Looking for current script on document and returning.
 
 
 ### 🥒configParams()  
-Getting the current script from currentScript function and parsing with ct.url.parse. Returning url search params in decoded format with ct.query.decode function.  
-  
+Getting the current script from currentScript function and parsing with ct.url.parse. Returning url search params in decoded format with ct.query.decode function.
+
 <sup>used in: --</sup>  
 
 
@@ -302,9 +302,9 @@ eventParams: {cpv: "1.6.0", hbt: 233, pul: 160}
 ```  
 ...  
 
-All our actions are calling this function and passing data about action/event. All possible events you can find in config.js.  
+All actions (click, imp...) are calling this function and passing data about action/event. All possible events you can find in config.js.  
 
-Now we will figure out our function. After getting data we are starting to make our url. First of all we are going to concatenate the base url, event name, params, if we have (cpv: "1.6.0", hbt: 233, pul: 160), redirect url or track click with value u=
+Let figure out our function. After getting data we are starting to make our url. First of all we are going to concatenate the base url, event name, params, if we have (cpv: "1.6.0", hbt: 233, pul: 160), redirect url or track click with value u=
  
 _baseUrl coming from creatives demo.html, after publishing creative we can get base url in_  
 _`https://ads.verve.com/creatives/{creative_id}` or  `https://ads.verve.com/creatives/2848488` in finel tag tab,_
@@ -323,10 +323,10 @@ This function only formatting data.
 
 Expecting format is  
 
-`'tel:1-858-555-3555'`  
-or without country code `'tel:858-555-3555'`  
-or for sms `'sms:1-858-555-3555'`  
-or without country code `'sms:858-555-3555'`  
+tel: `'tel:1-858-555-3555'`  
+without country code: `'tel:858-555-3555'`  
+sms: `'sms:1-858-555-3555'`  
+without country code: `'sms:858-555-3555'`  
 
 
 
@@ -337,7 +337,7 @@ This function using `ct.url.chain` function from creative-toolkit.
 
 
 ### 🥒build(data)
-This is the main function of the EventFactory object that is used to get our event urls and trigger events 😍😍😍.
+This is the main function of the EventFactory object that is used to get event urls and trigger events 😍😍😍.
 Here an array that are filling with _buildVerveEventUrl(data) and if we have dfpUrl(TODO) then it is shifting in array. If the event is `cta_call` then the redirect url represented phone number and we are pushing with formatted type (`_reformatPhoneNumber(redirectUrl)`) and the same with `redirectUrl` and `trackClick(TODO)`. After all we are returning this array via `_buildUrlChain(urls)`.   
 Example is 
 
@@ -362,13 +362,13 @@ E.g
 
 
 And filtering with function `__in__`.  
-Function returns true if event name matching to some item from `VALID_EVENTS`.  
+Function returns true if event name matching to an item from `VALID_EVENTS`.  
 If yes → we are returning `true`.  
 If splitting name we get some array with > 1 length then we must check the existence of all events with `__in__` function, then return `true` or `false` depending on event names existence in `VALID_EVENTS`.
 
 
 ### 🥝_createClickEvent()
-Creating event for ios and all types devices except IOS :D 
+Creating new '`click`' mouse event.
 
 
 ### 🥝_updateAnchor(href)
