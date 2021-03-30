@@ -9,7 +9,7 @@ Tagjs repository gives you two nested projects.
 Those are related to each other. Tagjs uses the functionality of creative-toolkit, but besides tagjs, the functionality of creative-toolkit use also  [Hooligan](https://github.com/VerveWireless/hooligan), [Tag-builder](https://github.com/VerveWireless/tag-builder), [National Ad Custom](https://github.com/VerveWireless/National_Ad_Custom), and [National Ad Development](https://github.com/VerveWireless/National_Ad_Development). When you are making some changes in these projects, please test also in mentioned projects.
 
 In creative-toolkit, you can find only functions. In tag.js you can find a project written by **MVC pattern**.
-The code of tagjs starts to run from every runneding creative. The first method you can find in demo.js - [makeAd](https://github.com/VerveWireless/National_Ad_Custom/blob/c439935bb4548a2e21bb2bd45273b503e190aca8/test/examples/expandable_ad/demo.html#L26) method. For better understanding and investigating please use also test files. They are created by **karma, mocha, chai,** and **sinon**.
+The code of tagjs starts to run with every runned creative. The first method you can find in demo.js - [makeAd](https://github.com/VerveWireless/National_Ad_Custom/blob/c439935bb4548a2e21bb2bd45273b503e190aca8/test/examples/expandable_ad/demo.html#L26) method. For better understanding and investigating please use also test files. They are created by **karma, mocha, chai,** and **sinon**.
 
 Structure of code.  
 
