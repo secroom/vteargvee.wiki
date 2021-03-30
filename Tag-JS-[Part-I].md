@@ -468,8 +468,8 @@ This.anchor = null
 
 
 ### 🥒trackPixel(eventName, params = {})  
-If event name is not matching to list of config file -- throw `"Invalid event name"`.   
-Using `ct.util.extend` we are joining params with `this.defaultParams()`
+Checking the event name. If event name is not matching to list of config file -- throw `"Invalid event name"`.   
+Using `ct.util.extend` params are joining with `this.defaultParams()`.  
 
 
 
@@ -478,39 +478,41 @@ At the first:
 Params: -- `{cpv: "1.6.0", hbt: 0}`  
 defaultParams: --  `{cpv: "1.6.0", hbt: 0}`  
 
-Then:
+Then:  
 Params: -- `{cpv: "1.6.0", hbt: 1, lat: 33.1785, long: -117.3301, poi: 9090937, x: 3.34}`   
 defaultParams: --  `{cpv: "1.6.0", hbt: 1}`  
 
-Tapping on banner:  
+Tapping on banner:   
 Params: -- `{cpv: "1.6.0", hbt: 44, pul: 0}`  
 defaultParams: --  `{cpv: "1.6.0", hbt: 44}`  
 
 
 Then:  
-Params: -- {cpv: "1.6.0", hbt: 52, pul: 8}`  
-defaultParams: --  {cpv: "1.6.0", hbt: 52}`  
+Params: -- {cpv: "1.6.0", hbt: 52, pul: 8}`   
+defaultParams: --  {cpv: "1.6.0", hbt: 52}`   
 
-Tapping to the map slider:  
-Params: -- {cpv: "1.6.0", hbt: 57, o: "poi2", pul: 14}`  
-defaultParams: --  {cpv: "1.6.0", hbt: 57}`  
-….  
+Tapping to the map slider:   
+Params: -- {cpv: "1.6.0", hbt: 57, o: "poi2", pul: 14}`   
+defaultParams: --  {cpv: "1.6.0", hbt: 57}`   
+….   
 
 
-Now we must add `pulseTimer`. But `pulseTimer` adding only if event name is matching with list of config’s `PULSE_EVENTS` and the event name is not `'visibility:false'`. Pulse timer starts after the first action/event on creative. Usually it is the click event on banner, when we want to open the expandable panel.  
+Then adding `pulseTimer`. But `pulseTimer` adding only if event name is matching with list of config’s `PULSE_EVENTS` and the event name is not `'visibility:false'`. Pulse timer starts after the first action/event on creative. Usually it is the click event on banner, when we want to open the expandable panel.   
 
-Now, we are creating an data object with `eventName`,
+Now, we are creating an data object with   
+
 ```javascript
+eventName,
 eventParams: params,
 baseUrl: this.baseUrl
 ```  
 
 -Please remember this object, because in the end of this function we must use.-
 
-Then we test the cta string for a match in an event name and if yes we are increasing this.ctaCount by 1. But before that if our this.implyClickOnCta is true (TODO I don't know when it is true, because we don't have such as data in our options and there are by default value - false )  and our ctaCount is 0 we are changing event name on `click|${eventName}` and giving to our data, that we must remember.  
+Then testing the cta string for a match in an event name and if yes we are increasing this.ctaCount by 1. But before that if our this.implyClickOnCta is true (TODO I don't know when it is true, because we don't have such as data in our options and there are by default value - false )  and our ctaCount is 0 we are changing event name on `click|${eventName}` and giving to our data, that we must remember.  
 
 
-If our string is not contain `cta` but contain `imp` 😋😋😋 and moreover we have `trackImp`
+If string is not contain `cta` but contain `imp` 😋😋😋 and moreover we have `trackImp`
 We are firing impression by very interest way, we are making `Image` element with trackImp(this is url, and we are getting this from tag integration from `options.thirdPartyClick`) source and assigning our event to this url 🤗🤗.  
 
 But if our string is not contain neither `cta` nor `imp` and not even `click`,,o noooo 
@@ -518,10 +520,10 @@ But if our string is not contain neither `cta` nor `imp` and not even `click`,,o
 We are checking two things:  
 If we have `dfpUrl` we are giving to our data, that we must remember -- `data.dfpUrl = this.url` :D 
 (TODO) I don’t know for what it is and why we are using `dfpUrl`, but it must come from tag integration.
-If we have a `trackClick` then we are firing image with track click url:
+If we have a `trackClick` then we are firing image with track click url:  
 
-And in the end if our string is not contain neither `cta` nor `imp` and not even `click` we just firing an image with `EventFactory.build(data)`
-source. Tadamm! the data here, in our magic build method :D yuhuuu
+And in the end if our string is not contain neither `cta` nor `imp` and not even `click` we just firing an image with  `EventFactory.build(data)`  
+source. Tadamm! the data here, in our magic build method :D yuhuuu  
 
 
 ### 🥒trackChain(...events)
