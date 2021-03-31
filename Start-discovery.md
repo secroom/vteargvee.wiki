@@ -1,5 +1,5 @@
 First of all, you would like to try logging some properties or test something somewhere for more deep understanding. And for this reason first of all start to run the code.  
-
+test
 - Go to the [National Ad Development](https://github.com/VerveWireless/National_Ad_Development) repository and clone it.
 
 - Open in the terminal and run  
