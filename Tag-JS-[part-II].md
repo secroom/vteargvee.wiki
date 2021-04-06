@@ -372,28 +372,35 @@ Returning CreativeTag instance passing object with src key and joining string of
 new CreativeTag({
       src: [href, hashString].join('#')}) ...
 ```
-Creative tag is making iframe element and pushing in corresponding parent element(ment we are giving in demo.html - creatives)
+Creative tag is making iframe element and pushing in corresponding parent element.  
+<sup>element we are giving in demo.html - creatives</sup>   
 
 
 
 ### 🥒buildExpandedFrame()  
-Here we are creating `href` and `hashString`.
+Creating `href` and `hashString`.  
 
-Logging href which is `this.config.param('panelUrl')` in interstitial creative with variant - hello
-About variants TODO
-`./panel.html?variant=orange`
+```javascript
+    let href = decodeURIComponent(this.config.param('panelUrl'));
+    let hashString = ct.query.encode(this.config.creativeParams()) + "&DAA=false";
+```
+
+Logging href in interstitial creative with variant - `hello`  
+
+`./panel.html?variant=orange`  
 
 
-Logging the hashString which is 
+Logging the hashString in interstitial creative with variant - hello   
+
 `ct.query.encode(this.config.creativeParams()) + "&DAA=true"`  
-
-in interstitial creative with variant - hello
-About variants TODO
 
 `creativeParams[variant]=orange&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=320&height=50&DAA=false`
 
+About variants TODO   
 
-Returning `CreativeTag` instance passing object with src key and joining string of hash and hashString.
+Returning `CreativeTag` instance   
+passing object with src key   
+joining string of hash and hashString   
 
 
 ```javascript
@@ -401,7 +408,8 @@ new CreativeTagExpanded({
       src: [href, hashString].join('#')}) ...
 ```
 
-Creative tag is making iframe element and pushing in corresponding parent element(element we are giving in demo.html - creatives)
+Creative tag is making iframe element and pushing in corresponding parent element.  
+<sup>element we are giving in demo.html - creatives</sup>  
 
 
 
@@ -441,34 +449,37 @@ tagElement: div.vrvWrap
 
 Subscribing to location and close.
 
-Calling `this.logger.destruct();` TODO why
+Calling `this.logger.destruct();`   
 
+Fileds  
 ```javascript
-this.logger = new Logger(ct.util.extend(this.config.eventParams(),
-{implyClickOnCta: true}, TODO why
-this.env), 
-this.timer, 
-this.pulseTimer);
+logger
+env
+timer
+pulseTimer
 ```
 
 
 ### 🥒buildInterstitialFrame()  
  
-Here we are creating href and hashString.  
+Creating href and hashString.  
 
-Logging href which is `this.config.param('panelUrl')` in interstitial creative with variant - hello
-About variants TODO
+```javascript
+    let href = decodeURIComponent(this.config.param('panelUrl'));
+    let hashString = ct.query.encode(this.config.creativeParams()) + "&DAA=true";
+```   
+Logging href in interstitial creative with variant - `hello`  
+
 `./panel.html?variant=hello`
 
 
-Logging the hashString which is 
-`ct.query.encode(this.config.creativeParams()) + "&DAA=true"`  
-in interstitial creative with variant - hello  
+Logging the hashString in interstitial creative with variant - `hello`  
+
+`creativeParams[variant]=hello&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=1&height=1&DAA=true`  
+
 About variants TODO  
-`creativeParams[variant]=hello&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=1&height=1&DAA=true`
 
-
-Returning CreativeTagExpanded instance passing object with src key and joining string of hash and hashString.
+Returning CreativeTagExpanded instance passing object with src key and joining string of hash and hashString.  
 
 ```javascript
 new CreativeTagExpanded({
