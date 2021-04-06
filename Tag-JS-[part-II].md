@@ -41,26 +41,14 @@ tagElement: div.vrvWrap
 The fields are - 
 
 ```javascript
-this.config = new Config(options.config);
-this.env = {
-      isIOS: features.isIOS,
-      isAndroid: features.isAndroid,
-      mraid: features.mraid,
-      vrvsdk: Boolean(window.vrvsdk),
-      isPreview: Boolean(this.config.param('isCreativePreview'))
-    };
-this.scope = {
-      window: this.belongsToFriendlyIframe() ? parent : window
-    };
-this.timer = new Timer();
-this.pulseTimer = new Timer();
-this.logger = new Logger
-(util.extend(this.config.eventParams(),this.env), this.timer, 
-this.pulseTimer);
-this.messageMan = new MessageMan({rebroadcast: true});
-this.tagElement = options.tagElement || document.body;
-
-util.extend(AdBase.prototype, windowBridge);
+config
+env
+scope
+timer
+pulseTimer
+logger
+messageMan
+tagElement
 ```
 
 
@@ -79,18 +67,6 @@ If our creative running in verve `sdk` then we are registering creative. TODO  w
 
 ### 🥒destruct()
 The regular destruct method.  
-    
-```javascript
-    this.unSubscribeVisibility();
-    this.unsubscribeWindowBridge();
-    this.config.destruct();
-    this.config = null;
-    this.logger.destruct();
-    this.logger = null;
-    this.messageMan.destruct();
-    this.messageMan = null;
-    this.tagElement = null;
-```
 
 <sup>used in:</sup>  
 <sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>  
@@ -109,23 +85,25 @@ Logging registration details if our creative runned in the `verve sdk`.
 
 
 ### 🥒belongsToFriendlyIframe()  
-Checking existence of ‘`friendly_iframe`’ string in `window.location.pathname`.
-This function for filling the `this.scope` field - if the `this.belongsToFriendlyIframe()` returns `true`, then our scope will be **parent** window else the **current** window.
+Checking existence of ‘`friendly_iframe`’ string in `window.location.pathname`.   
+This function for filling the `this.scope` field.   
+If the `this.belongsToFriendlyIframe()` returns `true`, then our scope will be **parent** window else the **current** window.  
 [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/Window/parent)  
 
 ### 🥒trackImp()
-Calling the `this.logger.trackPixel("imp")`;
+Calling the `this.logger.trackPixel("imp")`;  
 Calling from `handleImp()`;  
 
 
 ### 🥒trackClick() 
-Calling the `this.logger.trackPixel("click")`;
+Calling the `this.logger.trackPixel("click")`;  
 Calling from `handleClick()`;  
 
 
 ### 🥒handleImp()  
-Calling `this.trackImp();`
-Calling `handleImp` on loading banner frame.
+Calling `this.trackImp();`  
+Calling `handleImp` on loading banner frame.  
+
 <sup>used in:</sup>  
 <sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>  
 <sup>src/tagjs/controllers/app_interstitia_ad.js - tagjs</sup>  
@@ -139,12 +117,12 @@ Calling `handleImp` on loading banner frame.
 
 
 ### 🥒handleClick()   
-Calling `this.trackClick();`.
-We are subscribing to the ‘click’ event in a constructor for triggering clicks.
-`this.messageMan.subscribe("click", this.handleClick.bind(this));`
+Calling `this.trackClick();`.  
+We are subscribing to the ‘click’ event in a constructor for triggering clicks.  
+`this.messageMan.subscribe("click", this.handleClick.bind(this));`  
 Learn more about messageMan.
 
-used in:
+<sup>used in:</sup>  
 <sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>  
 <sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
 <sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>  
@@ -154,7 +132,7 @@ used in:
 
 ### 🥒handleTrack(notification)  
 Logging notification  
-Tapping to the banner’s `daa` element
+<sup>Tapping to the banner’s `daa` element</sup>
 
 ```json
 {
@@ -164,10 +142,10 @@ Tapping to the banner’s `daa` element
 }
 ```
 
-If we have `eventName`, `redirectUrl`, and `type` we are taking from notification and if we have `redirectUrl` or `type` is `redirect`
-We are calling 
-`this.logger.trackChain(eventName, notification, redirectUrl || '');`
-`else this.logger.trackPixel(eventName, notification);`
+If there are `redirectUrl` or `type` is `redirect`  
+We are calling   
+`this.logger.trackChain(eventName, notification, redirectUrl || '');`   
+else  `this.logger.trackPixel(eventName, notification);`  
 
 
 
@@ -184,8 +162,8 @@ TODO
 
 
 ### 🥒handleVisibility(state)
-Publishing `'visibilityChange'` with current state.  
-Read more in visibility.js
+Publishing `'visibilityChange'` with current state.   
+Read more in visibility.js  
 
 
 
@@ -244,10 +222,10 @@ Published by the creative when the close button is clicked in a panel.
 
 
 
-### 🥒chandleLocation()  
-Find in used files :))
-<sup>used in:</sup>  
-<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>  
+### 🥒handleLocation()   
+
+<sup>used in:</sup>   
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>   
 <sup>src/tagjs/controllers/bases/expandable_ad_base.js - tagjs</sup>  
 <sup>src/tagjs/controllers/bases/interstitial_ad_base.js - tagjs</sup>  
 <sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
@@ -256,7 +234,9 @@ Find in used files :))
 
 ### 🥒handleResize(data) 
 
-Especially useful for `MRAID` resizing. `resizeBanner` takes a `width` and `height` parameter, and sets the banner iframe width and height properties. `restoreBannerSize` restores the banner to its initial dimensions. 
+Especially useful for `MRAID` resizing.  
+`resizeBanner` takes a `width` and `height` parameter, and sets the banner iframe width and height properties.  
+`restoreBannerSize` restores the banner to its initial dimensions.  
 
 Usage:
 
@@ -271,33 +251,35 @@ ct.messages.publish("resizeBanner", {
 ct.messages.publish("restoreBannerSize");
 ```
 
-We can log data running canopy creative (more about canopy TODO:AREV)
-Logging data
+We can log data running canopy creative   
+more about canopy TODO:AREV  
+
+Logging data  
 `"100%" //  width`  
-`"100%" //  height`
+`"100%" //  height`  
 
-`handleResize` is called at the first when the canopy banner is loading, then if we tapping on canopy close button `handleRestoreSize()`.  
+`handleResize` is called at the first when the canopy banner is loading.  
+ `handleRestoreSize()` is calling when we are tapping on canopy close button.  
 
-<sup>used in:</sup>
+<sup>used in:</sup>  
 <sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>
 
 
 
 ### 🥒handleRestoreSize()  
-Also using canopy and calling when we are tapping on the canopy close button.  
-Here we are giving usually `100% width` and `50px height`. 
-Read more in handleResize(data).  
-
-<sup>used in:</sup>  
-<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>  
+Using in canopy and calling when we are tapping on the canopy close button.  
+Here we are giving usually `100% (320px) width` and `50px height`.   
+Read more in handleResize(data).    
+ 
+<sup>used in:</sup>    
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>   
 
 
 ### 🥒🥒bannerLocation(notification) && expandedLocation(notification)  
 
 Logging notification in expandable canopy creative.
 
-At the first, when `panel.js` have not called `refreshLocation`, we have not `lacc` & `la` ->   
-here fired `imp_poi` `(trackPixel(eventName, params))`. 
+At the first, when `panel.js` have not called `refreshLocation`, we have not `lacc` & `la` -> fired `imp_poi` `(trackPixel(eventName, params))`. 
 
 ```javascript
 lat: 40.736
@@ -348,31 +330,38 @@ poi: 9089312
 x: 0.15
 ```
 
-Please notice conditions are different, in the banner 
-`(notification.lacc || notification.la)`, and if it is false we are tracking pixel with imp_poi event name.
-In the panel
-`(!notification.lacc || !notification.la)`, and if it is false we are tracking pixel with refresh event name.
+Please notice conditions are different.  
+In the banner  
+`(notification.lacc || notification.la)`  
+if it is false we are tracking pixel with imp_poi event name.  
 
-TODO  why we need track ‘refresh’ event
+In the panel  
+`(!notification.lacc || !notification.la)`  
+if it is false we are tracking pixel with refresh event name.  
+
+TODO  why we need track ‘refresh’ event  
 [Learn more](https://www.google.com/url?q=https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1119849452/Request%2BParameters&sa=D&source=editors&ust=1616669824158000&usg=AOvVaw0FWaSc6yMj_nrtQaoCHr5Q)  
 
 
 
 
 ### 🥒buildBannerFrame()  
-Here we are creating href and hashString.
+Creating href and hashString.  
 
-Logging href which is `this.config.param('bannerUrl')` in interstitial creative with variant - hello
-About variants TODO
+```javascript 
+    let href = decodeURIComponent(this.config.param('bannerUrl'));
+    let hashString = ct.query.encode(this.config.creativeParams()) + "&DAA=true";
+```
+
+Logging href in interstitial creative with variant - `hello`      
+
 `./banner.html?variant=orange`
 
+Logging the hashString in interstitial creative with variant - hello   
 
-Logging the hashString which is 
+`ct.query.encode(this.config.creativeParams()) + "&DAA=true"`   
 
-`ct.query.encode(this.config.creativeParams()) + "&DAA=true"`  
-
-in interstitial creative with variant - hello
-About variants TODO
+About variants TODO  
 
 `creativeParams[variant]=&creativeParams[landingPageUrl]=&creativeParams[segmentId]=&trackBase=https%253A%252F%252Fgo.vrvm.com%252Ft%253Ff%253D42%2526c%253D42%2526r%253D42%2526adnet%253D42%2526paid%253D42%2526poid%253D42%2526ui%253D42%2526uis%253D42&appmw=mw&latitude=33.1308002&longitude=-117.3205237&flightId=42&creativeId=42&requestId=42&adnetId=42&width=320&height=50&DAA=true`
 
@@ -383,7 +372,7 @@ Returning CreativeTag instance passing object with src key and joining string of
 new CreativeTag({
       src: [href, hashString].join('#')}) ...
 ```
-Creative tag is making iframe element and pushing in corresponding parent element(element we are giving in demo.html - creatives)
+Creative tag is making iframe element and pushing in corresponding parent element(ment we are giving in demo.html - creatives)
 
 
 
