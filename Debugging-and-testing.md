@@ -59,6 +59,3 @@ _Don't forget to run VPN and change location to US. <sup>if you are not in US �
 > * 💥💥💥💥  
     <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/10.jpeg" width="250px"/>  
 
-_If you have any questions, feel free to ask us_  
-_ext_arevik.arevyan@pubnative.net_   
-_ext_seda.hayrapetyan@pubnative.net_  
