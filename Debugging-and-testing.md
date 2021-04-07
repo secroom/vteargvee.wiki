@@ -41,23 +41,23 @@ _Don't forget to run VPN and change location to US. <sup>if you are not in US �
 > * Allow access to device's location
   ![1](https://vervedoccontent.s3.eu-north-1.amazonaws.com/1.jpeg)
 > * Select QA1
-  ![2](https://drive.google.com/file/d/1MD9hCxHadkrG8q2-zKEa3VCzodyv3j3X/view?usp=sharing)
+  ![2](https://vervedoccontent.s3.eu-north-1.amazonaws.com/2.jpeg)
 > * Open menu
-  ![3](https://drive.google.com/file/d/1aoI0hJoKu3h5vU-gRbDC5o_9XslVR8jY/view?usp=sharing)
+  ![3](https://vervedoccontent.s3.eu-north-1.amazonaws.com/3.jpeg)
 > * Go to the settings
-  ![4](https://drive.google.com/file/d/1r6JIX48nXCV8cEGELUmb5ara3liQXG7f/view?usp=sharing)
+  ![4](https://vervedoccontent.s3.eu-north-1.amazonaws.com/4.jpeg)
 > * Open about
-  ![5](https://drive.google.com/file/d/1hSgV8piINjc4IE16MZcVV4PjZa5cxuX4/view?usp=sharing)
+  ![5](https://vervedoccontent.s3.eu-north-1.amazonaws.com/5.jpeg)
 > * Long press the Verve's button
-  ![6](https://drive.google.com/file/d/1zxKNvVRy_M3W2ksglLTljtcNbxmwDze8/view?usp=sharing)
+  ![6](https://vervedoccontent.s3.eu-north-1.amazonaws.com/6.jpeg)
 > * Automatically will activate the admin mode
-  ![7](https://drive.google.com/file/d/1NUs_iEevwzpeA8ISrDaEEvJN5eiQgkEU/view?usp=sharing)
+  ![7](https://vervedoccontent.s3.eu-north-1.amazonaws.com/7.jpeg)
 > * Go to the menu and select the creative preview 
-  ![8](https://drive.google.com/file/d/18DQsgw_pnNE3nk2LxDoVMZQHGu7E7o-E/view?usp=sharing)
+  ![8](https://vervedoccontent.s3.eu-north-1.amazonaws.com/8.jpeg)
 > * Disable OTAS, input the creative id and select the type of creative
-  ![9](https://drive.google.com/file/d/1hVsEDQH3FaOIFb9Ai5kEOHUHQPV1k8h0/view?usp=sharing)
+  ![9](https://vervedoccontent.s3.eu-north-1.amazonaws.com/9.jpeg)
 > * 💥💥💥💥
-  ![10](https://drive.google.com/file/d/1wyVLLzmzWj4th5O14rTTefEEdg2xjG8y/view?usp=sharing)
+  ![10](https://vervedoccontent.s3.eu-north-1.amazonaws.com/10.jpeg)
 
 _If you have any questions, feel free to ask us_  
 _ext_arevik.arevyan@pubnative.net_   
