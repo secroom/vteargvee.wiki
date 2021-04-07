@@ -37,27 +37,27 @@ Better to do this only on test creatives.
 * Update tagjs url with the local one and save
 * Test with Verve test app
 _Don't forget to run VPN and change location to US. <sup>if you are not in US 😃😃</sup>_
-> * Run the app
-> * Allow access to device's location
-  ![1](https://vervedoccontent.s3.eu-north-1.amazonaws.com/1.jpeg)
-> * Select QA1
-  ![2](https://vervedoccontent.s3.eu-north-1.amazonaws.com/2.jpeg)
-> * Open menu
-  ![3](https://vervedoccontent.s3.eu-north-1.amazonaws.com/3.jpeg)
-> * Go to the settings
-  ![4](https://vervedoccontent.s3.eu-north-1.amazonaws.com/4.jpeg)
-> * Open about
-  ![5](https://vervedoccontent.s3.eu-north-1.amazonaws.com/5.jpeg)
-> * Long press the Verve's button
-  ![6](https://vervedoccontent.s3.eu-north-1.amazonaws.com/6.jpeg)
-> * Automatically will activate the admin mode
-  ![7](https://vervedoccontent.s3.eu-north-1.amazonaws.com/7.jpeg)
-> * Go to the menu and select the creative preview 
-  ![8](https://vervedoccontent.s3.eu-north-1.amazonaws.com/8.jpeg)
-> * Disable OTAS, input the creative id and select the type of creative
-  ![9](https://vervedoccontent.s3.eu-north-1.amazonaws.com/9.jpeg)
-> * 💥💥💥💥
-  ![10](https://vervedoccontent.s3.eu-north-1.amazonaws.com/10.jpeg)
+> * Run the app  
+> * Allow access to device's location  
+  ![1](https://vervedoccontent.s3.eu-north-1.amazonaws.com/1.jpeg)  
+> * Select QA1  
+  ![2](https://vervedoccontent.s3.eu-north-1.amazonaws.com/2.jpeg)  
+> * Open menu  
+  ![3](https://vervedoccontent.s3.eu-north-1.amazonaws.com/3.jpeg)  
+> * Go to the settings  
+  ![4](https://vervedoccontent.s3.eu-north-1.amazonaws.com/4.jpeg)  
+> * Open about  
+  ![5](https://vervedoccontent.s3.eu-north-1.amazonaws.com/5.jpeg)  
+> * Long press the Verve's button  
+  ![6](https://vervedoccontent.s3.eu-north-1.amazonaws.com/6.jpeg)  
+> * Automatically will activate the admin mode  
+  ![7](https://vervedoccontent.s3.eu-north-1.amazonaws.com/7.jpeg)  
+> * Go to the menu and select the creative preview   
+  ![8](https://vervedoccontent.s3.eu-north-1.amazonaws.com/8.jpeg)  
+> * Disable OTAS, input the creative id and select the type of creative  
+  ![9](https://vervedoccontent.s3.eu-north-1.amazonaws.com/9.jpeg)  
+> * 💥💥💥💥  
+  ![10](https://vervedoccontent.s3.eu-north-1.amazonaws.com/10.jpeg)  
 
 _If you have any questions, feel free to ask us_  
 _ext_arevik.arevyan@pubnative.net_   
