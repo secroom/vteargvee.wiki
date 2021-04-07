@@ -43,21 +43,21 @@ _Don't forget to run VPN and change location to US. <sup>if you are not in US �
 > * Select QA1  
     <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/2.jpeg" width="250px"/>  
 > * Open menu  
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/3.jpeg" width="250px"/>  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/3.jpeg" width="250px"/>  
 > * Go to the settings  
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/4.jpeg" width="250px"/>  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/4.jpeg" width="250px"/>  
 > * Open about  
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/5.jpeg" width="250px"/>  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/5.jpeg" width="250px"/>  
 > * Long press the Verve's button  
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/6.jpeg" width="250px"/>  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/6.jpeg" width="250px"/>  
 > * Automatically will activate the admin mode  
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/7.jpeg" width="250px"/>  
-> * Go to the menu and select the creative preview   
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/8.jpeg" width="250px"/>  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/7.jpeg" width="250px"/>  
+> * Go to the menu and select the creative preview  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/8.jpeg" width="250px"/>  
 > * Disable OTAS, input the creative id and select the type of creative  
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/9.jpeg" width="250px"/>  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/9.jpeg" width="250px"/>  
 > * 💥💥💥💥  
-  <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/10.jpeg" width="250px"/>  
+    <img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/10.jpeg" width="250px"/>  
 
 _If you have any questions, feel free to ask us_  
 _ext_arevik.arevyan@pubnative.net_   
