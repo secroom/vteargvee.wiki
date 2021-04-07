@@ -1,7 +1,3 @@
-_**Note:** Sed es masy chisht klini dnel inch vor eji het, arandzin chlini,_
-_kam veranvanenq Debugging_
-
-
 There are few ways to debug or test tagjs.
 
 ### Locally
@@ -41,11 +37,6 @@ Better to do this only on test creatives.
 * Update tagjs url with the local one and save
 * Test with Verve test app
 
-
-
-
-
-_**Note:** Es masy pahenq, bayc tanenq urish tex, erevi skzbnery_
 
 _If you have any questions, feel free to ask us_  
 _ext_arevik.arevyan@pubnative.net_   
