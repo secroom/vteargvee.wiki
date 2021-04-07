@@ -67,4 +67,8 @@ Structure of the code.
  ┃ ┣ 📜index.js
  ┃ ┣ 📜util.js
  ┃ ┗ 📜version.js
-```
+```  
+
+<sup>_If you have any questions, feel free to ask us_  
+_ext_arevik.arevyan@pubnative.net_   
+_ext_seda.hayrapetyan@pubnative.net_</sup>  
