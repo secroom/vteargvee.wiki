@@ -32,8 +32,8 @@ Better to do this only on test creatives.
 
 * Change creative toolkit URLs in the creative files(in `banner.html`, `panel.html`)
 * Deploy creative
-* Open velocity page and click Edit
-![velocity_edit](https://drive.google.com/file/d/1ldCZE00oZFfKxKQHw6ogTRNhynpVoJox/view?usp=sharing)
+* Open velocity page and click Edit  
+<img src="https://vervedoccontent.s3.eu-north-1.amazonaws.com/1.jpeg" width="250px"/>  
 * Update tagjs url with the local one and save
 * Test with Verve test app
 _Don't forget to run VPN and change location to US. <sup>if you are not in US 😃😃</sup>_
