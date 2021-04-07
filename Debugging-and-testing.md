@@ -39,7 +39,7 @@ Better to do this only on test creatives.
 _Don't forget to run VPN and change location to US. <sup>if you are not in US 😃😃</sup>_
 > * Run the app
 > * Allow access to device's location
-  ![1](https://drive.google.com/file/d/1VNx_T2DjuPpIJAKJCB7Ru0_6iXHmvA9J/view?usp=sharing)
+  ![1](https://vervedoccontent.s3.eu-north-1.amazonaws.com/1.jpeg)
 > * Select QA1
   ![2](https://drive.google.com/file/d/1MD9hCxHadkrG8q2-zKEa3VCzodyv3j3X/view?usp=sharing)
 > * Open menu
