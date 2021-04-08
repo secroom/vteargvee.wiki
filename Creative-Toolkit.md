@@ -1,10 +1,7 @@
-Now let’s go dive into the code
-There are two sections. Let's start with src/creative-toolkit. 
-We can see many functions from creative-toolkit (ct) in the whole tag.js repository and hooligan, the functions also used in the creative-builder repository, and maybe somewhere else, that I don’t know yet. I'll mention the lines of projects where functions are used.
+In creative-toolkit are many useful functions used both in tag.js(part of the tagjs repo) and hooligan.
 
 ## 📑 FILE: dom.js
-Here are many functions that are used in other functions and titled with very simple names, describing all their functionality.
-
+All finctions in these file are made to work with DOM.
 
 ### 🥝\_\_in\_\_(needle, haystack)
 Return the index of the element in the array.
