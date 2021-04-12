@@ -149,11 +149,36 @@ _Never saw being fired._
 * hbt
 * pul(optional - depends on the first user interaction)
 
-#### `auto_video0` ???????
-#### `auto_video25` ???????
-#### `auto_video50` ???????
-#### `auto_video75` ???????
-#### `auto_video100` ???????
+#### `auto_video0`
+`{trackbase}&e=auto_video0&cpv=1.7.0&hbt=3&pul=2`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_video25`
+`{trackbase}&e=auto_video25&cpv=1.7.0&hbt=3&pul=2`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_video50`
+`{trackbase}&e=auto_video50&cpv=1.7.0&hbt=3&pul=2`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_video75`
+`{trackbase}&e=auto_video75&cpv=1.7.0&hbt=3&pul=2`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_video100`
+`{trackbase}&e=auto_video100&cpv=1.7.0&hbt=3&pul=2`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
 #### `auto_panel_video100`
 `{trackbase}&e=auto_panel_video100&cpv=1.7.0&hbt=11&pul=6`
 * cpv
