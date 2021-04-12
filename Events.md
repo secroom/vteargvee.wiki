@@ -251,6 +251,12 @@ _Never saw being fired._
 #### `cinemagraph_100`
 _Never saw being fired._
 
-#### `visibility:true` ???????
-#### `visibility:false` ???????
-#### `subscribe:visibility:failed` ???????
+#### `visibility:true`
+_Private event._
+
+#### `visibility:false`
+_Private event._
+
+#### `subscribe:visibility:failed`
+_Private event._
+
