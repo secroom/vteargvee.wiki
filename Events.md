@@ -23,8 +23,8 @@ When firing certain events, TagJS may send the `hbt` and `pul` url parameters fo
 * hbt
 
 #### `cta_tap`
-`{trackbase}&e=cta_tap&o=score&cpv=1.6.0&hbt=93&pul=91`
-`{trackbase}&e=cta_tap&o=shoot&cpv=1.6.0&hbt=92&pul=90`
+`{trackbase}&e=cta_tap&o=score&cpv=1.6.0&hbt=93&pul=91`  
+`{trackbase}&e=cta_tap&o=shoot&cpv=1.6.0&hbt=92&pul=90`  
 * o
 * cpv
 * hbt
@@ -34,13 +34,19 @@ When firing certain events, TagJS may send the `hbt` and `pul` url parameters fo
 #### `cta_face`
 Never saw being fired.
 
-#### `cta_call` ???????
+#### `cta_call`
+`{trackbase}&e=cta_call&cpv=1.6.0&hbt=10&pul=5&u=tel%3A555-324-5678`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+* u
+
 #### `cta_cal`
 Never saw being fired.
 
 #### `cta_map` ???????
 #### `refresh`
-{trackbase}&e=refresh&x=3.64&poi=9090937&lat=33.126&long=-117.326&lacc=50&la=1618221866657&cpv=1.7.0&hbt=1
+`{trackbase}&e=refresh&x=3.64&poi=9090937&lat=33.126&long=-117.326&lacc=50&la=1618221866657&cpv=1.7.0&hbt=1`
 * x
 * poi
 * lat
@@ -55,7 +61,7 @@ Never saw being fired.
 Never saw being fired.
 
 #### `cta_lp`
-{trackbase}&e=cta_lp&o=slide-3&cpv=1.7.0&hbt=11&pul=10&u=https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhallmark-pick-up-today-cards-and-gift-wrap%2F0%2F0%2F%3F_refineresult%3Dtrue%26_be_shelf_id%3D9067973%26search_sort%3D100%26facet%3Dshelf_id%3A9067973
+`{trackbase}&e=cta_lp&o=slide-3&cpv=1.7.0&hbt=11&pul=10&u=https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhallmark-pick-up-today-cards-and-gift-wrap%2F0%2F0%2F%3F_refineresult%3Dtrue%26_be_shelf_id%3D9067973%26search_sort%3D100%26facet%3Dshelf_id%3A9067973`
 * o(optional - depends on the type of the creative)
 * cpv
 * hbt
@@ -63,9 +69,9 @@ Never saw being fired.
 * u
 
 #### `cta_video` ???????
-#### `cta_swipe`
-{trackbase}&e=cta_swipe&o=auto-slide5&cpv=1.7.0&hbt=20&pul=16
-{trackbase}&e=cta_swipe&o=manual-slide2&cpv=1.7.0&hbt=40&pul=36
+#### `cta_swipe` 
+`{trackbase}&e=cta_swipe&o=auto-slide5&cpv=1.7.0&hbt=20&pul=16`  
+`{trackbase}&e=cta_swipe&o=manual-slide2&cpv=1.7.0&hbt=40&pul=36`  
 * o
 * cpv
 * hbt
@@ -86,15 +92,27 @@ Never saw being fired.
 #### `error` ???????
 #### `heartbeat`
 Never saw being fired.
+
 #### `disclose`
-{trackbase}&e=disclose&o=daa&cpv=1.7.0&hbt=1&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F
+`{trackbase}&e=disclose&o=daa&cpv=1.7.0&hbt=1&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F`
 * o
 * cpv
 * hbt
 * u
 
-#### `cta_scroll_map` ???????
-#### `cta_swipe_poi` ???????
+#### `cta_scroll_map`
+`{trackbase}&e=cta_scroll_map&cpv=1.7.0&hbt=81&pul=2`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `cta_swipe_poi`
+`{trackbase}&e=cta_swipe_poi&o=poi1&cpv=1.7.0&hbt=107&pul=28`
+* o
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
 #### `auto_video0` ???????
 #### `auto_video25` ???????
 #### `auto_video50` ???????
@@ -120,9 +138,18 @@ Never saw being fired.
 #### `repeat_scroll_quartile_50` ???????
 #### `repeat_scroll_quartile_75` ???????
 #### `repeat_scroll_quartile_100` ???????
-#### `close_transparent_portion` ???????
-#### `cinemagraph` ???????
-#### `cinemagraph_100` ???????
+#### `close_transparent_portion`
+`{trackbase}&e=close_transparent_portion&cpv=1.7.0&hbt=2&pul=0`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `cinemagraph`
+Never saw being fired.
+
+#### `cinemagraph_100`
+Never saw being fired.
+
 #### `visibility:true` ???????
 #### `visibility:false` ???????
 #### `subscribe:visibility:failed` ???????
