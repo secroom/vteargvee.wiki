@@ -30,10 +30,13 @@ The description of all special params can be found [here](https://pubnativegmbh.
 #### `cta_cal`
 #### `cta_map`
 #### `refresh`
-#### `refresh`
-#### `refresh`
-#### `refresh`
-#### `refresh`
+#### `cta_tap_refresh`
+#### `cta_twit`
+#### `cta_lp`
+#### `cta_video`
+#### `cta_video`
+#### `cta_video`
+#### `cta_video`
 
 
 'cta_tap',
