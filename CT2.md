@@ -108,7 +108,7 @@ Functions below are methods of `dom` object.
 #### `ready(callback)` 
 Runs a callback after the DOM is loaded. Same as JQuery's `$(document).ready` function.
 
-example
+_example_
 ```javascript
 ct.dom.ready(function() {
 // magic goes here
@@ -118,7 +118,7 @@ ct.dom.ready(function() {
 #### `isNode(obj)` 
 Determines if a given object is an instance of Node.
 
-example
+_example_
 ```javascript
 var obj = {};
 var node = document.createElement('div');
@@ -130,7 +130,7 @@ ct.dom.isNode(node); // true
 #### `isElement(obj)` 
 Determines if a given object is an instance of HTMLElement.
 
-example
+_example_
 ```javascript
 var obj = {};
 var node = document.createElement('div');
@@ -143,8 +143,128 @@ ct.dom.isElement(document.body); // true
 #### `elementOrFind(elOrSelector) `
 Returns element via selector, or the element passed in as an argument.
 
-example
+_example_
 ```javascript
 ct.dom.elementOrFind('.foo') // <div class="foo"><div>
 ```
    
+#### `find(selector, context)` 
+Returns an element via a selector.
+
+_example_
+```javascript
+ct.dom.find('#foo');
+ct.dom.find('.bar'); 
+```
+
+#### `findAll(selector, context)`
+Returns all elements given a selector.
+This function is not used.
+
+_example_
+```javascript
+ct.dom.findAll('.foo');
+```
+
+#### `attr(el, name, value)`  
+
+_example_
+```javascript
+ct.dom.attr(el, 'data-foo', 'bar'); //set
+ct.dom.attr(el, 'data-foo') // 'bar' //get
+```
+
+
+
+#### `addClass(el, className)`
+Adds a class name to an element
+
+_example_
+```javascript
+ct.dom.addClass(el, 'foo');
+```
+
+#### `removeClass(el, className)`
+Removes a class name from an element.
+
+_example_
+```javascript
+ct.dom.removeClass(el, 'foo');
+```
+
+
+#### `style(el, nameOrAttributes, value)`
+Sets or retrieves a style or object of style declarations from an element.  
+ 
+_example_
+```javascript
+ct.dom.style(el, 'height'); // '100px';
+ct.dom.style(el, 'height', '100px');
+ct.dom.style(el, {height: '100px', width: '100px'});
+```     
+
+#### `unstyle(el, value)` 
+Removes a single style property from an element.  
+
+_example_
+```javascript
+ct.dom.unstyle(el, 'display');
+```
+
+#### `create(name, attributesOrChildren = {}, children = [])`   
+Builds DOM element(s), including children, and sets attributes. Can be called recursively to build DOM structures.  
+Used for creating element, for example the creative's `iframe` in tagjs Views/tag.js `constructor()` (`iframe_tag.js` passing the element name).  
+Or for creating <a> element with href in tagjs lib/logger.js `trackRedirect(eventData, options)`.   
+
+For example when we are tapping to panel,     
+`<a href="href="https://go.vrvm.com/t?f=42&c=42&r=42&adnet=42&paid=42&poid=42&ui=42&uis=42&e=cta_lp&cpv=1.6.0&hbt=6&pul=1""></a>`
+
+_example_
+```javascript
+ct.dom.create('div', {'data-foo': 'bar'});
+// <div data-foo="bar"></div>
+
+ct.dom.create('div', {'data-foo': 'bar'}, [
+	ct.dom.create('h1', [
+		document.createTextNode('Hello world!')
+	]),
+	ct.dom.create('p', [
+		document.createTextNode('This is a DOM structure :D')
+	])
+]);
+/*
+<div data-foo="bar">
+	<h1>Hello world!</h1>
+	<p> This is a DOM structure :D </p>
+</div>
+*/
+```
+
+#### `on(el, eventName, callback)`
+Sets an event listener on a given element.
+
+_example_
+```javascript
+ct.dom.on(el, 'click', function() {
+	// magic goes here
+});
+```
+
+
+#### `append(elOrSelector, child)`
+Appends an element to another element or selector.    
+
+_example_
+```javascript
+ct.dom.append('.foo', child);
+ct.dom.append(parent, child);
+```
+
+#### `remove(el)`
+Removes an element from the DOM.  
+
+_example_
+```javascript
+var el = ct.dom.find('#main');
+ct.dom.remove(el);
+```
