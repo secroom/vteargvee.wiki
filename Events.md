@@ -124,11 +124,36 @@ _Never saw being fired._
 #### `auto_video50` ???????
 #### `auto_video75` ???????
 #### `auto_video100` ???????
-#### `auto_panel_video100` ???????
-#### `auto_panel_video_75` ???????
-#### `auto_panel_video_50` ???????
-#### `auto_panel_video_25` ???????
-#### `auto_panel_video_0` ???????
+#### `auto_panel_video100`
+`{trackbase}&e=auto_panel_video100&cpv=1.7.0&hbt=11&pul=6`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_panel_video_75`
+`{trackbase}&e=auto_panel_video75&cpv=1.7.0&hbt=11&pul=6`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_panel_video_50`
+`{trackbase}&e=auto_panel_video50&cpv=1.7.0&hbt=11&pul=6`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_panel_video_25`
+`{trackbase}&e=auto_panel_video25&cpv=1.7.0&hbt=11&pul=6`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `auto_panel_video_0`
+`{trackbase}&e=auto_panel_video0&cpv=1.7.0&hbt=11&pul=6`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
 #### `auto_video100_loop` ???????
 #### `cta_mute` ???????
 
