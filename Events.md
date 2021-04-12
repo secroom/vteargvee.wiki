@@ -74,7 +74,12 @@ _Never saw being fired._
 * pul(optional - depends on the first user interaction)
 * u
 
-#### `cta_video` ???????
+#### `cta_video`
+`{trackbase}&e=cta_video&cpv=1.7.0&hbt=4&pul=2`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
 #### `cta_swipe` 
 `{trackbase}&e=cta_swipe&o=auto-slide5&cpv=1.7.0&hbt=20&pul=16`  
 `{trackbase}&e=cta_swipe&o=manual-slide2&cpv=1.7.0&hbt=40&pul=36`  
@@ -89,11 +94,36 @@ _Never saw being fired._
 #### `cta_email`
 _Never saw being fired._
 
-#### `video0` ???????
-#### `video25` ???????
-#### `video50` ???????
-#### `video75` ???????
-#### `video100` ???????
+#### `video0`
+`{trackbase}&e=video0&cpv=1.7.0&hbt=19&pul=16`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `video25`
+`{trackbase}&e=video25&cpv=1.7.0&hbt=19&pul=16`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `video50`
+`{trackbase}&e=video50&cpv=1.7.0&hbt=19&pul=16`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `video75`
+`{trackbase}&e=video75&cpv=1.7.0&hbt=19&pul=16`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
+#### `video100`
+`{trackbase}&e=video100&cpv=1.7.0&hbt=19&pul=16`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
 #### `duration` ???????
 #### `error` ???????
 #### `heartbeat`
@@ -155,8 +185,12 @@ _Never saw being fired._
 * pul(optional - depends on the first user interaction)
 
 #### `auto_video100_loop` ???????
-#### `cta_mute` ???????
 
+#### `cta_mute`
+{trackbase}&e=cta_mute&cpv=1.7.0&hbt=7&pul=5
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
 
 #### `cta_unmute`
 `{trackbase}&e=cta_unmute&cpv=1.7.0&hbt=4&pul=3`
