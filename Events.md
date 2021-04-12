@@ -44,7 +44,13 @@ Never saw being fired.
 #### `cta_cal`
 Never saw being fired.
 
-#### `cta_map` ???????
+#### `cta_map`
+`{trackbase}&e=cta_map&cpv=1.6.0&hbt=10&pul=6&u=https%3A%2F%2Fmaps.google.com%2Fmaps%3Fq%3D5335%2520Wisconsin%2520Ave%2520NW%252C%2520Washington%252C%2520DC%252020015`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+* u
+
 #### `refresh`
 `{trackbase}&e=refresh&x=3.64&poi=9090937&lat=33.126&long=-117.326&lacc=50&la=1618221866657&cpv=1.7.0&hbt=1`
 * x
