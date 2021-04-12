@@ -126,8 +126,16 @@ _Never saw being fired._
 * hbt
 * pul(optional - depends on the first user interaction)
 
-#### `duration` ???????
-#### `error` ???????
+#### `duration`
+_Never saw being fired._
+
+#### `error`
+Real event but never saw fired. Probably the params list is the following.
+* o // the value is mapbox_rate_limit
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
 #### `heartbeat`
 _Never saw being fired._
 
