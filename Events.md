@@ -32,7 +32,7 @@ When firing certain events, TagJS may send the `hbt` and `pul` url parameters fo
 
 
 #### `cta_face`
-Never saw being fired.
+_Never saw being fired._
 
 #### `cta_call`
 `{trackbase}&e=cta_call&cpv=1.6.0&hbt=10&pul=5&u=tel%3A555-324-5678`
@@ -42,7 +42,7 @@ Never saw being fired.
 * u
 
 #### `cta_cal`
-Never saw being fired.
+_Never saw being fired._
 
 #### `cta_map`
 `{trackbase}&e=cta_map&cpv=1.6.0&hbt=10&pul=6&u=https%3A%2F%2Fmaps.google.com%2Fmaps%3Fq%3D5335%2520Wisconsin%2520Ave%2520NW%252C%2520Washington%252C%2520DC%252020015`
@@ -64,7 +64,7 @@ Never saw being fired.
 
 #### `cta_tap_refresh` ???????
 #### `cta_twit`
-Never saw being fired.
+_Never saw being fired._
 
 #### `cta_lp`
 `{trackbase}&e=cta_lp&o=slide-3&cpv=1.7.0&hbt=11&pul=10&u=https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhallmark-pick-up-today-cards-and-gift-wrap%2F0%2F0%2F%3F_refineresult%3Dtrue%26_be_shelf_id%3D9067973%26search_sort%3D100%26facet%3Dshelf_id%3A9067973`
@@ -84,10 +84,10 @@ Never saw being fired.
 * pul(optional - depends on the first user interaction)
 
 #### `cta_save_coupon`
-Never saw being fired.
+_Never saw being fired._
 
 #### `cta_email`
-Never saw being fired.
+_Never saw being fired._
 
 #### `video0` ???????
 #### `video25` ???????
@@ -97,7 +97,7 @@ Never saw being fired.
 #### `duration` ???????
 #### `error` ???????
 #### `heartbeat`
-Never saw being fired.
+_Never saw being fired._
 
 #### `disclose`
 `{trackbase}&e=disclose&o=daa&cpv=1.7.0&hbt=1&u=https%3A%2F%2Fwww.verve.com%2Foptout%2F`
@@ -151,10 +151,10 @@ Never saw being fired.
 * pul(optional - depends on the first user interaction)
 
 #### `cinemagraph`
-Never saw being fired.
+_Never saw being fired._
 
 #### `cinemagraph_100`
-Never saw being fired.
+_Never saw being fired._
 
 #### `visibility:true` ???????
 #### `visibility:false` ???????
