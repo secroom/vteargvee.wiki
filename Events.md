@@ -62,7 +62,9 @@ _Never saw being fired._
 * cpv
 * hbt
 
-#### `cta_tap_refresh` ???????
+#### `cta_tap_refresh`
+_Never saw being fired._
+
 #### `cta_twit`
 _Never saw being fired._
 
