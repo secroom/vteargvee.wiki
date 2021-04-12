@@ -184,10 +184,14 @@ _Never saw being fired._
 * hbt
 * pul(optional - depends on the first user interaction)
 
-#### `auto_video100_loop` ???????
+#### `auto_video100_loop`
+{trackbase}&e=auto_video100_loop&cpv=1.7.0&hbt=25&pul=25
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
 
 #### `cta_mute`
-{trackbase}&e=cta_mute&cpv=1.7.0&hbt=7&pul=5
+`{trackbase}&e=cta_mute&cpv=1.7.0&hbt=7&pul=5`
 * cpv
 * hbt
 * pul(optional - depends on the first user interaction)
