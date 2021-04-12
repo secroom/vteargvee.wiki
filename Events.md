@@ -2,6 +2,21 @@ There are 2 additional params - `cpv`, `hbt`, that are always added to the track
 The description of all special params can be found [here](https://pubnativegmbh.atlassian.net/wiki/spaces/EO/pages/1104805252/Event+Service+formerly+known+as+Event+Tracker+API)
 When firing certain events, TagJS may send the `hbt` and `pul` url parameters for the heartbeat and pulse event timers. Heartbeat is the integer time measurement starting from ad load. Pulse is the integer time measurement from the first user interaction event until the last user interaction event. 
 
+All additional params:
+* x
+* poi
+* lat
+* long
+* cpv
+* hbt
+* u
+* o
+* lacc
+* la
+* pul(optional - depends on the first user interaction)
+
+
+
 #### `imp`
 `{trackbase}&e=imp&cpv=1.7.0&hbt=0`
 * cpv
