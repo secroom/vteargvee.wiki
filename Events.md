@@ -229,16 +229,36 @@ _Never saw being fired._
 * hbt
 * pul(optional - depends on the first user interaction)
 
-#### `initial_scroll_quartile_0` ???????
-#### `initial_scroll_quartile_25` ???????
-#### `initial_scroll_quartile_50` ???????
-#### `initial_scroll_quartile_75` ???????
-#### `initial_scroll_quartile_100` ???????
-#### `repeat_scroll_quartile_0` ???????
-#### `repeat_scroll_quartile_25` ???????
-#### `repeat_scroll_quartile_50` ???????
-#### `repeat_scroll_quartile_75` ???????
-#### `repeat_scroll_quartile_100` ???????
+#### `initial_scroll_quartile_0`
+_Never saw being fired._
+
+#### `initial_scroll_quartile_25`
+_Never saw being fired._
+
+#### `initial_scroll_quartile_50`
+_Never saw being fired._
+
+#### `initial_scroll_quartile_75`
+_Never saw being fired._
+
+#### `initial_scroll_quartile_100`
+_Never saw being fired._
+
+#### `repeat_scroll_quartile_0`
+_Never saw being fired._
+
+#### `repeat_scroll_quartile_25`
+_Never saw being fired._
+
+#### `repeat_scroll_quartile_50`
+_Never saw being fired._
+
+#### `repeat_scroll_quartile_75`
+_Never saw being fired._
+
+#### `repeat_scroll_quartile_100`
+_Never saw being fired._
+
 #### `close_transparent_portion`
 `{trackbase}&e=close_transparent_portion&cpv=1.7.0&hbt=2&pul=0`
 * cpv
