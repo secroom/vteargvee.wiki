@@ -158,7 +158,12 @@ _Never saw being fired._
 #### `cta_mute` ???????
 
 
-#### `cta_unmute` ???????
+#### `cta_unmute`
+`{trackbase}&e=cta_unmute&cpv=1.7.0&hbt=4&pul=3`
+* cpv
+* hbt
+* pul(optional - depends on the first user interaction)
+
 #### `initial_scroll_quartile_0` ???????
 #### `initial_scroll_quartile_25` ???????
 #### `initial_scroll_quartile_50` ???????
