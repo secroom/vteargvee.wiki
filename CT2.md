@@ -49,6 +49,14 @@ DOM Animations and transitions
 * [`ct.domFx.animateOut(el, transition)`](#ctdomfxanimateout)
 * [`ct.domFx.animate(el, transition)`](#ctdomfxanimate)
 
+## ct.entry
+EDIT
+
+## ct.features
+Device and environment feature detection.
+
+## ct.index
+EDIT
 
 ## ct.messages
 PubSub message bus for platform messages
@@ -57,8 +65,7 @@ PubSub message bus for platform messages
 * [`ct.messages.publish(messageName, payload, targetWindow)`](#ctmessagespublish)
 * [`ct.messages.broadcast(messageName, payload)`](#ctmessagesbroadcast)
 
-## ct.features
-Device and environment feature detection.
+
 
 ## ct.log
 Event tracking API
@@ -427,4 +434,8 @@ Used in tagjs `controllers/factories/ad_factory.js` to get info about mraid supp
 
 It's used in hooligan too. In config.js refreshLocation() for android some versions (< 3.3.6) getting location works differently (EDIT) and function isIOS helps to get correct device type. 
 Some tags use helpful functions of the features object. In the tilt.tag. That is unused tag. In the daa.tag for requiresAdChoices(display DAA tag or not). In the close-button.tag for features.nativeClose, if there are native close then creative should not show close button. In the canopy.tag for transformTouchIgnoreZones(function). There are some differences between Android and IOS sizes and function isIOS helps us to get correct calculations. And in creatives scroll.js file in getWindowScroll() function. EDIT
+
+### 📑 index.js
+
+Used to import and export all data from other files. When changing something in this file, be sure not to change the calling of `ct`, because the global object ‘`ct`’ is used in the hooligan and creatives. :)
 
