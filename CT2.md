@@ -59,14 +59,6 @@ PubSub message bus for platform messages
 
 ## ct.features
 Device and environment feature detection. These properties are boolean values.
-* `ct.features.isApp`
-* `ct.features.isMobileWeb`
-* `ct.features.isIOS`
-* `ct.features.isAndroid`
-* `ct.features.supportsNativeClose`
-* `ct.features.supportsMRAID`
-* `ct.features.requiresAdChoices`
-
 
 ## ct.log
 Event tracking API
@@ -334,7 +326,6 @@ ct.domFx.fadeIn(el).then(function() {
 })
 ```    
 
-
 #### `fadeOut(el)`
 Transitions an elements `opacity` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
 
@@ -413,3 +404,27 @@ _example_
 ct.domFx.animate(el, 'slide');
 ct.domFx.animate(el, 'zoom');
 ```
+
+### 📑 entry.js
+
+Here we import expose-loader and make ct object global. The expose-loader allows exposing a module (in whole or in part) to a global object (self, window, and global).
+
+
+### 📑 features.js
+
+Device and environment feature detection. These properties are boolean values.
+* `ct.features.isApp`
+* `ct.features.isMobileWeb`
+* `ct.features.isIOS`
+* `ct.features.isAndroid`
+* `ct.features.supportsNativeClose`
+* `ct.features.supportsMRAID`
+* `ct.features.requiresAdChoices`
+
+By decoding the creative's location.hash we get a lot of info about the creative. From this information we create the most essential `features` object - about device type, mraid support, ad choices, and native close.
+
+Used in tagjs `controllers/factories/ad_factory.js` to get info about mraid support and select the correct controller, but the value is hardcoded to false ://. No explanation why it was done.
+
+It's used in hooligan too. In config.js refreshLocation() for android some versions (< 3.3.6) getting location works differently (EDIT) and function isIOS helps to get correct device type. 
+Some tags use helpful functions of the features object. In the tilt.tag. That is unused tag. In the daa.tag for requiresAdChoices(display DAA tag or not). In the close-button.tag for features.nativeClose, if there are native close then creative should not show close button. In the canopy.tag for transformTouchIgnoreZones(function). There are some differences between Android and IOS sizes and function isIOS helps us to get correct calculations. And in creatives scroll.js file in getWindowScroll() function. EDIT
+
