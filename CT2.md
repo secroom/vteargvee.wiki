@@ -58,7 +58,7 @@ PubSub message bus for platform messages
 * [`ct.messages.broadcast(messageName, payload)`](#ctmessagesbroadcast)
 
 ## ct.features
-Device and environment feature detection. These properties are boolean values.
+Device and environment feature detection.
 
 ## ct.log
 Event tracking API
