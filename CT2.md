@@ -49,14 +49,21 @@ DOM Animations and transitions
 * [`ct.domFx.animateOut(el, transition)`](#ctdomfxanimateout)
 * [`ct.domFx.animate(el, transition)`](#ctdomfxanimate)
 
-## ct.entry
+## entry.js
 EDIT
 
-## ct.features
+## features.js
 Device and environment feature detection.
 
-## ct.index
+## index.js
 EDIT
+
+## location.js
+EDIT
+
+## log.js
+Event tracking API.
+* [`ct.log.track(eventName, params, options)`](#ctlogtrack)
 
 ## ct.messages
 PubSub message bus for platform messages
@@ -66,10 +73,6 @@ PubSub message bus for platform messages
 * [`ct.messages.broadcast(messageName, payload)`](#ctmessagesbroadcast)
 
 
-
-## ct.log
-Event tracking API
-* [`ct.log.track(eventName, params, options)`](#ctlogtrack)
 
 ## ct.query
 Query helpers
@@ -438,4 +441,32 @@ Some tags use helpful functions of the features object. In the tilt.tag. That is
 ### 📑 index.js
 
 Used to import and export all data from other files. When changing something in this file, be sure not to change the calling of `ct`, because the global object ‘`ct`’ is used in the hooligan and creatives. :)
+
+
+### 📑 location.js
+This function requests user location from `window.navigator.geolocation.getCurrentPosition`, but it is never used.
+
+
+### 📑 log.js
+
+#### `track(eventName, params = {}, options = {})`
+Track an event to Verve's Event Service.
+
+_example_
+```javascript
+ct.log.track('cta_tap');
+ct.log.track('cta_swipe', {o: slideNumber});
+```
+
+ <sup>used in:</sup>   EDIT
+ <sup>in_some_creative/scroll.js - National_Ad_Custom</sup>  
+ <sup>in_some_creative/panel.js - National_Ad_Custom</sup>  
+
+ <sup>tags/canopy.tag- hooligan</sup>       
+ <sup>tags/click-tracker.tag- hooligan</sup>          
+ <sup>tags/daa.tag- hooligan</sup>          
+ <sup>tags/mapbox-direction.tag- hooligan</sup>  
+ <sup>tags/verve-video.tag- hooligan</sup>  
+
+
 
