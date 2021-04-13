@@ -108,7 +108,8 @@ You can find the `makeAd(tagElement = document.body, options = {})` method in co
 ```
 
 Data passing in the makeAd(tagElement = document.body, options = {}) and method choosing a suitable controller based on data.  
-The work of controllers starting from the base controller ad_base.js.
+The work of controllers starting from the base controller ad_base.js. 
+Please pay attention to options. They are not coming from our demo.html when we are publishing. The final tag you can find in ads.verve.com (for example - https://ads.verve.com/creatives/2936285)
 
 📦bases  
  ┣ 📜ad_base.js  
@@ -137,6 +138,8 @@ The flow is continuing in xxxx controllers.
 
 The controllers are handling events and subscribing to -
 `click`, `show`, `close`, ...
+Then after subscribing we are also handling events depends on their type. We are tree types of events - click, imp, track.
+Click is working when we are clicking on banner. And depend of creative type we are handling event If it is banner then we have to have object about click
 Then the controllers are creating `iframes` by the type of creative.  
 The iframes making by `views`.  
 The base view is `tag.js`, Here element(by default <div>) is creating and adding attributes by passing arguments. Adding also the methods destruct(), 
