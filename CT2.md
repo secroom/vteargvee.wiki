@@ -268,3 +268,148 @@ _example_
 var el = ct.dom.find('#main');
 ct.dom.remove(el);
 ```
+
+### 📑 domFx.js
+
+#### `show(el)`
+Removes display property from a given element (assumes it was previously `display:none;`). 
+
+_example_
+```javascript
+var el = ct.dom.find('.button');
+ct.domFx.show(el);
+```
+
+#### `hide(el)`
+Sets `display:none;` on a given element.
+
+_example_
+```javascript
+var el = ct.dom.find('.button');
+ct.domFx.hide(el);
+```
+
+#### `toggle(el)`
+Toggles `display` property of a given element between `block` and `none`.
+A useless function :D.
+
+_example_
+```javascript
+var el = ct.dom.find('.button');
+ct.domFx.toggle(el);
+```      
+
+#### `transition(options = {})`
+Low-level animation function. Accepts options object with optional callbacks and a duration property. The default duration is 400ms. Returns a promise object.  
+
+_example_
+```javascript
+var el = ct.dom.find('.car');
+var opacity = 0;
+
+ct.domFx.transition({
+	init() {
+		ct.dom.style(el, "opacity", opacity);
+		this.show(el);
+	},
+	step(interval, duration, elapsed) {
+		opacity = elapsed / duration;
+		ct.dom.style(el, "opacity", opacity);
+	},
+	done() {
+		ct.dom.unstyle(el, "opacity");
+	}
+}).then(function() {
+	console.log('element has faded into view');
+});
+```      
+
+#### `fadeIn(el)`
+Transitions an elements `opacity` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
+
+_example_
+```javascript
+ct.domFx.fadeIn(el).then(function() {
+	ct.domFx.fadeIn(anotherEl);
+})
+```    
+
+
+#### `fadeOut(el)`
+Transitions an elements `opacity` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
+
+_example_
+```javascript
+ct.domFx.fadeOut(el).then(function() {
+	ct.domFx.fadeOut(anotherEl);
+})
+```   
+
+#### `slideIn(el)`
+Transitions an elements` top` property from -100% to 100% (slides it from the bottom up). It returns the promise from `ct.domFx.transition` as it uses that under the hood.  
+
+_example_
+```javascript
+ct.domFx.slideUp(el).then(function() {
+	ct.domFx.slideUp(anotherEl);
+})
+```
+
+#### `slideDown(el)`
+Transitions an elements `top` property from 100% to -100% (slides it from the top down). It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+_example_
+```javascript
+ct.domFx.slideDown(el).then(function() {
+	ct.domFx.slideDown(anotherEl);
+})
+```    
+
+
+#### `zoomIn(el)`
+Transitions an elements `zoom` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+_example_
+```javascript
+ct.domFx.zoomIn(el).then(function() {
+	ct.domFx.zoomIn(anotherEl);
+})
+```
+
+#### `zoomOut(el)`
+Transitions an elements `zoom` property from 1 to 0. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
+
+_example_
+```javascript
+ct.domFx.zoomOut(el).then(function() {
+	ct.domFx.zoomOut(anotherEl);
+})
+```
+
+#### `animateIn(el, transition)`
+Delegates to either the `slideUp` or `zoomIn` transition to animate an element into view.
+
+_example_
+```javascript
+ct.domFx.animateIn(el, 'zoom');
+ct.domFx.animateIn(el, 'slide');
+```   
+
+#### `animateOut(el, transition)`
+Delegates to either the `slideDown` or `zoomOut` transition to animate an element out of view.
+
+_example_
+```javascript
+ct.domFx.animateOut(el, 'zoom');
+ct.domFx.animateOut(el, 'slide');
+```
+
+#### `animate(el, transition)`
+Higher level function over `animateIn` and `animateOut` that detects if an element is in view and applies the correct animation. If an element is `display:none;` it will `animateOut`, otherwise it will `animateIn`.
+A useless function :D. 
+
+_example_
+```javascript
+ct.domFx.animate(el, 'slide');
+ct.domFx.animate(el, 'zoom');
+```
