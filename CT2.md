@@ -463,7 +463,7 @@ ct.log.track('cta_tap');
 ct.log.track('cta_swipe', {o: slideNumber});
 ```
 
- <sup>used in:</sup>   EDIT
+ <sup>used in:</sup>  
  <sup>any_creative/scroll.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
  <sup>any_creative/panel.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
 
