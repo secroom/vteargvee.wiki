@@ -65,35 +65,38 @@ This function requests user location from `window.navigator.geolocation.getCurre
 Event tracking API.
 * [`ct.log.track(eventName, params, options)`](#ctlogtrack)
 
-## `message_man.js`
+## message_man.js
 PubSub message bus for platform messages
 * [`ct.messages.subscribe(messageName, windowOrCallback, callback)`](#ctmessagessubscribe)
 * [`ct.messages.unsubscribe(id)`](#ctmessagesunsubscribe)
 * [`ct.messages.publish(messageName, payload, targetWindow)`](#ctmessagespublish)
 * [`ct.messages.broadcast(messageName, payload)`](#ctmessagesbroadcast)
 
-## `messages.js`
+## messages.js
 TODO
 
-## `query.js`
+## query.js
 Query helpers.
 * [`ct.query.encode(object)`](#ctqueryencode)
 * [`ct.query.decode(string)`](#ctquerydecode)
 * [`_flatten(data)`](#ctqueryflatten)
 
-## ct.url
+## url.js
 URL helpers.
 * [`ct.url.parse(url)`](#cturlparse)
+* [`ct.url.chain(url)`](#cturlchain)
 
-## ct.util
-Utility functions
+## util.js
+Utility functions.
 * [`ct.util.isObject(obj)`](#ctutilisobject)
 * [`ct.util.isArray(obj)`](#ctutilisarray)
 * [`ct.util.extend(obj...)`](#ctutilextend)
 
-
 ### 📑 dom.js
 Functions to work with DOM.
+
+### 📑 version.js
+Nothing special, just exports the current version.
 
 #### `\_\_in\_\_(needle, haystack)`
 Returns the index of the element in the array. Can be removed as it is used only in this file and does not make much sence.
@@ -541,3 +544,54 @@ interface.port // ""
 interface.protocol // https:
 ```
 
+#### `chain(urls)`
+Concatenates given urls.
+
+`example`
+```javascript
+var chainedUrls = ct.url.chain(['https://google.com?url=', 'https://papajohns.com']);
+// https%3A%2F%2Fgoogle.com%3Furl%3Dhttps%3A%2F%2Fpapajohns.com
+```
+
+## 📑 util.js
+
+#### `isObject(obj)`
+Determine if a given value is an object. Returns a boolean.
+
+_example_
+```javascript
+ct.util.isObject({}); // true
+ct.util.isObject([1, 2]); // false
+ct.util.isObject('foo'); // false
+```     
+
+#### `isArray(arg)`
+Determine if a given value is an array. Returns a boolean.
+
+_example_
+```javascript
+ct.util.isObject([1, 2]); // true
+ct.util.isObject({}); // false
+ct.util.isObject('foo'); // false
+```
+
+<sup>used in:</sup>     
+<sup>_tags/canopy.tag - hooligan</sup>  
+<sup>_tags/mapbox.tag - hooligan</sup>  
+
+#### `extend(obj)`
+Extend an object with another object. Takes infinite objects as arguments. Supports nested objects. The function should extend the base object with key values from source objects and override values in the base with values from the sources.
+
+_example_
+```javascript
+ct.util.extend({}, {foo: 'bar'}); // {foo: 'bar'}
+ct.util.extend({foo: 'bar'}, {kanye: 'west'}); // {foo: 'bar', kanye: 'west'}
+ct.util.extend({}, {foo: 'bar'}, {kanye: 'west'}); // {foo: 'bar', kanye: 'west'}
+```
+
+<sup>used in:</sup>        
+<sup>_mapbox-gljs.js - hooligan</sup>              
+
+
+## 📑 version.js
+Nothing special, just exports the current version.
