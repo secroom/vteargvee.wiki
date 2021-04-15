@@ -50,16 +50,16 @@ DOM Animations and transitions
 * [`ct.domFx.animate(el, transition)`](#ctdomfxanimate)
 
 ## entry.js
-EDIT
+Import expose-loader and make ct object global.
 
 ## features.js
 Device and environment feature detection.
 
 ## index.js
-EDIT
+Used to import and export all data from other files.
 
 ## location.js
-EDIT
+This function requests user location from `window.navigator.geolocation.getCurrentPosition`, but it is never used.
 
 ## log.js
 Event tracking API.
@@ -417,7 +417,7 @@ ct.domFx.animate(el, 'zoom');
 
 ### 📑 entry.js
 
-Here we import expose-loader and make ct object global. The expose-loader allows exposing a module (in whole or in part) to a global object (self, window, and global).
+Import expose-loader and make ct object global. The expose-loader allows exposing a module (in whole or in part) to a global object (self, window, and global).
 
 
 ### 📑 features.js
@@ -435,8 +435,13 @@ By decoding the creative's location.hash we get a lot of info about the creative
 
 Used in tagjs `controllers/factories/ad_factory.js` to get info about mraid support and select the correct controller, but the value is hardcoded to false ://. No explanation why it was done.
 
-It's used in hooligan too. In config.js refreshLocation() for android some versions (< 3.3.6) getting location works differently (EDIT) and function isIOS helps to get correct device type. 
-Some tags use helpful functions of the features object. In the tilt.tag. That is unused tag. In the daa.tag for requiresAdChoices(display DAA tag or not). In the close-button.tag for features.nativeClose, if there are native close then creative should not show close button. In the canopy.tag for transformTouchIgnoreZones(function). There are some differences between Android and IOS sizes and function isIOS helps us to get correct calculations. And in creatives scroll.js file in getWindowScroll() function. EDIT
+`features` object is used in hooligan as well.
+* In config.js refreshLocation() to get correct device type. 
+* In the tilt.tag, although that tag is unused. 
+* In the daa.tag to find out whether to display DAA tag or not. 
+* In the close-button.tag to know if there is native close.
+* In the canopy.tag in transformTouchIgnoreZones(function). There are some differences between Android and IOS sizes and function isIOS helps us to make the correct calculations for the specific OS. 
+* In scroll.js(can be found in creatives) file.
 
 ### 📑 index.js
 
@@ -459,8 +464,8 @@ ct.log.track('cta_swipe', {o: slideNumber});
 ```
 
  <sup>used in:</sup>   EDIT
- <sup>in_some_creative/scroll.js - National_Ad_Custom</sup>  
- <sup>in_some_creative/panel.js - National_Ad_Custom</sup>  
+ <sup>any_creative/scroll.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
+ <sup>any_creative/panel.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
 
  <sup>tags/canopy.tag- hooligan</sup>       
  <sup>tags/click-tracker.tag- hooligan</sup>          
