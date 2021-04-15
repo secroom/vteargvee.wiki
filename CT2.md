@@ -65,32 +65,25 @@ This function requests user location from `window.navigator.geolocation.getCurre
 Event tracking API.
 * [`ct.log.track(eventName, params, options)`](#ctlogtrack)
 
-## ct.messages
+## `message_man.js`
 PubSub message bus for platform messages
 * [`ct.messages.subscribe(messageName, windowOrCallback, callback)`](#ctmessagessubscribe)
 * [`ct.messages.unsubscribe(id)`](#ctmessagesunsubscribe)
 * [`ct.messages.publish(messageName, payload, targetWindow)`](#ctmessagespublish)
 * [`ct.messages.broadcast(messageName, payload)`](#ctmessagesbroadcast)
 
+## `messages.js`
+TODO
 
-
-## ct.query
-Query helpers
+## `query.js`
+Query helpers.
 * [`ct.query.encode(object)`](#ctqueryencode)
 * [`ct.query.decode(string)`](#ctquerydecode)
+* [`_flatten(data)`](#ctqueryflatten)
 
 ## ct.url
 URL helpers.
 * [`ct.url.parse(url)`](#cturlparse)
-	* `.hash`
-	* `.host`
-	* `.hostname`
-	* `.href`
-	* `.origin`
-	* `.pathname`
-	* `.port`
-	* `.protocol`
-	* `.search`
 
 ## ct.util
 Utility functions
@@ -464,8 +457,8 @@ ct.log.track('cta_swipe', {o: slideNumber});
 ```
 
  <sup>used in:</sup>  
- <sup>any_creative/scroll.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
- <sup>any_creative/panel.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
+ <sup>{any_creative}/scroll.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
+ <sup>{any_creative}/panel.js - National_Ad_Custom and in National_Ad_Development skeletons</sup>  
 
  <sup>tags/canopy.tag- hooligan</sup>       
  <sup>tags/click-tracker.tag- hooligan</sup>          
@@ -473,5 +466,80 @@ ct.log.track('cta_swipe', {o: slideNumber});
  <sup>tags/mapbox-direction.tag- hooligan</sup>  
  <sup>tags/verve-video.tag- hooligan</sup>  
 
+## `query.js`
 
+#### `encode(obj = {})`
+Flattens and then builds a query string from an object. Supports nested objects and objects with arrays as values.
+
+_example_
+```javascript
+var obj = {
+	foo: 'bar',
+	kanye: 'west'
+};
+
+var nested = {
+	foo: 'bar',
+	artists: {
+		kanye: 'west',
+		justin: 'beiber',
+	}
+};
+
+var arrayValue = {
+	foo: 'bar',
+	artists: ['kanye', 'justin']
+};
+
+ct.query.encode(obj); // foo=bar&kanye=west
+ct.query.encode(nested); // foo=bar&artists[kanye]=west&artists[justin]=beiber
+ct.query.encode(arrayValue); // foo=bar&artists[]=kanye&artists[]=justin
+```      
+
+#### `decode(str)`
+Builds an object from a query string. Unfortunately, this does not support query strings with arrays as values (third example for `ct.query.encode`), as there is no way to differentiate the key when building an object.
+When we are passing some params to url, we have some information in these params and for executing them we use `decode(str)` for example in tagjs creative-toolkit/features.js we decoding the params and getting info about device type, mraid support, ad choice requires...
+
+_example_
+```javascript
+var basicQuery = 'foo=bar&kanye=west';
+var nestedQuery = 'foo=bar&artists[kanye]=west&artists[justin]=beiber';
+
+ct.query.decode(basicQuery); // {foo: 'bar', kanye: 'west'}
+ct.query.decode(nestedQuery); // {foo: "bar", artists[kanye]: "west", artists[justin]: "beiber"}
+```
+
+<sup>used in:</sup>              
+<sup>config.js - hooligan</sup>              
+
+
+#### `_flatten`
+Flattens object.
+`_flatten()` creates one dimensional object from multidimensional.
+
+_Example_
+```javascript
+var obj = {foo: {bar: {kanye: 'west'}}};
+obj = this._flatten(obj); //  'foo[bar][kanye]': 'west'
+```
+
+### 📑 url.js
+
+#### `parse(urlString)`
+Wraps given URL with an interface to query many different properties.
+
+_example_
+```javascript
+var interface = ct.url.parse('https://google.com/some/path#foo=bar?kanye=west');
+
+interface.hash // #foo=bar
+interface.searh // ?kanye=west
+interface.host // google.com
+interface.hostname // google.com
+interface.href // https://google.com
+interface.origin // https://google.com
+interface.pathname // /some/path
+interface.port // ""
+interface.protocol // https:
+```
 
