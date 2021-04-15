@@ -466,7 +466,7 @@ ct.log.track('cta_swipe', {o: slideNumber});
  <sup>tags/mapbox-direction.tag- hooligan</sup>  
  <sup>tags/verve-video.tag- hooligan</sup>  
 
-## `query.js`
+### 📑 query.js
 
 #### `encode(obj = {})`
 Flattens and then builds a query string from an object. Supports nested objects and objects with arrays as values.
@@ -498,7 +498,6 @@ ct.query.encode(arrayValue); // foo=bar&artists[]=kanye&artists[]=justin
 
 #### `decode(str)`
 Builds an object from a query string. Unfortunately, this does not support query strings with arrays as values (third example for `ct.query.encode`), as there is no way to differentiate the key when building an object.
-When we are passing some params to url, we have some information in these params and for executing them we use `decode(str)` for example in tagjs creative-toolkit/features.js we decoding the params and getting info about device type, mraid support, ad choice requires...
 
 _example_
 ```javascript
@@ -512,9 +511,8 @@ ct.query.decode(nestedQuery); // {foo: "bar", artists[kanye]: "west", artists[ju
 <sup>used in:</sup>              
 <sup>config.js - hooligan</sup>              
 
-
 #### `_flatten`
-Flattens object.
+Flattens the object.
 `_flatten()` creates one dimensional object from multidimensional.
 
 _Example_
