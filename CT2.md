@@ -73,7 +73,7 @@ PubSub message bus for platform messages
 * [`ct.messages.broadcast(messageName, payload)`](#ctmessagesbroadcast)
 
 ## messages.js
-TODO
+Auto-registers windows that we receive messages from.
 
 ## query.js
 Query helpers.
@@ -92,11 +92,13 @@ Utility functions.
 * [`ct.util.isArray(obj)`](#ctutilisarray)
 * [`ct.util.extend(obj...)`](#ctutilextend)
 
-### 📑 dom.js
+## dom.js
 Functions to work with DOM.
 
-### 📑 version.js
+## version.js
 Nothing special, just exports the current version.
+
+## `Methods`
 
 #### `\_\_in\_\_(needle, haystack)`
 Returns the index of the element in the array. Can be removed as it is used only in this file and does not make much sence.
@@ -172,8 +174,6 @@ ct.dom.attr(el, 'data-foo', 'bar'); //set
 ct.dom.attr(el, 'data-foo') // 'bar' //get
 ```
 
-
-
 #### `addClass(el, className)`
 Adds a class name to an element
 
@@ -189,7 +189,6 @@ _example_
 ```javascript
 ct.dom.removeClass(el, 'foo');
 ```
-
 
 #### `style(el, nameOrAttributes, value)`
 Sets or retrieves a style or object of style declarations from an element.  
@@ -247,7 +246,6 @@ ct.dom.on(el, 'click', function() {
 	// magic goes here
 });
 ```
-
 
 #### `append(elOrSelector, child)`
 Appends an element to another element or selector.    
@@ -362,7 +360,6 @@ ct.domFx.slideDown(el).then(function() {
 })
 ```    
 
-
 #### `zoomIn(el)`
 Transitions an elements `zoom` property from 0 to 1. It returns the promise from `ct.domFx.transition` as it uses that under the hood.
 
@@ -468,6 +465,173 @@ ct.log.track('cta_swipe', {o: slideNumber});
  <sup>tags/daa.tag- hooligan</sup>          
  <sup>tags/mapbox-direction.tag- hooligan</sup>  
  <sup>tags/verve-video.tag- hooligan</sup>  
+
+
+
+
+
+
+
+
+
+
+
+
+TODO
+### 📑 message_man.js
+
+
+#### `constructor(opts = {})` 
+
+
+#### `subscribe(messageName, windowOrCallback, callback)`
+Subscribe to a message with a callback.
+Here 3 arguments - messageName, windowOrCallback and callback.
+But we can pass 2 arguments, then the second will be the callback. Technically here we are creating a listener object with our arguments and passing also an id and pushing it in the listeners' array. After all, we are returning listener.id :). 
+
+example
+```javascript
+ct.messages.subscribe('someMessage', function(data) {
+	// do stuff with data
+});
+```
+
+<sup>used in:</sup>     
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/ad_base.js - tagjs</sup>          
+<sup>src/tagjs/controllers/bases/expandable_ad_base.js - tagjs</sup>          
+<sup>src/tagjs/lib/visibility.js - tagjs</sup>          
+<sup>src/tagjs/lib/window_bridge.js - tagjs</sup>          
+
+<sup>mraid-bridge.js - hooligan</sup>              
+<sup>vrvsdk.js - hooligan</sup>              
+<sup>tags/panel.tag - hooligan</sup>              
+<sup>tags/verve-video.tag - hooligan</sup>              
+
+<sup>in_some_creative/scroll.js - National_Ad_Custom</sup>  
+
+
+
+#### `unsubscribe(id)`
+Remove a subscription via an ID. `ct.messgaes.subscribe()` returns an ID for the purposes of unsubscribing.
+
+example
+```javascript
+var subscriptionId = ct.messages.subscribe('someMessage', function(data) {
+	// magic goes here
+});
+ct.messages.unsubscribe(subscriptionId);
+```
+
+<sup>used in:</sup>   
+<sup>src/tagjs/controllers/ad_base.js - tagjs</sup>        
+<sup>src/tagjs/lib/visibility.js - tagjs</sup>        
+<sup>mraid-bridge.js - hooligan</sup>            
+<sup>in_some_creative/scroll.js - National_Ad_Custom  
+
+
+#### `publish(messageName, payload, targetWindow)`
+Publish a message to all registered windows.
+
+Here we are making a data object with messageName, type: 'verve-message', and payload. If we have a target window, we are posting from this window to all others, else we are posting from all windows 'registered' in _otherWindows array (actually this is an array with windows. Windows are pushing in the registerWindow function if there does not exist a given window).
+
+example
+```javascript
+ct.messages.publish('someMessage', {data: someData});
+ct.messages.publish('someMessage');
+ct.messages.publish('someMessage', {foo: bar});
+```
+
+<sup>used in:</sup>    
+<sup>src/creative-toolkit/controllers/log.js - tagjs</sup>          
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/ad_base.js - tagjs</sup>          
+<sup>src/tagjs/lib/window_bridge.js - tagjs</sup>          
+
+<sup>in_some_creative/scroll.js - National_Ad_Custom  
+
+<sup>cls.js - hooligan</sup>            
+<sup>config.js - hooligan</sup>            
+<sup>mraid-bridge.js - hooligan</sup>            
+<sup>vrvsdk.js - hooligan</sup>            
+<sup>tags/banner.tag- hooligan</sup>            
+<sup>tags/canopy.tag- hooligan</sup>            
+<sup>tags/close-button.tag- hooligan</sup>            
+<sup>tags/panel.tag- hooligan</sup>     
+
+
+#### `broadcast(messageName, payload)`
+Send a message to all creative windows on the page. TagJS is responsible for receiving the message and rebroadcasting to all other windows with new property: broadcast: true}.
+
+example
+```javascript
+// banner.js
+ct.messages.broadcast('clsData', {pois: pois});
+
+// panel.js
+ct.messages.subscribe('clsData', function(data) {
+	// do something with data.pois
+});
+```
+
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>    
+
+
+#### `registerWindow(otherWindow)`
+We are pushing otherWindow in the _otherWindows array. And then from them calling postMessage to all windows if we are broadcasting or publishing without target window :)
+
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/app_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mobile_web_interstitial_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_banner_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_expandable_ad.js - tagjs</sup>          
+<sup>src/tagjs/controllers/mraid_interstitial_ad.js - tagjs</sup>          
+
+
+#### `isWindowRegistered(otherWindow)`
+Checking existence given window.
+
+<sup>used in:</sup>      
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup>          
+<sup>src/creative-toolkit/controllers/messages.js - tagjs</sup>          
+
+
+#### `_handleWindowMessage(messageObject)`
+
+If the argument has broadcast and rebroadcast options then data are publishing from all items _otherWindows array. Else calling callback functions of the _listeners array items with message payload.
+
+<sup>used in:</sup>        
+<sup>src/creative-toolkit/controllers/message_man.js - tagjs</sup> 
+
+
+
+
+
+
+
+
+
+
+### 📑 messages.js
+Auto-registers windows that we recieve messages from to support creatives display within iframes.
+Sometimes the tag and expanded panels are in different windows.
 
 ### 📑 query.js
 
